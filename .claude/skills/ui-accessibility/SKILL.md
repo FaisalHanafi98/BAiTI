@@ -1,6 +1,6 @@
 ---
 name: ui-accessibility
-description: Apply to UI components and journeys to verify semantics, keyboard/focus, contrast, responsive access and honest loading/error/empty/partial states. Record scoped evidence; automated checks alone do not establish WCAG conformance.
+description: Use ONLY on frontend UI components, HTML/CSS, and browser/Playwright accessibility journeys — never for backend Java, PHP, Gradle, or infrastructure tasks. Verify semantics, keyboard/focus, WCAG 2.2 AA contrast, reflow, and honest loading/error/empty states.
 ---
 
 <!-- GENERATED shared pointer; edit the canonical source. -->

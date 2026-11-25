@@ -1,5 +1,26 @@
 # BAiTI — Current Status
 
+## Governance reconciliation and enterprise gates verified — 26 November 2026
+
+Reconciled BAiTI workspace tooling and deterministic quality gates on `igumi`
+ahead of the remaining P09 resident-registration slice. Added `.ai/manifest.json`
+(`context_mode: "shared"`), `.ai/facts.md`, `.mcp.json` (pinned
+`@playwright/mcp@0.0.32`), locked `design.md` (warm-neutral semantic tokens,
+WCAG 2.2 AA + `44px` target floor, EN/BM expansion, reduced-motion CSS,
+`sloplint.mjs` intentionally excluded), admitted `ponytail` (`lite` mode with
+non-strippable RLS/tenant/security/PDPA overrides), retained workspace-scoped
+`diagram-design`, configured local Git hooks (`.hooks/secret_scan.py` +
+`.hooks/unicode_scan.py` Trojan Source/zero-width blocker), and relocated the
+stray root session summary into `archive/sessions/`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`194` files clean), `151`
+unit/architecture tests, and `190` native PostgreSQL `16.15` integration tests
+against `test-settings-acceptance.json` (`baiti_test_acceptance_20261029_d9a1d543`,
+Flyway v33). Frontend gates passed ESLint (`--max-warnings 0`), `tsc --noEmit`,
+`14` Vitest tests, and `vite build` (`149.50 kB` gzip JS). See the
+[session record](02_SESSION_HISTORY/2026-11-26_governance_reconciliation.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_governance_gates.md).
+
 ## P09 account administration verified — 22 November 2026
 
 On `igumi`, the account administration slice supports tenant user creation,

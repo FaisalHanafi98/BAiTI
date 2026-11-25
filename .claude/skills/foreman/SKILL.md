@@ -1,6 +1,6 @@
 ---
 name: foreman
-description: Use before a new screen or substantial UI redesign to establish the task, existing assets, bounded implementation brief and verification plan. Scale the process to the change; not a deployment command.
+description: Use ONLY when explicitly invoked or before building a new screen or substantial multi-view UI redesign to establish the task, existing assets, bounded implementation brief and verification plan. Scale the process to the change; not a deployment command.
 ---
 
 <!-- GENERATED shared pointer; edit the canonical source. -->

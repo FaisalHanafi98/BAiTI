@@ -1,6 +1,6 @@
 ---
 name: frontend-design-aesthetics
-description: Use to choose or refine visual direction, typography, colour, layout, assets and motion for a UI task. Preserve the existing product system and apply accessibility first; avoid appearance-based bans or authorship claims.
+description: Use ONLY when editing frontend TSX/JSX, Blade templates, HTML, CSS, or UI motion — never for backend Java/Spring Boot/Gradle, PHP/Laravel controllers/migrations, or CLI tasks. Consolidates visual hierarchy, edge hardening, data presentation, and reduced-motion craft under ui-accessibility.
 ---
 
 <!-- GENERATED shared pointer; edit the canonical source. -->
