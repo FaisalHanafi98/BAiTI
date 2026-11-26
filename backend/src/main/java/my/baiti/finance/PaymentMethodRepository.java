@@ -9,4 +9,8 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, UU
   Optional<PaymentMethod> findByName(String name);
 
   List<PaymentMethod> findByIsActiveTrue();
+
+  List<PaymentMethod> findByIsActiveTrueOrderByNameAscIdAsc();
+
+  List<PaymentMethod> findAllByOrderByNameAscIdAsc();
 }

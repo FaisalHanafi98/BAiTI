@@ -37,6 +37,34 @@ public class TenantActivityWriter {
         activity.resourceId());
   }
 
+  @EventListener
+  public void append(FinanceActivity activity) {
+    app.update(
+        "INSERT INTO activity_logs (tenant_id, user_id, action, detail)"
+            + " VALUES (?, ?, ?, jsonb_build_object('resourceId', CAST(? AS text)))",
+        activity.tenantId(),
+        activity.actorId(),
+        activity.action().name(),
+        activity.resourceId());
+  }
+
+  @EventListener
+  public void notifyUsers(FinanceNotificationEvent notification) {
+    if (notification.userIds() == null || notification.userIds().isEmpty()) {
+      return;
+    }
+    for (var userId : notification.userIds()) {
+      if (userId != null) {
+        app.update(
+            "INSERT INTO notifications (tenant_id, user_id, title, message) VALUES (?, ?, ?, ?)",
+            notification.tenantId(),
+            userId,
+            notification.title(),
+            notification.message());
+      }
+    }
+  }
+
   public void append(TenantActivity activity) {
     var occurred = OffsetDateTime.ofInstant(activity.occurredAt(), ZoneOffset.UTC);
     app.update(
