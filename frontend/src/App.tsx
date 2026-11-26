@@ -3,6 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom'
 import { browserSession, useSession } from './auth/browser'
 import { Login, Password } from './auth/Forms'
+import { ComplaintCategories } from './complaints/ComplaintCategories'
+import { ComplaintDetail } from './complaints/ComplaintDetail'
+import { ComplaintQueue } from './complaints/ComplaintQueue'
+import { MyComplaints } from './complaints/MyComplaints'
+import { SubmitComplaint } from './complaints/SubmitComplaint'
 import { Bills } from './finance/Bills'
 import { MyBills } from './finance/MyBills'
 import { PaymentMethods } from './finance/PaymentMethods'
@@ -21,6 +26,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const showResidents = browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
   const showBills = browserSession.can('BILL_READ_ALL') || browserSession.can('BILL_MANAGE') || browserSession.can('PAYMENT_RECORD')
   const showMyBills = browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
+  const showComplaintsQueue = browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_PROGRESS')
+  const showMyComplaints = browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -34,6 +41,9 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showBills && <NavLink to="/finance/bills">{t('finance.bills')}</NavLink>}
         {showMyBills && <NavLink to="/finance/my-bills">{t('finance.myBills')}</NavLink>}
         {browserSession.can('PAYMENT_METHOD_MANAGE') && <NavLink to="/finance/payment-methods">{t('finance.paymentMethods')}</NavLink>}
+        {showComplaintsQueue && <NavLink to="/complaints" end>{t('complaints.queue')}</NavLink>}
+        {showMyComplaints && <NavLink to="/complaints/my">{t('complaints.myComplaints')}</NavLink>}
+        {browserSession.can('COMPLAINT_CATEGORY_MANAGE') && <NavLink to="/complaints/categories">{t('complaints.categories')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -100,6 +110,25 @@ export function App() {
       } />
       <Route path="/finance/payment-methods" element={
         browserSession.can('PAYMENT_METHOD_MANAGE') ? <PaymentMethods /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/complaints" element={
+        browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_PROGRESS')
+          ? <ComplaintQueue /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/complaints/my" element={
+        browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
+          ? <MyComplaints /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/complaints/new" element={
+        browserSession.can('COMPLAINT_CREATE_OWN') || browserSession.can('COMPLAINT_PROGRESS')
+          ? <SubmitComplaint /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/complaints/categories" element={
+        browserSession.can('COMPLAINT_CATEGORY_MANAGE') ? <ComplaintCategories /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/complaints/:id" element={
+        browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_PROGRESS')
+          ? <ComplaintDetail /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')

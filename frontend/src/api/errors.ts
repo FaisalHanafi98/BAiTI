@@ -4,7 +4,10 @@ export function isWriteUnconfirmed(error: unknown) {
   return axios.isAxiosError(error) && (!error.response || error.response.status >= 500)
 }
 
-export function describeError(error: unknown, context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance') {
+export function describeError(
+  error: unknown,
+  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints',
+) {
   if (!axios.isAxiosError(error)) return { key: 'errors.unavailable' }
   const status = error.response?.status
   if (status === 429) {
@@ -24,6 +27,8 @@ export function describeError(error: unknown, context: 'signIn' | 'password' | '
     if (context === 'roles' && Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'people.duplicateRole' }
     if (context === 'finance' && Array.isArray(fields) && fields.some((field) => field?.field === 'billingMonth')) return { key: 'finance.duplicateBill' }
     if (context === 'finance' && Array.isArray(fields) && fields.some((field) => field?.field === 'amountPaid')) return { key: 'finance.overpay' }
+    if (context === 'complaints' && Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'complaints.duplicateCategory' }
+    if (context === 'complaints' && Array.isArray(fields) && fields.some((field) => field?.field === 'status')) return { key: 'complaints.invalidTransition' }
     if (Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'errors.duplicateBlock' }
     if (Array.isArray(fields) && fields.some((field) => field?.field === 'unitNo')) return { key: 'errors.duplicateUnit' }
     return { key: 'errors.conflict' }
