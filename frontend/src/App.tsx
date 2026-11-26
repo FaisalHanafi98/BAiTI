@@ -4,6 +4,9 @@ import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom
 import { browserSession, useSession } from './auth/browser'
 import { Login, Password } from './auth/Forms'
 import { Property } from './property/Property'
+import { Household } from './people/Household'
+import { Residents } from './people/Residents'
+import { Roles } from './people/Roles'
 import { Users } from './people/Users'
 
 function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
@@ -12,6 +15,7 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const session = useSession()
   if (session.kind !== 'signed-in') return <Navigate to="/login" replace />
   const showProperty = browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
+  const showResidents = browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -19,6 +23,9 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         <NavLink to="/dashboard">{t('dashboard')}</NavLink>
         {showProperty && <NavLink to="/property">{t('property')}</NavLink>}
         {browserSession.can('USER_MANAGE') && <NavLink to="/people/users">{t('people.users')}</NavLink>}
+        {browserSession.can('ROLE_MANAGE') && <NavLink to="/people/roles">{t('people.roles')}</NavLink>}
+        {showResidents && <NavLink to="/people/residents">{t('people.residents')}</NavLink>}
+        {browserSession.can('FAMILY_MANAGE_OWN') && <NavLink to="/people/family">{t('people.household')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -69,6 +76,12 @@ export function App() {
     <Route element={<Layout onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />}>
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/people/users" element={browserSession.can('USER_MANAGE') ? <Users /> : <Navigate to="/dashboard" replace />} />
+      <Route path="/people/roles" element={browserSession.can('ROLE_MANAGE') ? <Roles /> : <Navigate to="/dashboard" replace />} />
+      <Route path="/people/residents" element={
+        browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
+          ? <Residents /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/people/family" element={browserSession.can('FAMILY_MANAGE_OWN') ? <Household /> : <Navigate to="/dashboard" replace />} />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
           ? <Property /> : <Navigate to="/dashboard" replace />
