@@ -6,7 +6,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:18097",
+      "url": "http://127.0.0.1:18099",
       "description": "Generated server url"
     }
   ],
@@ -2407,6 +2407,26 @@
         }
       }
     },
+    "/api/dashboard": {
+      "get": {
+        "tags": [
+          "dashboard-controller"
+        ],
+        "operationId": "getDashboard",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/complaints/{id}": {
       "get": {
         "tags": [
@@ -4021,6 +4041,115 @@
           "size": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "DashboardResponse": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string"
+          },
+          "staff": {
+            "$ref": "#/components/schemas/StaffMetrics"
+          },
+          "resident": {
+            "$ref": "#/components/schemas/ResidentMetrics"
+          },
+          "guard": {
+            "$ref": "#/components/schemas/GuardMetrics"
+          },
+          "unreadNotifications": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "recentActivity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentActivity"
+            }
+          }
+        }
+      },
+      "GuardMetrics": {
+        "type": "object",
+        "properties": {
+          "occupiedUnits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "RecentActivity": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ResidentMetrics": {
+        "type": "object",
+        "properties": {
+          "outstandingBalance": {
+            "type": "string"
+          },
+          "openBills": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "openComplaints": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "openMaintenance": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "StaffMetrics": {
+        "type": "object",
+        "properties": {
+          "openComplaints": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pendingMaintenance": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unpaidOrOverdueBills": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalUnits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "occupiedUnits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "occupancyPercent": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
