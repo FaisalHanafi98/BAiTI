@@ -4,8 +4,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface ResidentRepository extends JpaRepository<Resident, UUID> {
+public interface ResidentRepository
+    extends JpaRepository<Resident, UUID>, JpaSpecificationExecutor<Resident> {
   List<Resident> findByUnitId(UUID unitId);
 
   Optional<Resident> findByUserIdAndStatus(UUID userId, Resident.Status status);
@@ -13,4 +15,10 @@ public interface ResidentRepository extends JpaRepository<Resident, UUID> {
   boolean existsByIdAndUserId(UUID residentId, UUID userId);
 
   boolean existsByUserIdAndUnitIdAndStatus(UUID userId, UUID unitId, Resident.Status status);
+
+  boolean existsByUnitIdAndStatus(UUID unitId, Resident.Status status);
+
+  boolean existsByUserIdAndStatus(UUID userId, Resident.Status status);
+
+  boolean existsByUserIdAndStatusAndIdNot(UUID userId, Resident.Status status, UUID id);
 }

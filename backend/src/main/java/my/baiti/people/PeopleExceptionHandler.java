@@ -12,7 +12,13 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-@RestControllerAdvice(assignableTypes = {UserAdminController.class, RoleController.class})
+@RestControllerAdvice(
+    assignableTypes = {
+      UserAdminController.class,
+      RoleController.class,
+      ResidentController.class,
+      FamilyMemberController.class
+    })
 public class PeopleExceptionHandler {
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<ApiError> invalidFields(
@@ -35,12 +41,23 @@ public class PeopleExceptionHandler {
   }
 
   @ExceptionHandler(PeopleQueryException.class)
-  public ResponseEntity<ApiError> invalidSort(HttpServletRequest request) {
+  public ResponseEntity<ApiError> invalidQuery(
+      HttpServletRequest request, PeopleQueryException failure) {
     return ApiError.response(
         request,
         400,
         "Invalid request",
-        List.of(new ApiError.InvalidField("sort", "Unsupported sort field")));
+        List.of(new ApiError.InvalidField(failure.field(), failure.getMessage())));
+  }
+
+  @ExceptionHandler(PeopleConflictException.class)
+  public ResponseEntity<ApiError> domainConflict(
+      HttpServletRequest request, PeopleConflictException failure) {
+    var errors =
+        failure.field() == null
+            ? List.<ApiError.InvalidField>of()
+            : List.of(new ApiError.InvalidField(failure.field(), failure.getMessage()));
+    return ApiError.response(request, 409, failure.getMessage(), errors);
   }
 
   @ExceptionHandler(DataIntegrityViolationException.class)
@@ -56,8 +73,27 @@ public class PeopleExceptionHandler {
               List.of(
                   new ApiError.InvalidField("email", "An account with this email already exists")));
         }
+        if ("uq_residents_active_portal_account".equals(constraint.getConstraintName())) {
+          return ApiError.response(
+              request,
+              409,
+              "This user already has an active residency",
+              List.of(
+                  new ApiError.InvalidField(
+                      "userId", "This user already has an active residency")));
+        }
+        if ("uq_roles_tenant_name".equals(constraint.getConstraintName())) {
+          return ApiError.response(
+              request,
+              409,
+              "A role with this name already exists",
+              List.of(new ApiError.InvalidField("name", "A role with this name already exists")));
+        }
+        if ("23503".equals(constraint.getSQLState()) && "DELETE".equals(request.getMethod())) {
+          return ApiError.response(request, 409, "Other records still reference this resource");
+        }
         if ("23503".equals(constraint.getSQLState())) {
-          return ApiError.response(request, 409, "The selected role changed during the request");
+          return ApiError.response(request, 409, "A referenced record changed during the request");
         }
         break;
       }

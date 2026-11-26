@@ -116,6 +116,22 @@ public class UnitService {
     unit.setStatus(status);
   }
 
+  public Unit requireUnit(UUID id) {
+    return require(id);
+  }
+
+  @Transactional
+  public void syncOccupancy(UUID unitId, boolean occupied) {
+    var unit = require(unitId);
+    var next = occupied ? Unit.Status.OCCUPIED : Unit.Status.VACANT;
+    if (unit.getStatus() == next) {
+      return;
+    }
+    unit.setStatus(next);
+    units.flush();
+    audit.record(Action.UNIT_UPDATED, unitId);
+  }
+
   private Unit require(UUID id) {
     return units.findById(id).orElseThrow(ResourceNotFoundException::new);
   }

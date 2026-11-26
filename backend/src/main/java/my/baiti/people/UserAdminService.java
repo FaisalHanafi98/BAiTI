@@ -7,10 +7,6 @@ import java.util.UUID;
 import my.baiti.common.ResourceNotFoundException;
 import my.baiti.security.RefreshTokenService;
 import my.baiti.system.PeopleActivity;
-import my.baiti.tenancy.TenantContext;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.AuditorAware;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,8 +18,7 @@ public class UserAdminService {
   private final UserRepository users;
   private final RoleRepository roles;
   private final PasswordEncoder passwords;
-  private final ApplicationEventPublisher events;
-  private final AuditorAware<UUID> auditor;
+  private final PeopleAudit audit;
   private final RefreshTokenService refresh;
   private final SecureRandom random = new SecureRandom();
 
@@ -31,14 +26,12 @@ public class UserAdminService {
       UserRepository users,
       RoleRepository roles,
       PasswordEncoder passwords,
-      ApplicationEventPublisher events,
-      @Qualifier("auditorProvider") AuditorAware<UUID> auditor,
+      PeopleAudit audit,
       RefreshTokenService refresh) {
     this.users = users;
     this.roles = roles;
     this.passwords = passwords;
-    this.events = events;
-    this.auditor = auditor;
+    this.audit = audit;
     this.refresh = refresh;
   }
 
@@ -69,18 +62,20 @@ public class UserAdminService {
     users.flush();
     var response = UserResponse.from(user);
     refresh.revokeUser(id);
-    record(PeopleActivity.Action.USER_ROLE_CHANGED, id);
+    audit.record(PeopleActivity.Action.USER_ROLE_CHANGED, id);
     return response;
   }
 
   @Transactional
   public void deactivate(UUID id) {
     var user = users.findForAdministration(id).orElseThrow(ResourceNotFoundException::new);
-    if (user.getStatus() == User.Status.INACTIVE) return;
+    if (user.getStatus() == User.Status.INACTIVE) {
+      return;
+    }
     user.setStatus(User.Status.INACTIVE);
     users.flush();
     refresh.revokeUser(id);
-    record(PeopleActivity.Action.USER_DEACTIVATED, id);
+    audit.record(PeopleActivity.Action.USER_DEACTIVATED, id);
   }
 
   @Transactional
@@ -96,16 +91,7 @@ public class UserAdminService {
     user.setPasswordHash(passwords.encode(temporaryPassword));
     user.setMustChangePassword(true);
     users.saveAndFlush(user);
-    record(PeopleActivity.Action.USER_CREATED, user.getId());
+    audit.record(PeopleActivity.Action.USER_CREATED, user.getId());
     return new CreatedUserResponse(UserResponse.from(user), temporaryPassword);
-  }
-
-  private void record(PeopleActivity.Action action, UUID id) {
-    events.publishEvent(
-        new PeopleActivity(
-            TenantContext.current().orElseThrow(),
-            auditor.getCurrentAuditor().orElseThrow(),
-            action,
-            id));
   }
 }
