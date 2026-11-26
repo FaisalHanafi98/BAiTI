@@ -53,6 +53,20 @@ public class ResidentService {
     return residents.findById(residentId).orElseThrow(ResourceNotFoundException::new);
   }
 
+  public Resident requireActiveResidentForUser(UUID userId) {
+    return residents
+        .findByUserIdAndStatus(userId, Resident.Status.ACTIVE)
+        .orElseThrow(ResourceNotFoundException::new);
+  }
+
+  public java.util.List<UUID> allResidentIdsForUser(UUID userId) {
+    return residents.findByUserId(userId).stream().map(Resident::getId).toList();
+  }
+
+  public boolean ownsResident(UUID userId, UUID residentId) {
+    return residents.existsByIdAndUserId(residentId, userId);
+  }
+
   public java.util.List<UUID> activePortalUserIdsForUnit(UUID unitId) {
     return residents.findByUnitIdAndStatus(unitId, Resident.Status.ACTIVE).stream()
         .map(Resident::getUser)

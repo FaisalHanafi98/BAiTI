@@ -12,6 +12,8 @@ public interface ResidentRepository
 
   List<Resident> findByUnitIdAndStatus(UUID unitId, Resident.Status status);
 
+  List<Resident> findByUserId(UUID userId);
+
   List<Resident> findByUserIdAndStatusOrderByIdAsc(UUID userId, Resident.Status status);
 
   Optional<Resident> findByUserIdAndStatus(UUID userId, Resident.Status status);

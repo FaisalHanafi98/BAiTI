@@ -120,6 +120,10 @@ public class UnitService {
     return require(id);
   }
 
+  public void requireBlockExists(UUID blockId) {
+    blocks.require(blockId);
+  }
+
   public java.util.List<Unit> listUnitsForBilling(UUID blockId) {
     if (blockId != null) {
       blocks.require(blockId);

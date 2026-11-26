@@ -2,6 +2,7 @@ package my.baiti.people;
 
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import my.baiti.common.ResourceNotFoundException;
@@ -36,7 +37,15 @@ public class UserAdminService {
   }
 
   public UserResponse get(UUID id) {
-    return UserResponse.from(users.findById(id).orElseThrow(ResourceNotFoundException::new));
+    return UserResponse.from(requireUser(id));
+  }
+
+  public User requireUser(UUID id) {
+    return users.findById(id).orElseThrow(ResourceNotFoundException::new);
+  }
+
+  public List<UUID> activeUserIdsByRole(String roleName) {
+    return users.findActiveUserIdsByRoleName(roleName);
   }
 
   public PeoplePage<UserResponse> list(Pageable page) {
