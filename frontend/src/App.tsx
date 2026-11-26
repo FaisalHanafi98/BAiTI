@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom'
 import { browserSession, useSession } from './auth/browser'
 import { Login, Password } from './auth/Forms'
+import { Bills } from './finance/Bills'
+import { MyBills } from './finance/MyBills'
+import { PaymentMethods } from './finance/PaymentMethods'
 import { Property } from './property/Property'
 import { Household } from './people/Household'
 import { Residents } from './people/Residents'
@@ -16,6 +19,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   if (session.kind !== 'signed-in') return <Navigate to="/login" replace />
   const showProperty = browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
   const showResidents = browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
+  const showBills = browserSession.can('BILL_READ_ALL') || browserSession.can('BILL_MANAGE') || browserSession.can('PAYMENT_RECORD')
+  const showMyBills = browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -26,6 +31,9 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {browserSession.can('ROLE_MANAGE') && <NavLink to="/people/roles">{t('people.roles')}</NavLink>}
         {showResidents && <NavLink to="/people/residents">{t('people.residents')}</NavLink>}
         {browserSession.can('FAMILY_MANAGE_OWN') && <NavLink to="/people/family">{t('people.household')}</NavLink>}
+        {showBills && <NavLink to="/finance/bills">{t('finance.bills')}</NavLink>}
+        {showMyBills && <NavLink to="/finance/my-bills">{t('finance.myBills')}</NavLink>}
+        {browserSession.can('PAYMENT_METHOD_MANAGE') && <NavLink to="/finance/payment-methods">{t('finance.paymentMethods')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -82,6 +90,17 @@ export function App() {
           ? <Residents /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/people/family" element={browserSession.can('FAMILY_MANAGE_OWN') ? <Household /> : <Navigate to="/dashboard" replace />} />
+      <Route path="/finance/bills" element={
+        browserSession.can('BILL_READ_ALL') || browserSession.can('BILL_MANAGE') || browserSession.can('PAYMENT_RECORD')
+          ? <Bills /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/finance/my-bills" element={
+        browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
+          ? <MyBills /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/finance/payment-methods" element={
+        browserSession.can('PAYMENT_METHOD_MANAGE') ? <PaymentMethods /> : <Navigate to="/dashboard" replace />
+      } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
           ? <Property /> : <Navigate to="/dashboard" replace />
