@@ -8,6 +8,7 @@ import { ComplaintDetail } from './complaints/ComplaintDetail'
 import { ComplaintQueue } from './complaints/ComplaintQueue'
 import { MyComplaints } from './complaints/MyComplaints'
 import { SubmitComplaint } from './complaints/SubmitComplaint'
+import { Dashboard } from './dashboard/Dashboard'
 import { MyRequests } from './maintenance/MyRequests'
 import { RequestDetail } from './maintenance/RequestDetail'
 import { RequestQueue } from './maintenance/RequestQueue'
@@ -62,26 +63,6 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
     </header>
     <main className="content"><Outlet /></main>
   </div>
-}
-
-function Dashboard() {
-  const { t } = useTranslation()
-  const session = useSession()
-  const [status, setStatus] = useState<'checking' | 'sessionActive' | 'errors.unavailable'>()
-  if (session.kind !== 'signed-in') return null
-  return <section className="card">
-    <p className="eyebrow">{t('workspace')}</p>
-    <h1>{t('welcome', { name: session.user.name })}</h1>
-    <p>{t('role')} <strong>{session.user.role}</strong></p>
-    <button className="secondary" disabled={status === 'checking'} onClick={async () => {
-      setStatus('checking')
-      try {
-        await browserSession.api.get('/api/auth/me')
-        setStatus('sessionActive')
-      } catch { setStatus('errors.unavailable') }
-    }}>{t('checkSession')}</button>
-    {status && <p className={status === 'errors.unavailable' ? 'callout error' : 'callout'} data-tone={status === 'errors.unavailable' ? 'danger' : 'notice'} role="status">{t(status)}</p>}
-  </section>
 }
 
 export function App() {

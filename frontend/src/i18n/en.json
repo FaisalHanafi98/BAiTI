@@ -289,5 +289,19 @@
     "note": "Update message",
     "rejectNoteRequired": "Enter a reason before rejecting this request.",
     "invalidTransition": "This status change is no longer allowed. Reload and check the latest state."
+  },
+  "dashboardView": {
+    "openComplaints": "Open complaints",
+    "pendingMaintenance": "Pending maintenance",
+    "unpaidBills": "Unpaid or overdue bills",
+    "occupancy": "Unit occupancy",
+    "occupancyRatio": "{{occupied}} / {{total}} units",
+    "outstandingBalance": "Outstanding balance",
+    "openBills": "Open bills",
+    "activeMaintenance": "Active maintenance",
+    "occupiedUnits": "Occupied units",
+    "unreadNotifications": "Unread notifications",
+    "recentActivity": "Recent activity",
+    "emptyActivity": "No recent activity recorded yet."
   }
 }
