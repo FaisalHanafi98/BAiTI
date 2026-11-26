@@ -97,6 +97,10 @@ input, select, textarea {
     background-color var(--duration-fast) var(--ease-out-quart);
 }
 textarea { min-height: 5.5rem; resize: vertical; }
+input[type="checkbox"] { width: 1.35rem; height: 1.35rem; min-height: 1.35rem; flex: none; margin: 0; }
+label.row { display: flex; align-items: center; gap: .6rem; min-height: var(--control-min-height); font-weight: 550; cursor: pointer; }
+fieldset { border: 1px solid var(--border-subtle); border-radius: .55rem; padding: .75rem 1rem; margin: 0; display: grid; gap: .25rem; min-width: 0; }
+legend { font-weight: 650; padding: 0 .35rem; }
 
 label { display: grid; gap: .35rem; font-weight: 650; min-width: 0; }
 label .error { font-size: .88rem; font-weight: 500; }

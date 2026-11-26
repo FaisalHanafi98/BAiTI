@@ -1,5 +1,28 @@
 # BAiTI — Current Status
 
+## P09 resident registration, household, role permissions & J1 verified — 26 November 2026
+
+Completed the remaining P09 People slices on `igumi`: tenant resident
+registration and unit binding (`POST`/`PUT /api/residents`), automatic unit
+occupancy transitions (`VACANT` <-> `OCCUPIED` via `UnitService`), resident
+move-out (`POST /api/residents/{id}/move-out`, soft `MOVED_OUT` history, linked
+portal deactivation + refresh revocation), own-scope family member CRUD
+(`/api/residents/{residentId}/family-members` + `GET /api/residents/me`), Guard
+name+unit projection, and tenant role-permission editing + custom role CRUD
+with `is_system` `409` delete protection (`/api/roles`). Exported updated
+`backend/openapi.json` (`25` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`214` files clean), `151`
+unit/architecture tests, and `194` native PostgreSQL `16.15` integration tests
+(`RolePermissionsIT`, `ResidentAndFamilyIT`, `PermissionMatrixIT` with all `15`
+new endpoints classified). Frontend passed ESLint (`--max-warnings 0`),
+`tsc --noEmit`, `18` Vitest tests, Vite production build (`154.14 kB` gzip JS),
+and the Chrome end-to-end Journey J1 spec (`tests/browser/journey_j1.spec.ts`)
+with `375x812` + `prefers-reduced-motion: reduce` verification. Next product
+packets: P10 Finance (and P06 hosted CI before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-26_p09_residents_roles_j1.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_p09_residents_roles_j1.md).
+
 ## Governance reconciliation and enterprise gates verified — 26 November 2026
 
 Reconciled BAiTI workspace tooling and deterministic quality gates on `igumi`
