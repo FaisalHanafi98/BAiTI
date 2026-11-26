@@ -1,0 +1,63 @@
+# Locally authored under P06 (G-PUSH gate not yet executed on GitHub).
+name: CI Frontend
+
+on:
+  pull_request:
+    branches: [main, dev, igumi]
+    paths:
+      - 'frontend/**'
+      - 'backend/openapi.json'
+      - '.github/workflows/ci-frontend.yml'
+  push:
+    branches: [main, dev]
+    paths:
+      - 'frontend/**'
+      - 'backend/openapi.json'
+      - '.github/workflows/ci-frontend.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Verify generated OpenAPI client types are up to date
+        run: |
+          npm run generate:api
+          git diff --exit-code src/api/types.gen.ts
+
+      - name: Lint, typecheck, unit tests, and production build
+        run: |
+          npm run lint -- --max-warnings 0
+          npm run typecheck
+          npm test
+          npm run build
