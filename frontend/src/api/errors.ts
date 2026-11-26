@@ -6,7 +6,7 @@ export function isWriteUnconfirmed(error: unknown) {
 
 export function describeError(
   error: unknown,
-  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints',
+  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance',
 ) {
   if (!axios.isAxiosError(error)) return { key: 'errors.unavailable' }
   const status = error.response?.status
@@ -29,6 +29,7 @@ export function describeError(
     if (context === 'finance' && Array.isArray(fields) && fields.some((field) => field?.field === 'amountPaid')) return { key: 'finance.overpay' }
     if (context === 'complaints' && Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'complaints.duplicateCategory' }
     if (context === 'complaints' && Array.isArray(fields) && fields.some((field) => field?.field === 'status')) return { key: 'complaints.invalidTransition' }
+    if (context === 'maintenance' && Array.isArray(fields) && fields.some((field) => field?.field === 'status')) return { key: 'maintenance.invalidTransition' }
     if (Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'errors.duplicateBlock' }
     if (Array.isArray(fields) && fields.some((field) => field?.field === 'unitNo')) return { key: 'errors.duplicateUnit' }
     return { key: 'errors.conflict' }

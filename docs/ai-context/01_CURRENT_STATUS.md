@@ -1,5 +1,32 @@
 # BAiTI — Current Status
 
+## P12 Maintenance module & E2E verified — 27 November 2026
+
+Completed the P12 Maintenance increment (`PACKET_12_maintenance.md`) on `igumi`:
+priority-aware staff queue (`/api/maintenance-requests` filterable by `status`,
+`priority`, and `blockId`, default-ordered `URGENT > HIGH > MEDIUM > LOW` then
+age), own-unit submission with `residentId`/`unitId` staff on-behalf support
+(`POST /api/maintenance-requests`), requester own-scope reads and `404` isolation
+(`/api/maintenance-requests/my`, `/{id}`), pure `MaintenanceStateMachine` guard
+(`PENDING -> APPROVED -> IN_PROGRESS -> COMPLETED`, `PENDING -> REJECTED` with
+mandatory message), pessimistic `FOR UPDATE` transitions (`/api/maintenance-requests/{id}/transition`),
+and synchronous Manager/requester notifications via `TenantActivityWriter`.
+Exported updated `backend/openapi.json` (`46` paths) and regenerated
+`frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`278` files clean), `301`
+unit/architecture tests (`50` exhaustive `MaintenanceStateMachineTest` cases),
+and `202` native PostgreSQL `16.15` integration tests (`MaintenanceModuleIT`,
+`PermissionMatrixIT` with all `5` Maintenance endpoints classified). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `26` Vitest tests (including
+`tests/maintenance.test.tsx`), Vite production build (`163.53 kB` gzip JS), and
+live Chrome round-trip verification (`tests/browser/maintenance_flow.spec.ts`)
+with `375x812` + `prefers-reduced-motion: reduce` and verified notification
+counts (`1` Manager, `3` Resident). Next product packet: P13 Dashboards &
+Observability (plus P06 hosted CI before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-27_p12_maintenance.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p12_maintenance.md).
+
 ## P11 Complaints & Journey J3 verified — 27 November 2026
 
 Completed the P11 Complaints increment (`PACKET_11_complaints.md`) on `igumi`:

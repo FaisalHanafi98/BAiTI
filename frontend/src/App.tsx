@@ -8,6 +8,10 @@ import { ComplaintDetail } from './complaints/ComplaintDetail'
 import { ComplaintQueue } from './complaints/ComplaintQueue'
 import { MyComplaints } from './complaints/MyComplaints'
 import { SubmitComplaint } from './complaints/SubmitComplaint'
+import { MyRequests } from './maintenance/MyRequests'
+import { RequestDetail } from './maintenance/RequestDetail'
+import { RequestQueue } from './maintenance/RequestQueue'
+import { SubmitRequest } from './maintenance/SubmitRequest'
 import { Bills } from './finance/Bills'
 import { MyBills } from './finance/MyBills'
 import { PaymentMethods } from './finance/PaymentMethods'
@@ -28,6 +32,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const showMyBills = browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
   const showComplaintsQueue = browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_PROGRESS')
   const showMyComplaints = browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
+  const showMaintenanceQueue = browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_PROGRESS')
+  const showMyMaintenance = browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_CREATE_OWN')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -44,6 +50,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showComplaintsQueue && <NavLink to="/complaints" end>{t('complaints.queue')}</NavLink>}
         {showMyComplaints && <NavLink to="/complaints/my">{t('complaints.myComplaints')}</NavLink>}
         {browserSession.can('COMPLAINT_CATEGORY_MANAGE') && <NavLink to="/complaints/categories">{t('complaints.categories')}</NavLink>}
+        {showMaintenanceQueue && <NavLink to="/maintenance" end>{t('maintenance.queue')}</NavLink>}
+        {showMyMaintenance && <NavLink to="/maintenance/my">{t('maintenance.myRequests')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -129,6 +137,22 @@ export function App() {
       <Route path="/complaints/:id" element={
         browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_PROGRESS')
           ? <ComplaintDetail /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/maintenance" element={
+        browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_PROGRESS')
+          ? <RequestQueue /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/maintenance/my" element={
+        browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_CREATE_OWN')
+          ? <MyRequests /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/maintenance/new" element={
+        browserSession.can('MAINTENANCE_CREATE_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
+          ? <SubmitRequest /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/maintenance/:id" element={
+        browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
+          ? <RequestDetail /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
