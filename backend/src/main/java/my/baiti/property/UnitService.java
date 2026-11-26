@@ -120,6 +120,14 @@ public class UnitService {
     return require(id);
   }
 
+  public java.util.List<Unit> listUnitsForBilling(UUID blockId) {
+    if (blockId != null) {
+      blocks.require(blockId);
+      return units.findByBlockId(blockId);
+    }
+    return units.findAll();
+  }
+
   @Transactional
   public void syncOccupancy(UUID unitId, boolean occupied) {
     var unit = require(unitId);

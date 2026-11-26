@@ -49,6 +49,26 @@ public class ResidentService {
     this.audit = audit;
   }
 
+  public Resident requireResident(UUID residentId) {
+    return residents.findById(residentId).orElseThrow(ResourceNotFoundException::new);
+  }
+
+  public java.util.List<UUID> activePortalUserIdsForUnit(UUID unitId) {
+    return residents.findByUnitIdAndStatus(unitId, Resident.Status.ACTIVE).stream()
+        .map(Resident::getUser)
+        .filter(java.util.Objects::nonNull)
+        .map(User::getId)
+        .distinct()
+        .toList();
+  }
+
+  public java.util.List<UUID> activeUnitIdsForUser(UUID userId) {
+    return residents.findByUserIdAndStatusOrderByIdAsc(userId, Resident.Status.ACTIVE).stream()
+        .map(resident -> resident.getUnit().getId())
+        .distinct()
+        .toList();
+  }
+
   public PeoplePage<ResidentView> list(
       TenantPrincipal actor, UUID unitId, String status, Pageable page) {
     boolean guard = actor.roles().contains("Guard");

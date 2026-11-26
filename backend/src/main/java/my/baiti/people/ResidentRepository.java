@@ -10,6 +10,10 @@ public interface ResidentRepository
     extends JpaRepository<Resident, UUID>, JpaSpecificationExecutor<Resident> {
   List<Resident> findByUnitId(UUID unitId);
 
+  List<Resident> findByUnitIdAndStatus(UUID unitId, Resident.Status status);
+
+  List<Resident> findByUserIdAndStatusOrderByIdAsc(UUID userId, Resident.Status status);
+
   Optional<Resident> findByUserIdAndStatus(UUID userId, Resident.Status status);
 
   boolean existsByIdAndUserId(UUID residentId, UUID userId);
