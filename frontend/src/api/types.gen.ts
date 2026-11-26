@@ -102,6 +102,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/complaint-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateCategory"];
+        post?: never;
+        delete: operations["deleteCategory"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/blocks/{id}": {
         parameters: {
             query?: never;
@@ -242,6 +258,54 @@ export interface paths {
         get: operations["listPaymentMethods"];
         put?: never;
         post: operations["createPaymentMethod"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/complaints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listComplaints"];
+        put?: never;
+        post: operations["createComplaint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/complaints/{id}/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addUpdate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/complaint-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCategories"];
+        put?: never;
+        post: operations["createCategory"];
         delete?: never;
         options?: never;
         head?: never;
@@ -536,6 +600,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/complaints/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getComplaint"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/complaints/my": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMyComplaints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bills/{id}": {
         parameters: {
             query?: never;
@@ -695,6 +791,16 @@ export interface components {
             description?: string;
             active?: boolean;
         };
+        ComplaintCategoryRequest: {
+            name: string;
+            description?: string;
+        };
+        ComplaintCategoryResponse: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            description?: string;
+        };
         UpdateBlockRequest: {
             name: string;
             description?: string;
@@ -741,6 +847,54 @@ export interface components {
             email?: string;
             /** @enum {string} */
             residentType: "OWNER" | "TENANT";
+        };
+        CreateComplaintRequest: {
+            /** Format: uuid */
+            categoryId: string;
+            title: string;
+            description: string;
+            /** Format: uuid */
+            residentId?: string;
+            attachmentKey?: string;
+        };
+        ComplaintDetailResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            residentId?: string;
+            residentName?: string;
+            /** Format: uuid */
+            unitId?: string;
+            unitNo?: string;
+            blockName?: string;
+            /** Format: uuid */
+            categoryId?: string;
+            categoryName?: string;
+            title?: string;
+            description?: string;
+            /** @enum {string} */
+            status?: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED" | "REJECTED";
+            /** Format: date-time */
+            submittedAt?: string;
+            attachmentKey?: string;
+            updates?: components["schemas"]["ComplaintUpdateResponse"][];
+        };
+        ComplaintUpdateResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            userId?: string;
+            updatedByName?: string;
+            message?: string;
+            /** @enum {string} */
+            status?: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED" | "REJECTED";
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        AddComplaintUpdateRequest: {
+            /** @enum {string} */
+            status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED" | "REJECTED";
+            message?: string;
         };
         CreateBlockRequest: {
             name: string;
@@ -949,6 +1103,38 @@ export interface components {
             page?: number;
             /** Format: int32 */
             size?: number;
+        };
+        ComplaintPageComplaintResponse: {
+            content?: components["schemas"]["ComplaintResponse"][];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+        };
+        ComplaintResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            residentId?: string;
+            residentName?: string;
+            /** Format: uuid */
+            unitId?: string;
+            unitNo?: string;
+            blockName?: string;
+            /** Format: uuid */
+            categoryId?: string;
+            categoryName?: string;
+            title?: string;
+            description?: string;
+            /** @enum {string} */
+            status?: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED" | "REJECTED";
+            /** Format: date-time */
+            submittedAt?: string;
+            attachmentKey?: string;
         };
         PropertyPageBlockResponse: {
             content?: components["schemas"]["BlockResponse"][];
@@ -1242,6 +1428,52 @@ export interface operations {
         };
     };
     deletePaymentMethod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComplaintCategoryRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintCategoryResponse"];
+                };
+            };
+        };
+    };
+    deleteCategory: {
         parameters: {
             query?: never;
             header?: never;
@@ -1669,6 +1901,130 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaymentMethodResponse"];
+                };
+            };
+        };
+    };
+    listComplaints: {
+        parameters: {
+            query?: {
+                status?: string;
+                categoryId?: string;
+                blockId?: string;
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintPageComplaintResponse"];
+                };
+            };
+        };
+    };
+    createComplaint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateComplaintRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintDetailResponse"];
+                };
+            };
+        };
+    };
+    addUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddComplaintUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintDetailResponse"];
+                };
+            };
+        };
+    };
+    listCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintCategoryResponse"][];
+                };
+            };
+        };
+    };
+    createCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComplaintCategoryRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintCategoryResponse"];
                 };
             };
         };
@@ -2221,6 +2577,55 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["FinancePagePaymentResponse"];
+                };
+            };
+        };
+    };
+    getComplaint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintDetailResponse"];
+                };
+            };
+        };
+    };
+    listMyComplaints: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComplaintPageComplaintResponse"];
                 };
             };
         };

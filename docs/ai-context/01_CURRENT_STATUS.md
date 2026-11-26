@@ -1,5 +1,33 @@
 # BAiTI — Current Status
 
+## P11 Complaints & Journey J3 verified — 27 November 2026
+
+Completed the P11 Complaints increment (`PACKET_11_complaints.md`) on `igumi`:
+tenant complaint categories CRUD (`/api/complaint-categories` with referenced
+`409` delete protection), complaint submission auto-deriving active resident +
+unit or allowing `COMPLAINT_PROGRESS` staff on-behalf creation (`POST /api/complaints`),
+exhaustive `ComplaintStateMachine` guard (`OPEN`, `IN_PROGRESS`, `RESOLVED`,
+`CLOSED`, `REJECTED` including resident reopen `RESOLVED -> IN_PROGRESS` and
+resident/staff close), pessimistic `FOR UPDATE` transitions writing chronological
+`complaint_updates` trail entries with mandatory messages on `RESOLVED` and
+`REJECTED` (`POST /api/complaints/{id}/updates`), own-scope `404` isolation,
+and synchronous notification fan-out (`OPEN` -> active `Manager` users; all
+other transitions -> complaint resident). Exported updated `backend/openapi.json`
+(`42` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`263` files clean), `251`
+unit/architecture tests (`100` exhaustive `ComplaintStateMachineTest` matrix
+cases), and `200` native PostgreSQL `16.15` integration tests (`ComplaintModuleIT`,
+and `PermissionMatrixIT` covering all `9` new Complaints endpoints). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `24` Vitest tests (including
+`tests/complaints.test.tsx`), Vite production build (`161.84 kB` gzip JS), and
+live Chrome end-to-end Journey J3 (`tests/browser/journey_j3.spec.ts`) with
+`375x812` + `prefers-reduced-motion: reduce` verification and verified
+notification counts (`1` Manager, `3` Resident). Next product packets: P12
+Maintenance and P13 Dashboards & Observability (plus P06 hosted CI before merge).
+See the [session record](02_SESSION_HISTORY/2026-11-27_p11_complaints.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p11_complaints.md).
+
 ## P10 Finance & Journey J2 verified — 26 November 2026
 
 Completed the P10 Finance increment (`PACKET_10_finance.md`) on `igumi`: tenant
