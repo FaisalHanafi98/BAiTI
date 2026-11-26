@@ -62,3 +62,8 @@ GET,/api/complaints/my,COMPLAINT_READ_OWN
 GET,/api/complaints/{id},COMPLAINT_READ_ALL|COMPLAINT_READ_OWN
 POST,/api/complaints,COMPLAINT_CREATE_OWN|COMPLAINT_PROGRESS
 POST,/api/complaints/{id}/updates,COMPLAINT_PROGRESS|COMPLAINT_CREATE_OWN|COMPLAINT_READ_OWN
+GET,/api/maintenance-requests,MAINTENANCE_READ_ALL
+GET,/api/maintenance-requests/my,MAINTENANCE_READ_OWN
+GET,/api/maintenance-requests/{id},MAINTENANCE_READ_ALL|MAINTENANCE_READ_OWN
+POST,/api/maintenance-requests,MAINTENANCE_CREATE_OWN|MAINTENANCE_PROGRESS
+POST,/api/maintenance-requests/{id}/transition,MAINTENANCE_PROGRESS
