@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import my.baiti.common.ApiError;
+import org.slf4j.MDC;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 public final class TenantContextFilter extends OncePerRequestFilter {
@@ -27,7 +28,13 @@ public final class TenantContextFilter extends OncePerRequestFilter {
       boolean health = path.equals("/actuator/health") || path.startsWith("/actuator/health/");
       if (!platform && !health) {
         try {
-          resolver.resolve(request).ifPresent(TenantContext::set);
+          resolver
+              .resolve(request)
+              .ifPresent(
+                  id -> {
+                    TenantContext.set(id);
+                    MDC.put("tenantId", id.toString());
+                  });
         } catch (TenantResolutionException failure) {
           ApiError.write(
               request, response, HttpServletResponse.SC_UNAUTHORIZED, "Authentication failed");
@@ -36,6 +43,7 @@ public final class TenantContextFilter extends OncePerRequestFilter {
       }
       chain.doFilter(request, response);
     } finally {
+      MDC.remove("tenantId");
       TenantContext.clear();
     }
   }

@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.Collections;
 import my.baiti.common.ApiError;
 import my.baiti.tenancy.TenantContext;
+import org.slf4j.MDC;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -56,10 +57,12 @@ public final class JwtAuthenticationFilter extends OncePerRequestFilter {
       var context = SecurityContextHolder.createEmptyContext();
       context.setAuthentication(authentication);
       SecurityContextHolder.setContext(context);
+      MDC.put("userId", principal.userId().toString());
       chain.doFilter(request, response);
     } catch (BadCredentialsException invalid) {
       reject(request, response, HttpServletResponse.SC_UNAUTHORIZED);
     } finally {
+      MDC.remove("userId");
       SecurityContextHolder.clearContext();
     }
   }

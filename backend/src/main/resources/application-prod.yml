@@ -32,6 +32,9 @@ management:
       show-details: never
 
 logging:
+  structured:
+    format:
+      console: ecs
   level:
     my.baiti: INFO
     org.hibernate.SQL: WARN

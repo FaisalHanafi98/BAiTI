@@ -13,9 +13,15 @@ import org.springframework.jdbc.datasource.AbstractDataSource;
 public final class TenantAwareDataSource extends AbstractDataSource {
 
   private final HikariDataSource pool;
+  private final Runnable missingContextHook;
 
   public TenantAwareDataSource(HikariDataSource pool) {
+    this(pool, () -> {});
+  }
+
+  public TenantAwareDataSource(HikariDataSource pool, Runnable missingContextHook) {
     this.pool = pool;
+    this.missingContextHook = missingContextHook != null ? missingContextHook : () -> {};
   }
 
   @Override
@@ -30,6 +36,7 @@ public final class TenantAwareDataSource extends AbstractDataSource {
           statement.execute();
         }
       } else {
+        missingContextHook.run();
         reset(connection);
       }
       return guard(connection);
