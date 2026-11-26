@@ -18,6 +18,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
   boolean existsByEmail(String email);
 
+  boolean existsByRoleId(UUID roleId);
+
   @Lock(LockModeType.PESSIMISTIC_WRITE)
   @Query("select u from User u where u.id = :id")
   Optional<User> findForAdministration(@Param("id") UUID id);
