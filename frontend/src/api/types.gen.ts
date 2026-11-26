@@ -664,6 +664,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/complaints/{id}": {
         parameters: {
             query?: never;
@@ -1212,6 +1228,51 @@ export interface components {
             page?: number;
             /** Format: int32 */
             size?: number;
+        };
+        DashboardResponse: {
+            role?: string;
+            view?: string;
+            staff?: components["schemas"]["StaffMetrics"];
+            resident?: components["schemas"]["ResidentMetrics"];
+            guard?: components["schemas"]["GuardMetrics"];
+            /** Format: int64 */
+            unreadNotifications?: number;
+            recentActivity?: components["schemas"]["RecentActivity"][];
+        };
+        GuardMetrics: {
+            /** Format: int64 */
+            occupiedUnits?: number;
+            note?: string;
+        };
+        RecentActivity: {
+            kind?: string;
+            title?: string;
+            detail?: string;
+            /** Format: date-time */
+            occurredAt?: string;
+        };
+        ResidentMetrics: {
+            outstandingBalance?: string;
+            /** Format: int64 */
+            openBills?: number;
+            /** Format: int64 */
+            openComplaints?: number;
+            /** Format: int64 */
+            openMaintenance?: number;
+        };
+        StaffMetrics: {
+            /** Format: int64 */
+            openComplaints?: number;
+            /** Format: int64 */
+            pendingMaintenance?: number;
+            /** Format: int64 */
+            unpaidOrOverdueBills?: number;
+            /** Format: int64 */
+            totalUnits?: number;
+            /** Format: int64 */
+            occupiedUnits?: number;
+            /** Format: int64 */
+            occupancyPercent?: number;
         };
         ComplaintPageComplaintResponse: {
             content?: components["schemas"]["ComplaintResponse"][];
@@ -2815,6 +2876,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MaintenancePageMaintenanceResponse"];
+                };
+            };
+        };
+    };
+    getDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DashboardResponse"];
                 };
             };
         };

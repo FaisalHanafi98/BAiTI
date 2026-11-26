@@ -1,5 +1,36 @@
 # BAiTI — Current Status
 
+## P13 Dashboards & Observability verified — 27 November 2026
+
+Completed the P13 Dashboards & Observability Hardening increment
+(`PACKET_13_dashboards_observability.md`) on `igumi`: role-shaped single
+dashboard endpoint (`GET /api/dashboard`) querying indexed aggregates under
+RLS for `STAFF` (open complaints, pending maintenance, unpaid/overdue bills,
+occupancy %, recent audit activity), `RESIDENT` (own unit outstanding balance,
+open bills, open complaints, active maintenance, notifications), and `GUARD`
+(occupied units count + P16 placeholder), custom Micrometer counters via
+`BaitiMetrics` (`baiti_login_failures_total`, `baiti_listener_failures_total`,
+`baiti_rls_missing_context_total`) exposed on `/actuator/prometheus`,
+`RequestCorrelationFilter` (`X-Request-Id` generation/echoing + `requestId`,
+`tenantId`, `userId` MDC propagation), `perf/k6/{load,stress,soak}.js` +
+`perf/README.md`, `docs/testing/PERF_BASELINE.md`, and
+`docs/deployment/OBSERVABILITY_RUNBOOK.md`. Exported updated
+`backend/openapi.json` (`47` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`285` files clean), `303`
+unit/architecture tests (`RequestCorrelationFilterTest` + `ArchitectureTest`),
+and `204` native PostgreSQL `16.15` integration tests (`DashboardAndObservabilityIT`,
+`PermissionMatrixIT` with `GET /api/dashboard`, `TenantIsolationIT`). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `28` Vitest tests (`8` files
+including `tests/dashboard.test.tsx`), Vite production build (`164.27 kB` gzip
+JS), live Chrome role dashboard check (`tests/browser/dashboard_roles.spec.ts`),
+rehearsed `< 2 min` trace drill (`237.3 ms`), and local HTTP diagnostic
+benchmark (`GET /api/dashboard` p95 `99.87 ms`, `GET /api/bills` p95 `161.26 ms`,
+`0` errors). Next packets: P18 Deployment / go-live (and P06 hosted CI before
+merge), followed by v1.x P14–P17. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p13_dashboards_obs.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p13_dashboards_obs.md).
+
 ## P12 Maintenance module & E2E verified — 27 November 2026
 
 Completed the P12 Maintenance increment (`PACKET_12_maintenance.md`) on `igumi`:
