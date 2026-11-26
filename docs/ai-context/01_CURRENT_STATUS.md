@@ -1,5 +1,32 @@
 # BAiTI — Current Status
 
+## P10 Finance & Journey J2 verified — 26 November 2026
+
+Completed the P10 Finance increment (`PACKET_10_finance.md`) on `igumi`: tenant
+payment-method CRUD (`/api/payment-methods` with referenced-method `409` delete
+guard), unit bill issuance and bulk block issuance (`/api/bills`, `/api/bills/bulk`),
+unpaid-only bill cancellation with reason (`/api/bills/{id}/cancel`), append-only
+payment recording with `SELECT ... FOR UPDATE` bill row locking and concurrent
+overpayment prevention (`/api/bills/{billId}/payments`), `5 MB` magic-byte-checked
+receipt proof storage/download via `StorageService` / `LocalStorageService`
+(`/api/payments/{paymentId}/proof`), resident own-scope bill & payment views
+(`/api/bills/my`, `/api/payments/my`), and synchronous audit + notification
+listeners. Also fixed `FinancePage.bounded` so unsorted default queries apply
+`defaultSort` directly without failing sort-key whitelist mapping. Exported updated
+`backend/openapi.json` (`36` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`241` files clean), `151`
+unit/architecture tests, and `197` native PostgreSQL `16.15` integration tests
+(`FinanceModuleIT`, `PaymentConcurrencyIT`, and `PermissionMatrixIT` with all
+`15` Finance endpoints classified). Frontend passed ESLint (`--max-warnings 0`),
+`tsc --noEmit`, `21` Vitest tests (including `tests/finance.test.tsx`), Vite
+production build (`158.39 kB` gzip JS), and live Chrome end-to-end Journey J2
+(`tests/browser/journey_j2.spec.ts`) with `375x812` + `prefers-reduced-motion:
+reduce` verification. Next product packets: P11+ modules (and P06 hosted CI
+before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-26_p10_finance.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_p10_finance.md).
+
 ## P09 resident registration, household, role permissions & J1 verified — 26 November 2026
 
 Completed the remaining P09 People slices on `igumi`: tenant resident

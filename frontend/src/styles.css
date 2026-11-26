@@ -219,6 +219,7 @@ form > * { min-width: 0; }
 .filters label { flex: 1 1 13rem; }
 
 .table-wrap { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table { border-collapse: collapse; text-align: left; width: 100%; }
 th, td { border-bottom: 1px solid #e3e9e2; padding: .65rem .6rem; vertical-align: middle; }
 th { font-weight: 700; color: var(--text-secondary); }
