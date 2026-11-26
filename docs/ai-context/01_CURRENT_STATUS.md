@@ -1,5 +1,40 @@
 # BAiTI — Current Status
 
+## P06 local CI workflows & branch protection authored — 27 November 2026
+
+Completed local authoring and validation for the P06 CI & Branch Protection
+Foundation increment (`PACKET_06_cicd.md`) on `igumi`, respecting the 27
+October 2026 revision (native Ubuntu PostgreSQL `16` without Docker or
+containers, zero CD stubs since P18 Deployment is deferred, zero remote
+`npm audit` uploads, and local-only commits with zero push prior to `G-PUSH`):
+added `.github/workflows/ci-backend.yml` (native PG 16 provisioning for
+`baiti_migrator`/`baiti_app`, Corretto `21`, gitleaks, `./mvnw -B verify`,
+JaCoCo XML + `openapi.json` verification and artifact upload),
+`.github/workflows/ci-frontend.yml` (`gitleaks/gitleaks-action@v2`, Node `22`,
+`npm ci --ignore-scripts`, `npm run generate:api` + `git diff --exit-code src/api/types.gen.ts`
+freshness check, ESLint `--max-warnings 0`, `tsc --noEmit`, `npm test`,
+`npm run build`), `.github/dependabot.yml` (weekly `maven`, `npm`, and
+`github-actions` updates), `.gitleaks.toml` (allowlists scoped to generated
+OpenAPI files and synthetic test directories), and
+`docs/deployment/BRANCH_PROTECTION.md` (`main`/`dev` review rules, exact
+required status checks `CI Backend / verify-backend` and
+`CI Frontend / verify-frontend`, `70%` backend / `60%` frontend coverage
+expectations, and `G-RLS` merge gate).
+
+Verified locally: SnakeYAML parse validation cleanly passed on
+`.github/workflows/ci-backend.yml`, `.github/workflows/ci-frontend.yml`, and
+`.github/dependabot.yml`; Python `tomllib` validated `.gitleaks.toml`; and
+`npm.cmd --prefix frontend run generate:api` + `git diff --exit-code frontend/src/api/types.gen.ts`
+confirmed zero OpenAPI/TypeScript drift. These workflows are locally authored
+and syntactically validated only — remote GitHub Actions execution remains
+unexecuted pending `G-PUSH`. All non-deferred v1.0 packets (`P00`–`P13` plus
+local `P06`) are complete on `igumi`; `P18` (Deployment/Docker/CD) remains
+deferred pending local RA acceptance and Decision `D3`. Next decision: hold at
+v1.0 local acceptance pending `P18`/`D3` or proceed into v1.x modules
+(`P14` Facilities, `P15` Community, `P16` Visitors, `P17` Notification Centre).
+See the [session record](02_SESSION_HISTORY/2026-11-27_p06_ci_foundation.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p06_ci_foundation.md).
+
 ## P13 Dashboards & Observability verified — 27 November 2026
 
 Completed the P13 Dashboards & Observability Hardening increment
