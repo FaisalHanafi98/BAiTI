@@ -231,6 +231,16 @@ class VisitorModuleIT extends NativePostgresTestSupport {
                     .content(JSON.writeValueAsString(Map.of("approvalCode", todayCode)))))
         .andExpect(status().isNotFound());
 
+    // Host selector slim projection omits phone/email
+    var hostsRes =
+        mvc.perform(as(A, actor, Set.of("VISITOR_CHECKIN"), get("/api/visitors/hosts")))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    assertThat(hostsRes).contains(prefix + "-ResA");
+    assertThat(hostsRes).doesNotContain("0123456789", "resa@example.invalid");
+
     // Walk-in check-in + Guard projection check (NO phone/email in response)
     var walkInBody =
         mvc.perform(

@@ -57,6 +57,12 @@ public class VisitorService {
     return VisitorPage.from(visitors.findAll(filter, bounded).map(VisitorResponse::from));
   }
 
+  public java.util.List<HostResidentView> listHostOptions() {
+    return residents.listActiveResidentOptions().stream()
+        .map(r -> new HostResidentView(r.residentId(), r.name(), r.unitNo()))
+        .toList();
+  }
+
   public VisitorPage<VisitorResponse> listAll(String status, Pageable page) {
     Specification<Visitor> filter = Specification.unrestricted();
     if (status != null && !status.isBlank()) {

@@ -1,5 +1,35 @@
 # BAiTI — Current Status
 
+## P16 Visitors module & Journey J4 Chrome E2E verified — 28 November 2026
+
+Completed the P16 Visitors Module (`PACKET_16_visitors.md`) on `igumi`: added
+`PreRegistrationController` (`/api/visitor-pre-registrations`, `/my`),
+`VisitorController` (`/api/visitors`, `/on-site`, `/hosts`, `/my`, `/check-in`,
+`/{id}/check-out`), `VisitorCodeGenerator` (`8`-char unambiguous alphabet
+excluding `0/O/1/I`), atomic single-use same-day code verification under
+pessimistic lock returning non-enumerable `404 Resource not found` for invalid,
+used, or wrong-date codes, slim Guard projections (`VisitorResponse` &
+`HostResidentView` omitting phone/email), `TenantScopeRunner` + nightly
+`PENDING -> EXPIRED` scheduled job (`@EnableScheduling` in `SchedulingConfig`),
+`VisitorActivity` audit events, `backend/openapi.json` (`68` paths), and
+regenerated `frontend/src/api/types.gen.ts`. Added frontend screens
+(`PreRegisterPage`, `MyVisitorsPage`, `GuardConsolePage`, `WalkInForm`), `visitors`
+error mapping + i18n copy, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`343` files),
+`VisitorCodeGeneratorTest` (`1`), `ArchitectureTest` (`7`), `VisitorModuleIT`
+(`1` covering concurrent code check-in race, date window, slim Guard projections,
+walk-in & check-out, nightly expiry, own-scope isolation, and cross-tenant `404`),
+`PermissionMatrixIT` (`6`), `TenantIsolationIT` (`8`), ESLint `--max-warnings 0`,
+`tsc --noEmit`, `36` Vitest tests (`11` files including `tests/visitors.test.tsx`),
+Vite production build (`606.50 kB` JS / `173.66 kB` gzip), and Chrome Playwright J4
+E2E (`tests/browser/visitors_j4.spec.ts`, `13.5s`) proving Resident (`375x812`,
+`reducedMotion: reduce`) issues 8-char code -> Guard checks in with code & checks
+out -> Resident confirms `Used` and `Checked out`. Next module: P17 Notification
+Centre & Arrears Job. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p16_visitors.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p16_visitors.md).
+
 ## P15 Community module & Chrome E2E verified — 27 November 2026
 
 Completed the P15 Community Module (`PACKET_15_community.md`) on `igumi`: added

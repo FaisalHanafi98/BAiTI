@@ -6,7 +6,7 @@ export function isWriteUnconfirmed(error: unknown) {
 
 export function describeError(
   error: unknown,
-  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance' | 'facilities' | 'community',
+  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance' | 'facilities' | 'community' | 'visitors',
 ) {
   if (!axios.isAxiosError(error)) return { key: 'errors.unavailable' }
   const status = error.response?.status
@@ -19,7 +19,7 @@ export function describeError(
   }
   if (status === 400) return { key: 'errors.invalid' }
   if (status === 403) return { key: 'errors.denied' }
-  if (status === 404) return { key: 'errors.missing' }
+  if (status === 404) return { key: context === 'visitors' ? 'visitors.invalidCodeOrMissing' : 'errors.missing' }
   if (status === 409) {
     const detail = error.response?.data?.detail
     const fields = error.response?.data?.errors

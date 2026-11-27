@@ -12,6 +12,9 @@ public interface ResidentRepository
 
   List<Resident> findByUnitIdAndStatus(UUID unitId, Resident.Status status);
 
+  @org.springframework.data.jpa.repository.EntityGraph(attributePaths = {"unit"})
+  List<Resident> findByStatusOrderByNameAsc(Resident.Status status);
+
   List<Resident> findByUserId(UUID userId);
 
   List<Resident> findByUserIdAndStatusOrderByIdAsc(UUID userId, Resident.Status status);

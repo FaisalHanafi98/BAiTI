@@ -24,6 +24,9 @@ import { ComposeAnnouncementPage } from './community/ComposeAnnouncementPage'
 import { EventsPage } from './community/EventsPage'
 import { FeedPage } from './community/FeedPage'
 import { ManageEventsPage } from './community/ManageEventsPage'
+import { GuardConsolePage } from './visitors/GuardConsolePage'
+import { MyVisitorsPage } from './visitors/MyVisitorsPage'
+import { PreRegisterPage } from './visitors/PreRegisterPage'
 import { Property } from './property/Property'
 import { Household } from './people/Household'
 import { Residents } from './people/Residents'
@@ -49,6 +52,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const showBookingApprovals = browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
   const showAnnouncements = browserSession.can('ANNOUNCEMENT_READ')
   const showEvents = browserSession.can('EVENT_READ')
+  const showMyVisitors = browserSession.can('VISITOR_PREREG_READ_OWN') || browserSession.can('VISITOR_PREREG_CREATE_OWN')
+  const showGuardConsole = browserSession.can('VISITOR_READ_ONSITE') || browserSession.can('VISITOR_CHECKIN') || browserSession.can('VISITOR_CHECKOUT')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -73,6 +78,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showBookingApprovals && <NavLink to="/facilities/approvals">{t('facilities.approvals')}</NavLink>}
         {showAnnouncements && <NavLink to="/community" end>{t('communityHub.feed')}</NavLink>}
         {showEvents && <NavLink to="/community/events">{t('communityHub.events')}</NavLink>}
+        {showMyVisitors && <NavLink to="/visitors/my">{t('visitors.myVisitors')}</NavLink>}
+        {showGuardConsole && <NavLink to="/visitors/guard">{t('visitors.guardConsole')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -186,6 +193,18 @@ export function App() {
       <Route path="/community/events/manage" element={
         browserSession.can('EVENT_MANAGE')
           ? <ManageEventsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/visitors/pre-register" element={
+        browserSession.can('VISITOR_PREREG_CREATE_OWN')
+          ? <PreRegisterPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/visitors/my" element={
+        browserSession.can('VISITOR_PREREG_READ_OWN')
+          ? <MyVisitorsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/visitors/guard" element={
+        browserSession.can('VISITOR_READ_ONSITE') || browserSession.can('VISITOR_CHECKIN') || browserSession.can('VISITOR_CHECKOUT')
+          ? <GuardConsolePage /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
