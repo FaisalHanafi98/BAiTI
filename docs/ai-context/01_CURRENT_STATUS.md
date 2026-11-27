@@ -1,5 +1,32 @@
 # BAiTI — Current Status
 
+## P15 Community module & Chrome E2E verified — 27 November 2026
+
+Completed the P15 Community Module (`PACKET_15_community.md`) on `igumi`: added
+`AnnouncementController` (`/api/announcements`, `/api/announcements/{id}`,
+`/api/announcements/{id}/attachment`) with server-side resident-type audience
+predicates (`ALL`, `OWNERS`, `TENANTS`, staff see all), `StorageService`
+multipart attachment upload/download (`5 MB`, jpg/png/pdf, `nosniff`),
+`EventController` (`/api/events`) with `endDate >= startDate` interval
+validation and `UPCOMING`/`PAST`/`ALL` phase split, `CommunityActivity` audit
+events, `backend/openapi.json` (`60` paths), and regenerated
+`frontend/src/api/types.gen.ts`. Added frontend screens (`FeedPage`,
+`ComposeAnnouncementPage`, `EventsPage`, `ManageEventsPage`), `communityHub` i18n
+copy, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`323` files),
+`CommunityAudiencePolicyTest` (`2`), `ArchitectureTest` (`7`), `CommunityModuleIT`
+(`2` proving owner vs tenant targeting, disallowed `.exe` upload rejection, event
+interval validation, and cross-tenant `404`), `PermissionMatrixIT` (`6`),
+`TenantIsolationIT` (`8`), ESLint `--max-warnings 0`, `tsc --noEmit`, `34` Vitest
+tests (`10` files including `tests/community.test.tsx`), Vite production build
+(`593.78 kB` JS / `171.36 kB` gzip), and Chrome Playwright E2E
+(`tests/browser/community_flow.spec.ts`, `7.0s`) proving Owner sees `OWNERS`
+notice while Tenant sees `TENANTS` notice and neither sees the other. Next
+modules: P16 Visitors, P17 Notification Centre. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p15_community.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p15_community.md).
+
 ## P14 Facilities module & Chrome E2E verified — 27 November 2026
 
 Completed the P14 Facilities Module (`PACKET_14_facilities.md`) on `igumi`:
