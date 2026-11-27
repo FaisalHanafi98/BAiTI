@@ -1,5 +1,32 @@
 # BAiTI — Current Status
 
+## P14 Facilities module & Chrome E2E verified — 27 November 2026
+
+Completed the P14 Facilities Module (`PACKET_14_facilities.md`) on `igumi`:
+added `FacilityController` (`/api/facilities`, `/api/facilities/{id}/slots`),
+`BookingController` (`/api/facility-bookings`, `/api/facility-bookings/my`,
+`POST /api/facility-bookings/{id}/approval`, `POST /api/facility-bookings/{id}/cancel`),
+`BookingStateMachine`, `BookingSlotSchedule` (Asia/Kuala_Lumpur slot start cutoff),
+partial-unique-index (`uq_facility_bookings_slot`) race handling returning
+`409 SLOT_TAKEN` without pre-check-only guards, booker notifications on
+decisions, `FacilityActivity` audit events, `backend/openapi.json` (`55` paths),
+and regenerated `frontend/src/api/types.gen.ts`. Added frontend screens
+(`FacilitiesPage`, `BookFacilityPage`, `MyBookingsPage`, `BookingApprovalsPage`),
+error mapping, i18n keys, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`307` files),
+`BookingStateMachineTest` (`65`), `ArchitectureTest` (`7`), `FacilityModuleIT` (`2`),
+`BookingRaceIT` (`1` concurrent slot race test), `PermissionMatrixIT` (`6`),
+`TenantIsolationIT` (`8`), ESLint `--max-warnings 0`, `tsc --noEmit`, `31` Vitest
+tests (`9` files including `tests/facilities.test.tsx`), Vite production build
+(`578.12 kB` JS / `168.45 kB` gzip), and Chrome Playwright E2E
+(`tests/browser/facilities_flow.spec.ts`, `25.9s`) proving Admin facility setup ->
+Resident 1 (`375x812`, `reducedMotion: reduce`) book -> Manager approve ->
+Resident 2 `409 SLOT_TAKEN` conflict alert round-trip. Next modules: P15 Community,
+P16 Visitors, P17 Notification Centre. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p14_facilities.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p14_facilities.md).
+
 ## P06 local CI workflows & branch protection authored — 27 November 2026
 
 Completed local authoring and validation for the P06 CI & Branch Protection
