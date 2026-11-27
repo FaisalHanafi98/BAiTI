@@ -16,6 +16,10 @@ import { SubmitRequest } from './maintenance/SubmitRequest'
 import { Bills } from './finance/Bills'
 import { MyBills } from './finance/MyBills'
 import { PaymentMethods } from './finance/PaymentMethods'
+import { BookFacilityPage } from './facilities/BookFacilityPage'
+import { BookingApprovalsPage } from './facilities/BookingApprovalsPage'
+import { FacilitiesPage } from './facilities/FacilitiesPage'
+import { MyBookingsPage } from './facilities/MyBookingsPage'
 import { Property } from './property/Property'
 import { Household } from './people/Household'
 import { Residents } from './people/Residents'
@@ -35,6 +39,10 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const showMyComplaints = browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
   const showMaintenanceQueue = browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_PROGRESS')
   const showMyMaintenance = browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_CREATE_OWN')
+  const showFacilities = browserSession.can('FACILITY_READ')
+  const showBookFacility = browserSession.can('BOOKING_CREATE_OWN')
+  const showMyBookings = browserSession.can('BOOKING_READ_OWN')
+  const showBookingApprovals = browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -53,6 +61,10 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {browserSession.can('COMPLAINT_CATEGORY_MANAGE') && <NavLink to="/complaints/categories">{t('complaints.categories')}</NavLink>}
         {showMaintenanceQueue && <NavLink to="/maintenance" end>{t('maintenance.queue')}</NavLink>}
         {showMyMaintenance && <NavLink to="/maintenance/my">{t('maintenance.myRequests')}</NavLink>}
+        {showFacilities && <NavLink to="/facilities" end>{t('facilities.catalogue')}</NavLink>}
+        {showBookFacility && <NavLink to="/facilities/book">{t('facilities.bookFacility')}</NavLink>}
+        {showMyBookings && <NavLink to="/facilities/my-bookings">{t('facilities.myBookings')}</NavLink>}
+        {showBookingApprovals && <NavLink to="/facilities/approvals">{t('facilities.approvals')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -134,6 +146,22 @@ export function App() {
       <Route path="/maintenance/:id" element={
         browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
           ? <RequestDetail /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/facilities" element={
+        browserSession.can('FACILITY_READ')
+          ? <FacilitiesPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/facilities/book" element={
+        browserSession.can('BOOKING_CREATE_OWN')
+          ? <BookFacilityPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/facilities/my-bookings" element={
+        browserSession.can('BOOKING_READ_OWN')
+          ? <MyBookingsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/facilities/approvals" element={
+        browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
+          ? <BookingApprovalsPage /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')

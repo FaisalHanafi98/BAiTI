@@ -6,7 +6,7 @@ export function isWriteUnconfirmed(error: unknown) {
 
 export function describeError(
   error: unknown,
-  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance',
+  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance' | 'facilities',
 ) {
   if (!axios.isAxiosError(error)) return { key: 'errors.unavailable' }
   const status = error.response?.status
@@ -21,7 +21,13 @@ export function describeError(
   if (status === 403) return { key: 'errors.denied' }
   if (status === 404) return { key: 'errors.missing' }
   if (status === 409) {
+    const detail = error.response?.data?.detail
     const fields = error.response?.data?.errors
+    if (context === 'facilities' && detail === 'SLOT_TAKEN') return { key: 'facilities.slotTaken' }
+    if (context === 'facilities' && Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'facilities.duplicateName' }
+    if (context === 'facilities' && Array.isArray(fields) && fields.some((field) => field?.field === 'facilityId')) return { key: 'facilities.unavailable' }
+    if (context === 'facilities' && Array.isArray(fields) && fields.some((field) => field?.field === 'timeSlot')) return { key: 'facilities.cannotCancelAfterStart' }
+    if (context === 'facilities' && Array.isArray(fields) && fields.some((field) => field?.field === 'status')) return { key: 'facilities.invalidTransition' }
     if (context === 'people' && Array.isArray(fields) && fields.some((field) => field?.field === 'email')) return { key: 'people.duplicateEmail' }
     if (context === 'people' && Array.isArray(fields) && fields.some((field) => field?.field === 'userId')) return { key: 'people.duplicatePortalUser' }
     if (context === 'roles' && Array.isArray(fields) && fields.some((field) => field?.field === 'name')) return { key: 'people.duplicateRole' }
