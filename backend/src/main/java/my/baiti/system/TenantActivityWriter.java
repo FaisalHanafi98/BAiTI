@@ -72,6 +72,12 @@ public class TenantActivityWriter {
   }
 
   @EventListener
+  public void append(VisitorActivity activity) {
+    appendResource(
+        activity.tenantId(), activity.actorId(), activity.action().name(), activity.resourceId());
+  }
+
+  @EventListener
   public void notifyUsers(FinanceNotificationEvent notification) {
     insertNotifications(
         notification.tenantId(),
