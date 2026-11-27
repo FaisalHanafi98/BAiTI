@@ -25,7 +25,7 @@ class FinanceAudit {
     events.publishEvent(
         new FinanceActivity(
             TenantContext.current().orElseThrow(),
-            auditor.getCurrentAuditor().orElseThrow(),
+            auditor.getCurrentAuditor().orElse(null),
             action,
             resourceId));
   }

@@ -99,3 +99,8 @@ GET,/api/visitors/hosts,VISITOR_CHECKIN
 GET,/api/visitors/my,VISITOR_PREREG_READ_OWN
 POST,/api/visitors/check-in,VISITOR_CHECKIN
 POST,/api/visitors/{id}/check-out,VISITOR_CHECKOUT
+GET,/api/bills/arrears,BILL_READ_ALL
+GET,/api/notifications,NOTIFICATION_READ_OWN
+GET,/api/notifications/unread-count,NOTIFICATION_READ_OWN
+POST,/api/notifications/{id}/read,NOTIFICATION_READ_OWN
+POST,/api/notifications/read-all,NOTIFICATION_READ_OWN
