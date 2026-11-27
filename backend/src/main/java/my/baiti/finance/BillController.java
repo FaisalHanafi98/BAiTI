@@ -51,6 +51,13 @@ public class BillController {
         .body(bills.listMine(actor, page));
   }
 
+  @GetMapping("/arrears")
+  @PreAuthorize("hasAuthority('BILL_READ_ALL')")
+  public ResponseEntity<FinancePage<ArrearsEntryResponse>> listArrears(
+      @ParameterObject @PageableDefault(size = 20) Pageable page) {
+    return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(bills.listArrears(page));
+  }
+
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyAuthority('BILL_READ_ALL', 'BILL_READ_OWN')")
   public ResponseEntity<BillResponse> getBill(

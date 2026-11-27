@@ -9,6 +9,7 @@ public record FinanceActivity(UUID tenantId, UUID actorId, Action action, UUID r
     PAYMENT_METHOD_DELETED,
     BILL_CREATED,
     BILL_CANCELLED,
+    BILL_OVERDUE,
     PAYMENT_RECORDED
   }
 }

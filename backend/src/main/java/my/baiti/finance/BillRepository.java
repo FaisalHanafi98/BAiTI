@@ -22,6 +22,9 @@ public interface BillRepository extends JpaRepository<Bill, UUID>, JpaSpecificat
 
   List<Bill> findByStatus(Bill.Status status);
 
+  @org.springframework.data.jpa.repository.EntityGraph(attributePaths = {"unit", "unit.block"})
+  List<Bill> findByStatusAndDueDateBefore(Bill.Status status, LocalDate dueDate);
+
   @Lock(LockModeType.PESSIMISTIC_WRITE)
   @Query("select b from Bill b where b.id = :id")
   Optional<Bill> findForPayment(@Param("id") UUID id);

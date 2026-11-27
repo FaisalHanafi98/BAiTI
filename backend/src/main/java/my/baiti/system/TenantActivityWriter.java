@@ -2,8 +2,11 @@ package my.baiti.system;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.UUID;
 import my.baiti.observability.BaitiMetrics;
+import my.baiti.system.channel.NotificationChannel;
+import my.baiti.system.channel.NotificationMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,16 +20,25 @@ public class TenantActivityWriter {
   private static final Logger log = LoggerFactory.getLogger(TenantActivityWriter.class);
   private final JdbcTemplate app;
   private final BaitiMetrics metrics;
+  private final List<NotificationChannel> channels;
 
   public TenantActivityWriter(@Qualifier("appJdbcTemplate") JdbcTemplate app) {
-    this(app, null);
+    this(app, null, List.of());
+  }
+
+  public TenantActivityWriter(
+      @Qualifier("appJdbcTemplate") JdbcTemplate app, BaitiMetrics metrics) {
+    this(app, metrics, List.of());
   }
 
   @Autowired
   public TenantActivityWriter(
-      @Qualifier("appJdbcTemplate") JdbcTemplate app, BaitiMetrics metrics) {
+      @Qualifier("appJdbcTemplate") JdbcTemplate app,
+      BaitiMetrics metrics,
+      List<NotificationChannel> channels) {
     this.app = app;
     this.metrics = metrics;
+    this.channels = channels == null ? List.of() : List.copyOf(channels);
   }
 
   @EventListener
@@ -135,12 +147,23 @@ public class TenantActivityWriter {
     for (var userId : userIds) {
       if (userId != null) {
         try {
+          UUID notificationId = UUID.randomUUID();
           app.update(
-              "INSERT INTO notifications (tenant_id, user_id, title, message) VALUES (?, ?, ?, ?)",
+              "INSERT INTO notifications (id, tenant_id, user_id, title, message) VALUES (?, ?, ?, ?, ?)",
+              notificationId,
               tenantId,
               userId,
               title,
               message);
+          var outbound = new NotificationMessage(notificationId, tenantId, userId, title, message);
+          for (var channel : channels) {
+            try {
+              channel.send(outbound);
+            } catch (RuntimeException channelFailure) {
+              recordListenerFailure(
+                  "notification_channel_" + channel.channelName(), title, channelFailure);
+            }
+          }
         } catch (RuntimeException failure) {
           recordListenerFailure("notification", title, failure);
         }
