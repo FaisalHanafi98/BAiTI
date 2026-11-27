@@ -20,6 +20,10 @@ import { BookFacilityPage } from './facilities/BookFacilityPage'
 import { BookingApprovalsPage } from './facilities/BookingApprovalsPage'
 import { FacilitiesPage } from './facilities/FacilitiesPage'
 import { MyBookingsPage } from './facilities/MyBookingsPage'
+import { ComposeAnnouncementPage } from './community/ComposeAnnouncementPage'
+import { EventsPage } from './community/EventsPage'
+import { FeedPage } from './community/FeedPage'
+import { ManageEventsPage } from './community/ManageEventsPage'
 import { Property } from './property/Property'
 import { Household } from './people/Household'
 import { Residents } from './people/Residents'
@@ -43,6 +47,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
   const showBookFacility = browserSession.can('BOOKING_CREATE_OWN')
   const showMyBookings = browserSession.can('BOOKING_READ_OWN')
   const showBookingApprovals = browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
+  const showAnnouncements = browserSession.can('ANNOUNCEMENT_READ')
+  const showEvents = browserSession.can('EVENT_READ')
   return <div className="layout">
     <header className="header">
       <Link className="brand" to="/dashboard">{t('brand')}</Link>
@@ -65,6 +71,8 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showBookFacility && <NavLink to="/facilities/book">{t('facilities.bookFacility')}</NavLink>}
         {showMyBookings && <NavLink to="/facilities/my-bookings">{t('facilities.myBookings')}</NavLink>}
         {showBookingApprovals && <NavLink to="/facilities/approvals">{t('facilities.approvals')}</NavLink>}
+        {showAnnouncements && <NavLink to="/community" end>{t('communityHub.feed')}</NavLink>}
+        {showEvents && <NavLink to="/community/events">{t('communityHub.events')}</NavLink>}
       </nav>
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
@@ -162,6 +170,22 @@ export function App() {
       <Route path="/facilities/approvals" element={
         browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
           ? <BookingApprovalsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/community" element={
+        browserSession.can('ANNOUNCEMENT_READ')
+          ? <FeedPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/community/compose" element={
+        browserSession.can('ANNOUNCEMENT_MANAGE')
+          ? <ComposeAnnouncementPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/community/events" element={
+        browserSession.can('EVENT_READ')
+          ? <EventsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/community/events/manage" element={
+        browserSession.can('EVENT_MANAGE')
+          ? <ManageEventsPage /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')

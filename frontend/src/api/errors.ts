@@ -6,7 +6,7 @@ export function isWriteUnconfirmed(error: unknown) {
 
 export function describeError(
   error: unknown,
-  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance' | 'facilities',
+  context: 'signIn' | 'password' | 'property' | 'people' | 'roles' | 'finance' | 'complaints' | 'maintenance' | 'facilities' | 'community',
 ) {
   if (!axios.isAxiosError(error)) return { key: 'errors.unavailable' }
   const status = error.response?.status
