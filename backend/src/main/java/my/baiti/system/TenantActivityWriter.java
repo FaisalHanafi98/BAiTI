@@ -60,6 +60,12 @@ public class TenantActivityWriter {
   }
 
   @EventListener
+  public void append(FacilityActivity activity) {
+    appendResource(
+        activity.tenantId(), activity.actorId(), activity.action().name(), activity.resourceId());
+  }
+
+  @EventListener
   public void notifyUsers(FinanceNotificationEvent notification) {
     insertNotifications(
         notification.tenantId(),
@@ -79,6 +85,15 @@ public class TenantActivityWriter {
 
   @EventListener
   public void notifyUsers(MaintenanceNotificationEvent notification) {
+    insertNotifications(
+        notification.tenantId(),
+        notification.userIds(),
+        notification.title(),
+        notification.message());
+  }
+
+  @EventListener
+  public void notifyUsers(FacilityNotificationEvent notification) {
     insertNotifications(
         notification.tenantId(),
         notification.userIds(),
