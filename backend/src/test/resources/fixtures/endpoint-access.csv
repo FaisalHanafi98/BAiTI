@@ -80,3 +80,14 @@ GET,/api/facility-bookings/{id},BOOKING_READ_ALL|BOOKING_READ_OWN
 POST,/api/facility-bookings,BOOKING_CREATE_OWN
 POST,/api/facility-bookings/{id}/approval,BOOKING_APPROVE
 POST,/api/facility-bookings/{id}/cancel,BOOKING_CANCEL_OWN
+GET,/api/announcements,ANNOUNCEMENT_READ
+GET,/api/announcements/{id},ANNOUNCEMENT_READ
+GET,/api/announcements/{id}/attachment,ANNOUNCEMENT_READ
+POST,/api/announcements,ANNOUNCEMENT_MANAGE
+PUT,/api/announcements/{id},ANNOUNCEMENT_MANAGE
+DELETE,/api/announcements/{id},ANNOUNCEMENT_MANAGE
+GET,/api/events,EVENT_READ
+GET,/api/events/{id},EVENT_READ
+POST,/api/events,EVENT_MANAGE
+PUT,/api/events/{id},EVENT_MANAGE
+DELETE,/api/events/{id},EVENT_MANAGE
