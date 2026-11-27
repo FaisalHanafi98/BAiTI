@@ -3054,6 +3054,29 @@
         }
       }
     },
+    "/api/visitors/hosts": {
+      "get": {
+        "tags": [
+          "visitor-controller"
+        ],
+        "operationId": "listHostOptions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HostResidentView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/visitor-pre-registrations/my": {
       "get": {
         "tags": [
@@ -5507,6 +5530,21 @@
           "size": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "HostResidentView": {
+        "type": "object",
+        "properties": {
+          "residentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "hostName": {
+            "type": "string"
+          },
+          "unitNo": {
+            "type": "string"
           }
         }
       },

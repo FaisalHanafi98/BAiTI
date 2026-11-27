@@ -45,6 +45,14 @@ public class VisitorController {
     return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(visitors.listOnSite(page));
   }
 
+  @GetMapping("/hosts")
+  @PreAuthorize("hasAuthority('VISITOR_CHECKIN')")
+  public ResponseEntity<java.util.List<HostResidentView>> listHostOptions() {
+    return ResponseEntity.ok()
+        .cacheControl(CacheControl.noStore())
+        .body(visitors.listHostOptions());
+  }
+
   @GetMapping("/my")
   @PreAuthorize("hasAuthority('VISITOR_PREREG_READ_OWN')")
   public ResponseEntity<VisitorPage<VisitorResponse>> listMyVisitors(

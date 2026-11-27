@@ -89,6 +89,14 @@ public class ResidentService {
         .collect(java.util.stream.Collectors.toSet());
   }
 
+  public record ActiveResidentOption(UUID residentId, String name, String unitNo) {}
+
+  public java.util.List<ActiveResidentOption> listActiveResidentOptions() {
+    return residents.findByStatusOrderByNameAsc(Resident.Status.ACTIVE).stream()
+        .map(r -> new ActiveResidentOption(r.getId(), r.getName(), r.getUnit().getUnitNo()))
+        .toList();
+  }
+
   public PeoplePage<ResidentView> list(
       TenantPrincipal actor, UUID unitId, String status, Pageable page) {
     boolean guard = actor.roles().contains("Guard");

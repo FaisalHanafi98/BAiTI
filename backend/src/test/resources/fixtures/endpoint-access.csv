@@ -95,6 +95,7 @@ GET,/api/visitor-pre-registrations/my,VISITOR_PREREG_READ_OWN
 POST,/api/visitor-pre-registrations,VISITOR_PREREG_CREATE_OWN
 GET,/api/visitors,VISITOR_READ_ONSITE
 GET,/api/visitors/on-site,VISITOR_READ_ONSITE
+GET,/api/visitors/hosts,VISITOR_CHECKIN
 GET,/api/visitors/my,VISITOR_PREREG_READ_OWN
 POST,/api/visitors/check-in,VISITOR_CHECKIN
 POST,/api/visitors/{id}/check-out,VISITOR_CHECKOUT
