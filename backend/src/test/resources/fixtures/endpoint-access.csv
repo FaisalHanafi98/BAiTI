@@ -68,3 +68,15 @@ GET,/api/maintenance-requests/my,MAINTENANCE_READ_OWN
 GET,/api/maintenance-requests/{id},MAINTENANCE_READ_ALL|MAINTENANCE_READ_OWN
 POST,/api/maintenance-requests,MAINTENANCE_CREATE_OWN|MAINTENANCE_PROGRESS
 POST,/api/maintenance-requests/{id}/transition,MAINTENANCE_PROGRESS
+GET,/api/facilities,FACILITY_READ
+GET,/api/facilities/{id},FACILITY_READ
+GET,/api/facilities/{id}/slots,FACILITY_READ
+POST,/api/facilities,FACILITY_MANAGE
+PUT,/api/facilities/{id},FACILITY_MANAGE
+DELETE,/api/facilities/{id},FACILITY_MANAGE
+GET,/api/facility-bookings,BOOKING_READ_ALL
+GET,/api/facility-bookings/my,BOOKING_READ_OWN
+GET,/api/facility-bookings/{id},BOOKING_READ_ALL|BOOKING_READ_OWN
+POST,/api/facility-bookings,BOOKING_CREATE_OWN
+POST,/api/facility-bookings/{id}/approval,BOOKING_APPROVE
+POST,/api/facility-bookings/{id}/cancel,BOOKING_CANCEL_OWN
