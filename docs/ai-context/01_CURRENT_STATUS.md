@@ -4,8 +4,8 @@
 
 - **P17 Backend (`9bccac4`)**: implemented `NotificationChannel` / `LogOnlyEmailChannel`, `NotificationController` (`/api/notifications`, `/api/notifications/unread-count`, `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all`), `NotificationService` (own-scope `403`, cross-tenant `404`), `OverdueBillsJob` + `ScheduledJobConfig` (multi-tenant nightly sweep via `TenantScopeRunner`), `BillService.markOverdueForCurrentTenant` + `FinanceActivity.Action.BILL_OVERDUE`, and `GET /api/bills/arrears` (`ArrearsEntryResponse`); exported `backend/openapi.json` (`73` paths).
 - **P17 Frontend & E2E**: regenerated `src/api/types.gen.ts`, added `NotificationBell.tsx` (30s unread badge poll in header), `NotificationsPage.tsx` (unread-only filter, single & bulk mark read), `ArrearsPage.tsx` (`/finance/arrears`, `BILL_READ_ALL`), routes/nav/i18n/error mapping, MSW + Vitest tests (`tests/notifications.test.tsx`, `2` tests), and Chrome Playwright E2E `tests/browser/notifications_flow.spec.ts`.
-- **v1.x Milestone Status**: packets P00–P17 are implemented and locally verified on branch `igumi`; only deferred `P18` (Deployment / Decision `D3`) remains.
-- Latest evidence: [2026-11-28_p17_notifications.md](06_TESTING_EVIDENCE/2026-11-28_p17_notifications.md) & [2026-11-28_p17_notifications.md](02_SESSION_HISTORY/2026-11-28_p17_notifications.md).
+- **v1.x Milestone Status**: packets P00–P17 are implemented and locally verified on branch `igumi`; unified 10-spec local acceptance Chrome E2E sweep (`dashboard_roles`, `people`, `journey_j1`–`j3`, `maintenance_flow`, `facilities_flow`, `community_flow`, `visitors_j4`, `notifications_flow`) passed (`10/10`, `2.0m`). Only deferred `P18` (Deployment / Decision `D3`) remains.
+- Latest evidence: [2026-11-28_local_acceptance_e2e.md](06_TESTING_EVIDENCE/2026-11-28_local_acceptance_e2e.md), [2026-11-28_p17_notifications.md](06_TESTING_EVIDENCE/2026-11-28_p17_notifications.md) & [2026-11-28_p17_notifications.md](02_SESSION_HISTORY/2026-11-28_p17_notifications.md).
 
 ## P16 Visitors module & Journey J4 Chrome E2E verified — 28 November 2026
 
