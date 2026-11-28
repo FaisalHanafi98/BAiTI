@@ -11,4 +11,5 @@ export const server = setupServer(
       recentActivity: [],
     }),
   ),
+  http.get('*/api/notifications/unread-count', () => HttpResponse.json({ count: 0 })),
 )

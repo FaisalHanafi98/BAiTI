@@ -1,5 +1,12 @@
 # BAiTI — Current Status
 
+## P17 Notification Centre, Scheduled Jobs & Arrears verified (v1.x modules complete) — 28 November 2026
+
+- **P17 Backend (`9bccac4`)**: implemented `NotificationChannel` / `LogOnlyEmailChannel`, `NotificationController` (`/api/notifications`, `/api/notifications/unread-count`, `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all`), `NotificationService` (own-scope `403`, cross-tenant `404`), `OverdueBillsJob` + `ScheduledJobConfig` (multi-tenant nightly sweep via `TenantScopeRunner`), `BillService.markOverdueForCurrentTenant` + `FinanceActivity.Action.BILL_OVERDUE`, and `GET /api/bills/arrears` (`ArrearsEntryResponse`); exported `backend/openapi.json` (`73` paths).
+- **P17 Frontend & E2E**: regenerated `src/api/types.gen.ts`, added `NotificationBell.tsx` (30s unread badge poll in header), `NotificationsPage.tsx` (unread-only filter, single & bulk mark read), `ArrearsPage.tsx` (`/finance/arrears`, `BILL_READ_ALL`), routes/nav/i18n/error mapping, MSW + Vitest tests (`tests/notifications.test.tsx`, `2` tests), and Chrome Playwright E2E `tests/browser/notifications_flow.spec.ts`.
+- **v1.x Milestone Status**: packets P00–P17 are implemented and locally verified on branch `igumi`; only deferred `P18` (Deployment / Decision `D3`) remains.
+- Latest evidence: [2026-11-28_p17_notifications.md](06_TESTING_EVIDENCE/2026-11-28_p17_notifications.md) & [2026-11-28_p17_notifications.md](02_SESSION_HISTORY/2026-11-28_p17_notifications.md).
+
 ## P16 Visitors module & Journey J4 Chrome E2E verified — 28 November 2026
 
 Completed the P16 Visitors Module (`PACKET_16_visitors.md`) on `igumi`: added

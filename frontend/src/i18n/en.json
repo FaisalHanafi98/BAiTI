@@ -438,5 +438,30 @@
     "checkedIn": "Checked in",
     "checkedOut": "Checked out",
     "invalidCodeOrMissing": "Approval code was not found, has already been used, or is not valid for today."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellLabel": "Notifications ({{count}} unread)",
+    "subtitle": "Unread alerts and updates for your account",
+    "unreadOnly": "Unread only",
+    "unreadCount": "Unread",
+    "markRead": "Mark read",
+    "markAllRead": "Mark all read",
+    "statusRead": "Read",
+    "statusUnread": "Unread",
+    "empty": "No notifications to display."
+  },
+  "arrearsView": {
+    "title": "Arrears",
+    "subtitle": "Overdue unit bills ordered by days past due",
+    "unit": "Unit",
+    "block": "Block",
+    "billingMonth": "Billing month",
+    "dueDate": "Due date",
+    "billType": "Type",
+    "balance": "Balance",
+    "daysOverdue": "Days overdue",
+    "empty": "No overdue bills."
   }
 }
