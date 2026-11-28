@@ -360,6 +360,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markAllRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/maintenance-requests": {
         parameters: {
             query?: never;
@@ -904,6 +936,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["unreadCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/maintenance-requests/{id}": {
         parameters: {
             query?: never;
@@ -1056,6 +1120,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listMyBills"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bills/arrears": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listArrears"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1378,6 +1458,19 @@ export interface components {
             email?: string;
             /** @enum {string} */
             residentType: "OWNER" | "TENANT";
+        };
+        NotificationResponse: {
+            /** Format: uuid */
+            id?: string;
+            title?: string;
+            message?: string;
+            read?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        MarkAllReadResponse: {
+            /** Format: int32 */
+            updated?: number;
         };
         CreateMaintenanceRequest: {
             description: string;
@@ -1732,6 +1825,21 @@ export interface components {
             /** Format: int32 */
             size?: number;
         };
+        SystemPageNotificationResponse: {
+            content?: components["schemas"]["NotificationResponse"][];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+        };
+        UnreadCountResponse: {
+            /** Format: int64 */
+            count?: number;
+        };
         MaintenancePageMaintenanceResponse: {
             content?: components["schemas"]["MaintenanceResponse"][];
             /** Format: int64 */
@@ -1870,6 +1978,36 @@ export interface components {
         };
         FinancePageBillResponse: {
             content?: components["schemas"]["BillResponse"][];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+        };
+        ArrearsEntryResponse: {
+            /** Format: uuid */
+            billId?: string;
+            /** Format: uuid */
+            unitId?: string;
+            unitNo?: string;
+            blockName?: string;
+            /** Format: date */
+            billingMonth?: string;
+            /** Format: date */
+            dueDate?: string;
+            billType?: string;
+            amount?: number;
+            paidAmount?: number;
+            balance?: number;
+            currency?: string;
+            /** Format: int64 */
+            daysOverdue?: number;
+        };
+        FinancePageArrearsEntryResponse: {
+            content?: components["schemas"]["ArrearsEntryResponse"][];
             /** Format: int64 */
             totalElements?: number;
             /** Format: int32 */
@@ -2911,6 +3049,48 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaymentMethodResponse"];
+                };
+            };
+        };
+    };
+    markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+        };
+    };
+    markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MarkAllReadResponse"];
                 };
             };
         };
@@ -4063,6 +4243,54 @@ export interface operations {
             };
         };
     };
+    listNotifications: {
+        parameters: {
+            query?: {
+                unreadOnly?: boolean;
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SystemPageNotificationResponse"];
+                };
+            };
+        };
+    };
+    unreadCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnreadCountResponse"];
+                };
+            };
+        };
+    };
     getRequest: {
         parameters: {
             query?: never;
@@ -4300,6 +4528,33 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["FinancePageBillResponse"];
+                };
+            };
+        };
+    };
+    listArrears: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FinancePageArrearsEntryResponse"];
                 };
             };
         };

@@ -14,8 +14,11 @@ import { RequestDetail } from './maintenance/RequestDetail'
 import { RequestQueue } from './maintenance/RequestQueue'
 import { SubmitRequest } from './maintenance/SubmitRequest'
 import { Bills } from './finance/Bills'
+import { ArrearsPage } from './finance/ArrearsPage'
 import { MyBills } from './finance/MyBills'
 import { PaymentMethods } from './finance/PaymentMethods'
+import { NotificationBell } from './components/NotificationBell'
+import { NotificationsPage } from './system/NotificationsPage'
 import { BookFacilityPage } from './facilities/BookFacilityPage'
 import { BookingApprovalsPage } from './facilities/BookingApprovalsPage'
 import { FacilitiesPage } from './facilities/FacilitiesPage'
@@ -65,6 +68,7 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showResidents && <NavLink to="/people/residents">{t('people.residents')}</NavLink>}
         {browserSession.can('FAMILY_MANAGE_OWN') && <NavLink to="/people/family">{t('people.household')}</NavLink>}
         {showBills && <NavLink to="/finance/bills">{t('finance.bills')}</NavLink>}
+        {browserSession.can('BILL_READ_ALL') && <NavLink to="/finance/arrears">{t('arrearsView.title')}</NavLink>}
         {showMyBills && <NavLink to="/finance/my-bills">{t('finance.myBills')}</NavLink>}
         {browserSession.can('PAYMENT_METHOD_MANAGE') && <NavLink to="/finance/payment-methods">{t('finance.paymentMethods')}</NavLink>}
         {showComplaintsQueue && <NavLink to="/complaints" end>{t('complaints.queue')}</NavLink>}
@@ -81,6 +85,7 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         {showMyVisitors && <NavLink to="/visitors/my">{t('visitors.myVisitors')}</NavLink>}
         {showGuardConsole && <NavLink to="/visitors/guard">{t('visitors.guardConsole')}</NavLink>}
       </nav>
+      <NotificationBell />
       <button className="secondary" disabled={pending} onClick={async () => {
         setPending(true)
         try { await browserSession.signOut() } catch {
@@ -205,6 +210,14 @@ export function App() {
       <Route path="/visitors/guard" element={
         browserSession.can('VISITOR_READ_ONSITE') || browserSession.can('VISITOR_CHECKIN') || browserSession.can('VISITOR_CHECKOUT')
           ? <GuardConsolePage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/notifications" element={
+        browserSession.can('NOTIFICATION_READ_OWN')
+          ? <NotificationsPage /> : <Navigate to="/dashboard" replace />
+      } />
+      <Route path="/finance/arrears" element={
+        browserSession.can('BILL_READ_ALL')
+          ? <ArrearsPage /> : <Navigate to="/dashboard" replace />
       } />
       <Route path="/property" element={
         browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
