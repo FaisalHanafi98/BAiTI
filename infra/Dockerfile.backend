@@ -1,0 +1,34 @@
+# Multi-stage backend build for BAiTI (Spring Boot 4.1.x, Java 17 bytecode on Java 21 LTS runtime).
+# Note: PACKET_18 draft referenced JRE-17; upgraded to JRE-21 to align with ci-backend.yml & Corretto 21 runtime (ACCEPTED DEVIATION).
+
+FROM maven:3.9-amazoncorretto-21-alpine AS build
+WORKDIR /workspace
+COPY backend/pom.xml backend/
+COPY backend/.mvn backend/.mvn
+COPY backend/mvnw backend/
+RUN cd backend && chmod +x mvnw && ./mvnw -B dependency:go-offline
+COPY backend/src backend/src
+RUN cd backend && ./mvnw -B -DskipTests package
+
+FROM amazoncorretto:21-alpine AS runtime
+RUN apk add --no-cache wget \
+    && addgroup -S baiti \
+    && adduser -S baiti -G baiti \
+    && mkdir -p /app /app/storage \
+    && chown -R baiti:baiti /app
+WORKDIR /app
+COPY --from=build --chown=baiti:baiti /workspace/backend/target/baiti-backend-*.jar /app/app.jar
+USER baiti
+
+ENV SPRING_PROFILES_ACTIVE=prod \
+    BAITI_STORAGE_DIR=/app/storage \
+    SERVER_PORT=8080 \
+    SERVER_SHUTDOWN=graceful \
+    SPRING_LIFECYCLE_TIMEOUT_PER_SHUTDOWN_PHASE=30s
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=3 \
+    CMD wget -qO- http://127.0.0.1:8080/actuator/health || exit 1
+
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
