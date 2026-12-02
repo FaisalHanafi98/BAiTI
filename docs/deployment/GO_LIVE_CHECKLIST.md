@@ -11,9 +11,10 @@ References: `06_TESTING_STRATEGY.md §9`, `05_QUALITY_ATTRIBUTES.md §5`, `PACKE
 - [x] **P18 local deployment artifacts authored**: `infra/Dockerfile.{backend,frontend}`, `infra/nginx.conf`, `.dockerignore`, `.github/workflows/cd.yml`, `scripts/backup/{nightly_dump.sh,restore_drill.sh}`, `.env.example` parity, and deployment docs created.
 - [x] **Local PostgreSQL 16 backup & restore drill**: verified custom `pg_dump` -> `pg_restore` -> schema/RLS/role canary against scratch PG 16.15 database (`2026-11-28_p18_local_artifacts.md`).
 
-## B. Remote CI, Container Parity & Target Infrastructure Gates (Pending `G-PUSH` & `D3` Provisioning)
+## B. Remote CI, Container Parity & Target Infrastructure Gates
 
-- [ ] **GitHub push (`G-PUSH`) & hosted CI**: push repository, apply branch protection ([BRANCH_PROTECTION.md](BRANCH_PROTECTION.md)), and capture passing hosted `CI Backend` + `CI Frontend` PR runs.
+- [x] Published `igumi` and captured passing backend and frontend jobs on [draft PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6). The [2 December CI record](../ai-context/06_TESTING_EVIDENCE/2026-12-02_ci_repairs.md) identifies the tested revision and links both jobs.
+- [ ] Confirm required checks and apply branch protection for the agreed target branch. The draft PR targets `main`. See the [branch protection policy](BRANCH_PROTECTION.md).
 - [ ] **Container image build check**: build and boot `infra/Dockerfile.backend` and `infra/Dockerfile.frontend` on Docker-enabled host/CI runner (`docker info` was offline on development workstation).
 - [ ] **Hosted DB bootstrap & `I-7` canary**: provision managed PostgreSQL 16 in Fly.io SG (`D3`), apply two-role SQL (`baiti_migrator` + `baiti_app NOBYPASSRLS`), verify `I-7` canary passes **on target DB**.
 - [ ] **Secrets & DNS/TLS**: load production secrets (`JWT_SECRET` >= 256-bit, DB credentials, `APP_BASE_DOMAIN`, `CORS_ALLOWED_ORIGINS`) into secret store; configure wildcard DNS + TLS (`*.baiti.app`).
