@@ -62,6 +62,7 @@ it('manages payment methods and displays 409 conflict when referenced', async ()
 it('issues bills, cancels unpaid bills, and records multipart payment with proof', async () => {
   const origin = window.location.origin
   let billStatus: 'UNPAID' | 'PAID' | 'CANCELLED' = 'UNPAID'
+  const received = vi.fn<(body: FormData) => void>()
   let paid = '0.00'
   let outstanding = '250.00'
   server.use(
@@ -96,35 +97,34 @@ it('issues bills, cancels unpaid bills, and records multipart payment with proof
       }),
     ),
     http.get(origin + '/api/bills/bill-1/payments', () => HttpResponse.json([])),
-    http.post(origin + '/api/bills/bill-1/payments', () => {
+    http.post(origin + '/api/bills/bill-1/payments', async ({ request }) => {
+      received(await request.formData())
       billStatus = 'PAID'
       paid = '250.00'
       outstanding = '0.00'
       return HttpResponse.json({ id: 'pay-1', billId: 'bill-1', amountPaid: '250.00', hasProof: true }, { status: 201 })
     }),
   )
-  const postSpy = vi.spyOn(browserSession.api, 'post')
-  try {
-    renderRoute('/finance/bills', 'Manager', ['BILL_READ_ALL', 'BILL_MANAGE', 'PAYMENT_RECORD', 'UNIT_READ_ALL', 'RESIDENT_READ_ALL'])
-    const user = userEvent.setup()
-    await screen.findAllByText('RM 250.00')
-    const recordBtn = screen.getByRole('button', { name: 'Record payment for Block A — 10A' })
-    await user.click(recordBtn)
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Resident' }), 'res-1')
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Payment method' }), 'pm-1')
-    await user.clear(screen.getByRole('textbox', { name: 'Amount paid (RM)' }))
-    await user.type(screen.getByRole('textbox', { name: 'Amount paid (RM)' }), '250.00')
-    const file = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], 'receipt.png', { type: 'image/png' })
-    await user.upload(screen.getByLabelText('Proof of payment (JPG, PNG, or PDF)'), file)
-    await user.click(screen.getByRole('button', { name: 'Save' }))
-    expect(await screen.findByRole('cell', { name: 'Paid' })).toBeVisible()
-    const sent = postSpy.mock.calls.find(([url]) => url === '/api/bills/bill-1/payments')?.[1] as FormData
-    expect(sent).toBeInstanceOf(FormData)
-    expect(sent.get('payment')).toBeInstanceOf(Blob)
-    expect((sent.get('proof') as File).name).toBe('receipt.png')
-  } finally {
-    postSpy.mockRestore()
-  }
+  renderRoute('/finance/bills', 'Manager', ['BILL_READ_ALL', 'BILL_MANAGE', 'PAYMENT_RECORD', 'UNIT_READ_ALL', 'RESIDENT_READ_ALL'])
+  const user = userEvent.setup()
+  await screen.findAllByText('RM 250.00')
+  const recordBtn = screen.getByRole('button', { name: 'Record payment for Block A — 10A' })
+  await user.click(recordBtn)
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Resident' }), 'res-1')
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Payment method' }), 'pm-1')
+  await user.clear(screen.getByRole('textbox', { name: 'Amount paid (RM)' }))
+  await user.type(screen.getByRole('textbox', { name: 'Amount paid (RM)' }), '250.00')
+  const file = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], 'receipt.png', { type: 'image/png' })
+  await user.upload(screen.getByLabelText('Proof of payment (JPG, PNG, or PDF)'), file)
+  await user.click(screen.getByRole('button', { name: 'Save' }))
+  expect(await screen.findByRole('cell', { name: 'Paid' })).toBeVisible()
+  const sent = received.mock.calls[0][0]
+  const payment = sent.get('payment') as File
+  expect(payment.type).toBe('application/json')
+  expect(JSON.parse(await payment.text())).toMatchObject({ residentId: 'res-1', paymentMethodId: 'pm-1' })
+  const proof = sent.get('proof') as File
+  expect(proof.name).toBe(file.name)
+  expect(new Uint8Array(await proof.arrayBuffer())).toEqual(new Uint8Array(await file.arrayBuffer()))
 })
 
 it('shows resident own bills and downloads payment proof with auth', async () => {

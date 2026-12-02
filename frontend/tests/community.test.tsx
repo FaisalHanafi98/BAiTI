@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { App } from '../src/App'
 import { browserSession } from '../src/auth/browser'
 import '../src/i18n'
@@ -73,8 +73,12 @@ it('validates announcement composer and submits multipart form', async () => {
     hasAttachment: false,
     postedAt: '2026-11-27T02:00:00Z',
   }
+  const received = vi.fn<(body: FormData) => void>()
   server.use(
-    http.post(origin + '/api/announcements', () => HttpResponse.json(created, { status: 201 })),
+    http.post(origin + '/api/announcements', async ({ request }) => {
+      received(await request.formData())
+      return HttpResponse.json(created, { status: 201 })
+    }),
     http.get(origin + '/api/announcements', () =>
       HttpResponse.json({
         content: [created],
@@ -95,6 +99,11 @@ it('validates announcement composer and submits multipart form', async () => {
   await user.selectOptions(screen.getByRole('combobox', { name: 'Target audience' }), 'OWNERS')
   await user.click(screen.getByRole('button', { name: 'Publish announcement' }))
   expect(await screen.findByText('Owner AGM')).toBeVisible()
+  const part = received.mock.calls[0][0].get('announcement') as File
+  expect(part.type).toBe('application/json')
+  expect(JSON.parse(await part.text())).toEqual({
+    title: created.title, content: created.content, targetAudience: created.targetAudience,
+  })
 })
 
 it('validates event end date >= start date and splits upcoming vs past events', async () => {
