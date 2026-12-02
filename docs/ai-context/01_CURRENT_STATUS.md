@@ -1,5 +1,13 @@
 # BAiTI — Current Status
 
+## PR #6 passed backend and frontend CI — 2 December 2026
+
+Both hosted checks passed on `igumi` at `76aae78` in [draft PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6). The backend applied V1–V33 on native PostgreSQL 16.16 and passed 372 unit/architecture and 212 integration tests with zero skips. The frontend passed all 38 tests on Node 22.23.5 and built the production bundle. P00–P17 have local journey evidence, including 10/10 Chrome specs. P18 has local deployment artifacts and a scratch restore. Its next technical check is to build and boot both images with a disposable database. Branch protection, target provisioning, staging journeys, scheduled backups and target recovery remain open. See the [CI evidence](06_TESTING_EVIDENCE/2026-12-02_ci_repairs.md), [session handoff](02_SESSION_HISTORY/2026-12-02_ci_repairs.md) and [go-live checklist](../deployment/GO_LIVE_CHECKLIST.md).
+
+## First hosted verification of the P18 baseline — 1 December 2026
+
+Draft [PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6) targets `main` from `igumi` at `c367b24`. Both hosted CI jobs ran and failed. Backend stopped during PostgreSQL 16 provisioning before Maven. Frontend passed contract regeneration, lint and type checking, then failed two multipart-form tests (36/38 passed). Container build and boot, staging and target recovery remain open. See the [job evidence](06_TESTING_EVIDENCE/2026-12-01_hosted_ci.md) and [session handoff](02_SESSION_HISTORY/2026-12-01_hosted_ci.md).
+
 ## P17 Notification Centre, Scheduled Jobs & Arrears verified (v1.x modules complete) — 28 November 2026
 
 - **P17 Backend (`9bccac4`)**: implemented `NotificationChannel` / `LogOnlyEmailChannel`, `NotificationController` (`/api/notifications`, `/api/notifications/unread-count`, `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all`), `NotificationService` (own-scope `403`, cross-tenant `404`), `OverdueBillsJob` + `ScheduledJobConfig` (multi-tenant nightly sweep via `TenantScopeRunner`), `BillService.markOverdueForCurrentTenant` + `FinanceActivity.Action.BILL_OVERDUE`, and `GET /api/bills/arrears` (`ArrearsEntryResponse`); exported `backend/openapi.json` (`73` paths).
