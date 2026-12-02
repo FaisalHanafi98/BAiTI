@@ -1,4 +1,3 @@
-# Locally authored under P06 (G-PUSH gate not yet executed on GitHub).
 name: CI Backend
 
 on:
@@ -17,7 +16,8 @@ permissions:
 
 jobs:
   verify-backend:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04 packages PG16, including the citext extension.
+    runs-on: ubuntu-24.04
     env:
       BAITI_TEST_DB_MODE: native
       TEST_DB_APP_USER: baiti_app
@@ -40,13 +40,15 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Provision native PostgreSQL 16 (no containers)
-        id: pg16
+      - name: Start an isolated native PostgreSQL 16 cluster
+        id: cluster
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-16 postgresql-contrib-16
-          sudo pg_ctlcluster 16 main start
+          sudo apt-get install -y postgresql-16
+          sudo pg_createcluster --port 55432 --start 16 baiti
 
+      - name: Provision test database and roles
+        run: |
           APP_PW="$(openssl rand -hex 24)"
           MIG_PW="$(openssl rand -hex 24)"
           OWNER_TOKEN="$(cat /proc/sys/kernel/random/uuid)"
@@ -54,7 +56,7 @@ jobs:
           echo "::add-mask::$MIG_PW"
           echo "::add-mask::$OWNER_TOKEN"
 
-          sudo -u postgres psql -v ON_ERROR_STOP=1 <<SQL
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 <<SQL
           CREATE ROLE baiti_migrator WITH LOGIN PASSWORD '$MIG_PW' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;
           CREATE ROLE baiti_app WITH LOGIN PASSWORD '$APP_PW' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;
           CREATE DATABASE baiti_test_ci OWNER baiti_migrator;
@@ -67,15 +69,24 @@ jobs:
           SQL
 
           {
-            echo "TEST_DB_URL=jdbc:postgresql://127.0.0.1:5432/baiti_test_ci"
+            echo "TEST_DB_URL=jdbc:postgresql://127.0.0.1:55432/baiti_test_ci"
             echo "TEST_DB_APP_PASSWORD=$APP_PW"
             echo "TEST_DB_MIGRATOR_PASSWORD=$MIG_PW"
             echo "TEST_DB_OWNER_TOKEN=$OWNER_TOKEN"
           } >> "$GITHUB_ENV"
 
+      - name: Verify the fresh migration and load the synthetic foundation fixtures
+        working-directory: backend
+        run: |
+          sh ./mvnw -B -Dit.test=MigrationIT test-compile failsafe:integration-test failsafe:verify
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 -d baiti_test_ci \
+            -f - < src/test/resources/fixtures/foundation-tenants.sql
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 -d baiti_test_ci \
+            -f - < src/test/resources/fixtures/foundation-platform.sql
+
       - name: Verify unit, architecture, and native PostgreSQL integration suites
         working-directory: backend
-        run: ./mvnw -B verify
+        run: sh ./mvnw -B verify
 
       - name: Verify local OpenAPI contract freshness & JaCoCo output
         working-directory: backend
@@ -92,8 +103,6 @@ jobs:
             backend/target/site/jacoco/
             backend/openapi.json
 
-      - name: Clean up native PostgreSQL 16 database
-        if: always()
-        run: |
-          sudo -u postgres psql -c "DROP DATABASE IF EXISTS baiti_test_ci;" || true
-          sudo pg_ctlcluster 16 main stop || true
+      - name: Remove the job's PostgreSQL cluster
+        if: always() && steps.cluster.outcome == 'success'
+        run: sudo pg_dropcluster --stop 16 baiti
