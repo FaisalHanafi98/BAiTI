@@ -1,5 +1,365 @@
 # BAiTI — Current Status
 
+## PR #6 passed backend and frontend CI — 2 December 2026
+
+Both hosted checks passed on `igumi` at `76aae78` in [draft PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6). The backend applied V1–V33 on native PostgreSQL 16.16 and passed 372 unit/architecture and 212 integration tests with zero skips. The frontend passed all 38 tests on Node 22.23.5 and built the production bundle. P00–P17 have local journey evidence, including 10/10 Chrome specs. P18 has local deployment artifacts and a scratch restore. Its next technical check is to build and boot both images with a disposable database. Branch protection, target provisioning, staging journeys, scheduled backups and target recovery remain open. See the [CI evidence](06_TESTING_EVIDENCE/2026-12-02_ci_repairs.md), [session handoff](02_SESSION_HISTORY/2026-12-02_ci_repairs.md) and [go-live checklist](../deployment/GO_LIVE_CHECKLIST.md).
+
+## First hosted verification of the P18 baseline — 1 December 2026
+
+Draft [PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6) targets `main` from `igumi` at `c367b24`. Both hosted CI jobs ran and failed. Backend stopped during PostgreSQL 16 provisioning before Maven. Frontend passed contract regeneration, lint and type checking, then failed two multipart-form tests (36/38 passed). Container build and boot, staging and target recovery remain open. See the [job evidence](06_TESTING_EVIDENCE/2026-12-01_hosted_ci.md) and [session handoff](02_SESSION_HISTORY/2026-12-01_hosted_ci.md).
+
+## P17 Notification Centre, Scheduled Jobs & Arrears verified (v1.x modules complete) — 28 November 2026
+
+- **P17 Backend (`9bccac4`)**: implemented `NotificationChannel` / `LogOnlyEmailChannel`, `NotificationController` (`/api/notifications`, `/api/notifications/unread-count`, `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all`), `NotificationService` (own-scope `403`, cross-tenant `404`), `OverdueBillsJob` + `ScheduledJobConfig` (multi-tenant nightly sweep via `TenantScopeRunner`), `BillService.markOverdueForCurrentTenant` + `FinanceActivity.Action.BILL_OVERDUE`, and `GET /api/bills/arrears` (`ArrearsEntryResponse`); exported `backend/openapi.json` (`73` paths).
+- **P17 Frontend & E2E**: regenerated `src/api/types.gen.ts`, added `NotificationBell.tsx` (30s unread badge poll in header), `NotificationsPage.tsx` (unread-only filter, single & bulk mark read), `ArrearsPage.tsx` (`/finance/arrears`, `BILL_READ_ALL`), routes/nav/i18n/error mapping, MSW + Vitest tests (`tests/notifications.test.tsx`, `2` tests), and Chrome Playwright E2E `tests/browser/notifications_flow.spec.ts`.
+- **v1.x Milestone Status**: packets P00–P17 are implemented and locally verified on branch `igumi`; unified 10-spec local acceptance Chrome E2E sweep (`dashboard_roles`, `people`, `journey_j1`–`j3`, `maintenance_flow`, `facilities_flow`, `community_flow`, `visitors_j4`, `notifications_flow`) passed (`10/10`, `2.0m`).
+- **P18 Deployment Local Deliverables (Reopened — Local Artifacts & PG16 Restore Drill Verified; Remote Target Pending)**: authored `infra/Dockerfile.{backend,frontend}`, `infra/nginx.conf`, `.dockerignore`, `.github/workflows/cd.yml`, `scripts/backup/{nightly_dump.sh,restore_drill.sh}`, `.env.example` parity (`0` missing vars), and `docs/deployment/{DEPLOYMENT_GUIDE.md,BACKUP_RESTORE.md,RUNBOOK.md,GO_LIVE_CHECKLIST.md}`; verified real PG `16.15` custom dump (`0.32s`) & scratch restore drill (`2.13s` RTO, `33` Flyway migrations, `NOBYPASSRLS` + `3/3` forced RLS canary). Container daemon build (`docker info` offline on workstation), `G-PUSH` remote CI/CD execution, and hosted `D3` Fly.io SG go-live remain unexecuted pending remote target provisioning.
+- Latest evidence: [2026-11-28_p18_local_artifacts.md](06_TESTING_EVIDENCE/2026-11-28_p18_local_artifacts.md), [2026-11-28_local_acceptance_e2e.md](06_TESTING_EVIDENCE/2026-11-28_local_acceptance_e2e.md), & [2026-11-28_p18_local_artifacts.md](02_SESSION_HISTORY/2026-11-28_p18_local_artifacts.md).
+
+## P16 Visitors module & Journey J4 Chrome E2E verified — 28 November 2026
+
+Completed the P16 Visitors Module (`PACKET_16_visitors.md`) on `igumi`: added
+`PreRegistrationController` (`/api/visitor-pre-registrations`, `/my`),
+`VisitorController` (`/api/visitors`, `/on-site`, `/hosts`, `/my`, `/check-in`,
+`/{id}/check-out`), `VisitorCodeGenerator` (`8`-char unambiguous alphabet
+excluding `0/O/1/I`), atomic single-use same-day code verification under
+pessimistic lock returning non-enumerable `404 Resource not found` for invalid,
+used, or wrong-date codes, slim Guard projections (`VisitorResponse` &
+`HostResidentView` omitting phone/email), `TenantScopeRunner` + nightly
+`PENDING -> EXPIRED` scheduled job (`@EnableScheduling` in `SchedulingConfig`),
+`VisitorActivity` audit events, `backend/openapi.json` (`68` paths), and
+regenerated `frontend/src/api/types.gen.ts`. Added frontend screens
+(`PreRegisterPage`, `MyVisitorsPage`, `GuardConsolePage`, `WalkInForm`), `visitors`
+error mapping + i18n copy, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`343` files),
+`VisitorCodeGeneratorTest` (`1`), `ArchitectureTest` (`7`), `VisitorModuleIT`
+(`1` covering concurrent code check-in race, date window, slim Guard projections,
+walk-in & check-out, nightly expiry, own-scope isolation, and cross-tenant `404`),
+`PermissionMatrixIT` (`6`), `TenantIsolationIT` (`8`), ESLint `--max-warnings 0`,
+`tsc --noEmit`, `36` Vitest tests (`11` files including `tests/visitors.test.tsx`),
+Vite production build (`606.50 kB` JS / `173.66 kB` gzip), and Chrome Playwright J4
+E2E (`tests/browser/visitors_j4.spec.ts`, `13.5s`) proving Resident (`375x812`,
+`reducedMotion: reduce`) issues 8-char code -> Guard checks in with code & checks
+out -> Resident confirms `Used` and `Checked out`. Next module: P17 Notification
+Centre & Arrears Job. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p16_visitors.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p16_visitors.md).
+
+## P15 Community module & Chrome E2E verified — 27 November 2026
+
+Completed the P15 Community Module (`PACKET_15_community.md`) on `igumi`: added
+`AnnouncementController` (`/api/announcements`, `/api/announcements/{id}`,
+`/api/announcements/{id}/attachment`) with server-side resident-type audience
+predicates (`ALL`, `OWNERS`, `TENANTS`, staff see all), `StorageService`
+multipart attachment upload/download (`5 MB`, jpg/png/pdf, `nosniff`),
+`EventController` (`/api/events`) with `endDate >= startDate` interval
+validation and `UPCOMING`/`PAST`/`ALL` phase split, `CommunityActivity` audit
+events, `backend/openapi.json` (`60` paths), and regenerated
+`frontend/src/api/types.gen.ts`. Added frontend screens (`FeedPage`,
+`ComposeAnnouncementPage`, `EventsPage`, `ManageEventsPage`), `communityHub` i18n
+copy, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`323` files),
+`CommunityAudiencePolicyTest` (`2`), `ArchitectureTest` (`7`), `CommunityModuleIT`
+(`2` proving owner vs tenant targeting, disallowed `.exe` upload rejection, event
+interval validation, and cross-tenant `404`), `PermissionMatrixIT` (`6`),
+`TenantIsolationIT` (`8`), ESLint `--max-warnings 0`, `tsc --noEmit`, `34` Vitest
+tests (`10` files including `tests/community.test.tsx`), Vite production build
+(`593.78 kB` JS / `171.36 kB` gzip), and Chrome Playwright E2E
+(`tests/browser/community_flow.spec.ts`, `7.0s`) proving Owner sees `OWNERS`
+notice while Tenant sees `TENANTS` notice and neither sees the other. Next
+modules: P16 Visitors, P17 Notification Centre. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p15_community.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p15_community.md).
+
+## P14 Facilities module & Chrome E2E verified — 27 November 2026
+
+Completed the P14 Facilities Module (`PACKET_14_facilities.md`) on `igumi`:
+added `FacilityController` (`/api/facilities`, `/api/facilities/{id}/slots`),
+`BookingController` (`/api/facility-bookings`, `/api/facility-bookings/my`,
+`POST /api/facility-bookings/{id}/approval`, `POST /api/facility-bookings/{id}/cancel`),
+`BookingStateMachine`, `BookingSlotSchedule` (Asia/Kuala_Lumpur slot start cutoff),
+partial-unique-index (`uq_facility_bookings_slot`) race handling returning
+`409 SLOT_TAKEN` without pre-check-only guards, booker notifications on
+decisions, `FacilityActivity` audit events, `backend/openapi.json` (`55` paths),
+and regenerated `frontend/src/api/types.gen.ts`. Added frontend screens
+(`FacilitiesPage`, `BookFacilityPage`, `MyBookingsPage`, `BookingApprovalsPage`),
+error mapping, i18n keys, and routes in `App.tsx`.
+
+Verified under Corretto `21.0.13` and Node `24.22.1`: Spotless clean (`307` files),
+`BookingStateMachineTest` (`65`), `ArchitectureTest` (`7`), `FacilityModuleIT` (`2`),
+`BookingRaceIT` (`1` concurrent slot race test), `PermissionMatrixIT` (`6`),
+`TenantIsolationIT` (`8`), ESLint `--max-warnings 0`, `tsc --noEmit`, `31` Vitest
+tests (`9` files including `tests/facilities.test.tsx`), Vite production build
+(`578.12 kB` JS / `168.45 kB` gzip), and Chrome Playwright E2E
+(`tests/browser/facilities_flow.spec.ts`, `25.9s`) proving Admin facility setup ->
+Resident 1 (`375x812`, `reducedMotion: reduce`) book -> Manager approve ->
+Resident 2 `409 SLOT_TAKEN` conflict alert round-trip. Next modules: P15 Community,
+P16 Visitors, P17 Notification Centre. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p14_facilities.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p14_facilities.md).
+
+## P06 local CI workflows & branch protection authored — 27 November 2026
+
+Completed local authoring and validation for the P06 CI & Branch Protection
+Foundation increment (`PACKET_06_cicd.md`) on `igumi`, respecting the 27
+October 2026 revision (native Ubuntu PostgreSQL `16` without Docker or
+containers, zero CD stubs since P18 Deployment is deferred, zero remote
+`npm audit` uploads, and local-only commits with zero push prior to `G-PUSH`):
+added `.github/workflows/ci-backend.yml` (native PG 16 provisioning for
+`baiti_migrator`/`baiti_app`, Corretto `21`, gitleaks, `./mvnw -B verify`,
+JaCoCo XML + `openapi.json` verification and artifact upload),
+`.github/workflows/ci-frontend.yml` (`gitleaks/gitleaks-action@v2`, Node `22`,
+`npm ci --ignore-scripts`, `npm run generate:api` + `git diff --exit-code src/api/types.gen.ts`
+freshness check, ESLint `--max-warnings 0`, `tsc --noEmit`, `npm test`,
+`npm run build`), `.github/dependabot.yml` (weekly `maven`, `npm`, and
+`github-actions` updates), `.gitleaks.toml` (allowlists scoped to generated
+OpenAPI files and synthetic test directories), and
+`docs/deployment/BRANCH_PROTECTION.md` (`main`/`dev` review rules, exact
+required status checks `CI Backend / verify-backend` and
+`CI Frontend / verify-frontend`, `70%` backend / `60%` frontend coverage
+expectations, and `G-RLS` merge gate).
+
+Verified locally: SnakeYAML parse validation cleanly passed on
+`.github/workflows/ci-backend.yml`, `.github/workflows/ci-frontend.yml`, and
+`.github/dependabot.yml`; Python `tomllib` validated `.gitleaks.toml`; and
+`npm.cmd --prefix frontend run generate:api` + `git diff --exit-code frontend/src/api/types.gen.ts`
+confirmed zero OpenAPI/TypeScript drift. These workflows are locally authored
+and syntactically validated only — remote GitHub Actions execution remains
+unexecuted pending `G-PUSH`. All non-deferred v1.0 packets (`P00`–`P13` plus
+local `P06`) are complete on `igumi`; `P18` (Deployment/Docker/CD) remains
+deferred pending local RA acceptance and Decision `D3`. Next decision: hold at
+v1.0 local acceptance pending `P18`/`D3` or proceed into v1.x modules
+(`P14` Facilities, `P15` Community, `P16` Visitors, `P17` Notification Centre).
+See the [session record](02_SESSION_HISTORY/2026-11-27_p06_ci_foundation.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p06_ci_foundation.md).
+
+## P13 Dashboards & Observability verified — 27 November 2026
+
+Completed the P13 Dashboards & Observability Hardening increment
+(`PACKET_13_dashboards_observability.md`) on `igumi`: role-shaped single
+dashboard endpoint (`GET /api/dashboard`) querying indexed aggregates under
+RLS for `STAFF` (open complaints, pending maintenance, unpaid/overdue bills,
+occupancy %, recent audit activity), `RESIDENT` (own unit outstanding balance,
+open bills, open complaints, active maintenance, notifications), and `GUARD`
+(occupied units count + P16 placeholder), custom Micrometer counters via
+`BaitiMetrics` (`baiti_login_failures_total`, `baiti_listener_failures_total`,
+`baiti_rls_missing_context_total`) exposed on `/actuator/prometheus`,
+`RequestCorrelationFilter` (`X-Request-Id` generation/echoing + `requestId`,
+`tenantId`, `userId` MDC propagation), `perf/k6/{load,stress,soak}.js` +
+`perf/README.md`, `docs/testing/PERF_BASELINE.md`, and
+`docs/deployment/OBSERVABILITY_RUNBOOK.md`. Exported updated
+`backend/openapi.json` (`47` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`285` files clean), `303`
+unit/architecture tests (`RequestCorrelationFilterTest` + `ArchitectureTest`),
+and `204` native PostgreSQL `16.15` integration tests (`DashboardAndObservabilityIT`,
+`PermissionMatrixIT` with `GET /api/dashboard`, `TenantIsolationIT`). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `28` Vitest tests (`8` files
+including `tests/dashboard.test.tsx`), Vite production build (`164.27 kB` gzip
+JS), live Chrome role dashboard check (`tests/browser/dashboard_roles.spec.ts`),
+rehearsed `< 2 min` trace drill (`237.3 ms`), and local HTTP diagnostic
+benchmark (`GET /api/dashboard` p95 `99.87 ms`, `GET /api/bills` p95 `161.26 ms`,
+`0` errors). Next packets: P18 Deployment / go-live (and P06 hosted CI before
+merge), followed by v1.x P14–P17. See the
+[session record](02_SESSION_HISTORY/2026-11-27_p13_dashboards_obs.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p13_dashboards_obs.md).
+
+## P12 Maintenance module & E2E verified — 27 November 2026
+
+Completed the P12 Maintenance increment (`PACKET_12_maintenance.md`) on `igumi`:
+priority-aware staff queue (`/api/maintenance-requests` filterable by `status`,
+`priority`, and `blockId`, default-ordered `URGENT > HIGH > MEDIUM > LOW` then
+age), own-unit submission with `residentId`/`unitId` staff on-behalf support
+(`POST /api/maintenance-requests`), requester own-scope reads and `404` isolation
+(`/api/maintenance-requests/my`, `/{id}`), pure `MaintenanceStateMachine` guard
+(`PENDING -> APPROVED -> IN_PROGRESS -> COMPLETED`, `PENDING -> REJECTED` with
+mandatory message), pessimistic `FOR UPDATE` transitions (`/api/maintenance-requests/{id}/transition`),
+and synchronous Manager/requester notifications via `TenantActivityWriter`.
+Exported updated `backend/openapi.json` (`46` paths) and regenerated
+`frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`278` files clean), `301`
+unit/architecture tests (`50` exhaustive `MaintenanceStateMachineTest` cases),
+and `202` native PostgreSQL `16.15` integration tests (`MaintenanceModuleIT`,
+`PermissionMatrixIT` with all `5` Maintenance endpoints classified). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `26` Vitest tests (including
+`tests/maintenance.test.tsx`), Vite production build (`163.53 kB` gzip JS), and
+live Chrome round-trip verification (`tests/browser/maintenance_flow.spec.ts`)
+with `375x812` + `prefers-reduced-motion: reduce` and verified notification
+counts (`1` Manager, `3` Resident). Next product packet: P13 Dashboards &
+Observability (plus P06 hosted CI before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-27_p12_maintenance.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p12_maintenance.md).
+
+## P11 Complaints & Journey J3 verified — 27 November 2026
+
+Completed the P11 Complaints increment (`PACKET_11_complaints.md`) on `igumi`:
+tenant complaint categories CRUD (`/api/complaint-categories` with referenced
+`409` delete protection), complaint submission auto-deriving active resident +
+unit or allowing `COMPLAINT_PROGRESS` staff on-behalf creation (`POST /api/complaints`),
+exhaustive `ComplaintStateMachine` guard (`OPEN`, `IN_PROGRESS`, `RESOLVED`,
+`CLOSED`, `REJECTED` including resident reopen `RESOLVED -> IN_PROGRESS` and
+resident/staff close), pessimistic `FOR UPDATE` transitions writing chronological
+`complaint_updates` trail entries with mandatory messages on `RESOLVED` and
+`REJECTED` (`POST /api/complaints/{id}/updates`), own-scope `404` isolation,
+and synchronous notification fan-out (`OPEN` -> active `Manager` users; all
+other transitions -> complaint resident). Exported updated `backend/openapi.json`
+(`42` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`263` files clean), `251`
+unit/architecture tests (`100` exhaustive `ComplaintStateMachineTest` matrix
+cases), and `200` native PostgreSQL `16.15` integration tests (`ComplaintModuleIT`,
+and `PermissionMatrixIT` covering all `9` new Complaints endpoints). Frontend
+passed ESLint (`--max-warnings 0`), `tsc --noEmit`, `24` Vitest tests (including
+`tests/complaints.test.tsx`), Vite production build (`161.84 kB` gzip JS), and
+live Chrome end-to-end Journey J3 (`tests/browser/journey_j3.spec.ts`) with
+`375x812` + `prefers-reduced-motion: reduce` verification and verified
+notification counts (`1` Manager, `3` Resident). Next product packets: P12
+Maintenance and P13 Dashboards & Observability (plus P06 hosted CI before merge).
+See the [session record](02_SESSION_HISTORY/2026-11-27_p11_complaints.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-27_p11_complaints.md).
+
+## P10 Finance & Journey J2 verified — 26 November 2026
+
+Completed the P10 Finance increment (`PACKET_10_finance.md`) on `igumi`: tenant
+payment-method CRUD (`/api/payment-methods` with referenced-method `409` delete
+guard), unit bill issuance and bulk block issuance (`/api/bills`, `/api/bills/bulk`),
+unpaid-only bill cancellation with reason (`/api/bills/{id}/cancel`), append-only
+payment recording with `SELECT ... FOR UPDATE` bill row locking and concurrent
+overpayment prevention (`/api/bills/{billId}/payments`), `5 MB` magic-byte-checked
+receipt proof storage/download via `StorageService` / `LocalStorageService`
+(`/api/payments/{paymentId}/proof`), resident own-scope bill & payment views
+(`/api/bills/my`, `/api/payments/my`), and synchronous audit + notification
+listeners. Also fixed `FinancePage.bounded` so unsorted default queries apply
+`defaultSort` directly without failing sort-key whitelist mapping. Exported updated
+`backend/openapi.json` (`36` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`241` files clean), `151`
+unit/architecture tests, and `197` native PostgreSQL `16.15` integration tests
+(`FinanceModuleIT`, `PaymentConcurrencyIT`, and `PermissionMatrixIT` with all
+`15` Finance endpoints classified). Frontend passed ESLint (`--max-warnings 0`),
+`tsc --noEmit`, `21` Vitest tests (including `tests/finance.test.tsx`), Vite
+production build (`158.39 kB` gzip JS), and live Chrome end-to-end Journey J2
+(`tests/browser/journey_j2.spec.ts`) with `375x812` + `prefers-reduced-motion:
+reduce` verification. Next product packets: P11+ modules (and P06 hosted CI
+before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-26_p10_finance.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_p10_finance.md).
+
+## P09 resident registration, household, role permissions & J1 verified — 26 November 2026
+
+Completed the remaining P09 People slices on `igumi`: tenant resident
+registration and unit binding (`POST`/`PUT /api/residents`), automatic unit
+occupancy transitions (`VACANT` <-> `OCCUPIED` via `UnitService`), resident
+move-out (`POST /api/residents/{id}/move-out`, soft `MOVED_OUT` history, linked
+portal deactivation + refresh revocation), own-scope family member CRUD
+(`/api/residents/{residentId}/family-members` + `GET /api/residents/me`), Guard
+name+unit projection, and tenant role-permission editing + custom role CRUD
+with `is_system` `409` delete protection (`/api/roles`). Exported updated
+`backend/openapi.json` (`25` paths) and regenerated `frontend/src/api/types.gen.ts`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`214` files clean), `151`
+unit/architecture tests, and `194` native PostgreSQL `16.15` integration tests
+(`RolePermissionsIT`, `ResidentAndFamilyIT`, `PermissionMatrixIT` with all `15`
+new endpoints classified). Frontend passed ESLint (`--max-warnings 0`),
+`tsc --noEmit`, `18` Vitest tests, Vite production build (`154.14 kB` gzip JS),
+and the Chrome end-to-end Journey J1 spec (`tests/browser/journey_j1.spec.ts`)
+with `375x812` + `prefers-reduced-motion: reduce` verification. Next product
+packets: P10 Finance (and P06 hosted CI before merge). See the
+[session record](02_SESSION_HISTORY/2026-11-26_p09_residents_roles_j1.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_p09_residents_roles_j1.md).
+
+## Governance reconciliation and enterprise gates verified — 26 November 2026
+
+Reconciled BAiTI workspace tooling and deterministic quality gates on `igumi`
+ahead of the remaining P09 resident-registration slice. Added `.ai/manifest.json`
+(`context_mode: "shared"`), `.ai/facts.md`, `.mcp.json` (pinned
+`@playwright/mcp@0.0.32`), locked `design.md` (warm-neutral semantic tokens,
+WCAG 2.2 AA + `44px` target floor, EN/BM expansion, reduced-motion CSS,
+`sloplint.mjs` intentionally excluded), admitted `ponytail` (`lite` mode with
+non-strippable RLS/tenant/security/PDPA overrides), retained workspace-scoped
+`diagram-design`, configured local Git hooks (`.hooks/secret_scan.py` +
+`.hooks/unicode_scan.py` Trojan Source/zero-width blocker), and relocated the
+stray root session summary into `archive/sessions/`.
+
+Verified under Amazon Corretto `21.0.13`: Spotless (`194` files clean), `151`
+unit/architecture tests, and `190` native PostgreSQL `16.15` integration tests
+against `test-settings-acceptance.json` (`baiti_test_acceptance_20261029_d9a1d543`,
+Flyway v33). Frontend gates passed ESLint (`--max-warnings 0`), `tsc --noEmit`,
+`14` Vitest tests, and `vite build` (`149.50 kB` gzip JS). See the
+[session record](02_SESSION_HISTORY/2026-11-26_governance_reconciliation.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-26_governance_gates.md).
+
+## P09 account administration verified — 22 November 2026
+
+On `igumi`, the account administration slice supports tenant user creation,
+first-use credentials, role choices/assignment and deactivation with refresh
+revocation. The Users screen handles validation, one-time password display,
+confirmation, unknown write outcomes and permission gating. The final native
+run passed 151 unit/architecture and 190 integration tests. Frontend checks
+passed all 14 tests and the Chrome People journey. Existing OpenAPI operations,
+schemas and migration bytes are preserved. See the
+[session record](02_SESSION_HISTORY/2026-11-22_people_user_admin.md) for evidence,
+the two commit groups and remaining P09 scope.
+
+Next are resident registration/unit binding, automatic occupancy, family
+ownership, move-out and role permission editing. P09 J1 and P06 hosted checks
+remain open. The owner subsequently authorised local commits and publication
+to GitHub's `igumi` branch. The account API is commit `79caf75`; the following
+interface commit includes this handoff. Earlier planning edits remain unstaged.
+
+## UI/UX, motion and accessibility skills applied — 17 November 2026
+
+Synced canonical workspace skill pointers into `.claude/skills/` (`core@a68d4eb`)
+and applied `frontend-design-aesthetics`, `impeccable` and `ui-accessibility`
+to the P07 authentication/workspace shell and P08 property screens on `igumi`.
+Nine frontend Vitest tests, ESLint (`--max-warnings 0`), TypeScript, the Vite
+production build and a Chrome check across `375x812`, `768x1024`, `1280x800`
+and `prefers-reduced-motion: reduce` passed. See the
+[session record](02_SESSION_HISTORY/2026-11-17_ui_skills_implementation.md) and
+[verification evidence](06_TESTING_EVIDENCE/2026-11-17_ui_skills_implementation.md).
+
+## Single BAiTI checkout — 17 November 2026
+
+Use the project root for planning and implementation. Use Git branches in this
+checkout to separate development. The active branch is `igumi`. The P07/P08
+work and planning files are in its working tree. See the
+[consolidation record](02_SESSION_HISTORY/2026-11-17_single_checkout.md) and
+[project overview](../PROJECT_OVERVIEW.md). P09 People is the next product packet.
+
+## P07 shell and P08 property screens verified — 13 November 2026
+
+The React frontend supports first-use sign-in, refresh, logout and the
+role-scoped property workspace. Eight frontend tests and the real Chrome
+journey passed. The backend matches the verified 330-test baseline.
+See [verification](06_TESTING_EVIDENCE/2026-11-13_p07_p08_frontend.md) and
+[session history](02_SESSION_HISTORY/2026-11-13_transition_fixes_frontend.md).
+
+The blueprint now aligns planned bill cancellation, complaint reopening,
+maintenance rejection and booking cancellation. P09 People owns the next
+product workflow. P06 hosted verification remains open.
+
+## State transition inventory recorded — 12 November 2026
+
+The [inventory](../blueprint/STATE_TRANSITIONS.md) traces live workflows,
+request and worker state, and planned lifecycle rules. The P07 packet links
+to the existing authentication contract and client recovery guidance. The
+native regression suite passed 330 tests. See the
+[verification record](06_TESTING_EVIDENCE/2026-11-12_state_transition_inventory.md).
+
+## P08 property backend verified — 12 November 2026
+
+Block and unit APIs now support tenant-scoped CRUD, filtered and paginated unit
+reads, manual occupancy and audit entries for successful writes. Guard reads
+expose unit numbers. The local native suite passed 330 tests, including I1–I9
+and the permission matrix. JaCoCo covered 97.4% of changed executable Java lines.
+
+See the [session record](02_SESSION_HISTORY/2026-11-12_p08_property_backend.md)
+and [test evidence](06_TESTING_EVIDENCE/2026-11-12_p08_property_backend.md).
+P08 Admin screens and J1 browser acceptance depend on the P07 frontend shell.
+
 ## P05 and the local G-RLS gate verified — 8 November 2026
 
 The full native suite passed 321 tests, including I1–I9. JaCoCo covered

@@ -1,0 +1,40 @@
+{
+  "core": "a68d4eb",
+  "stacks": [
+    "springboot",
+    "react"
+  ],
+  "skills": [
+    "code-commenting",
+    "database-migrations",
+    "design-for-ai",
+    "foreman",
+    "frontend-design-aesthetics",
+    "humanizer",
+    "impeccable",
+    "ponytail",
+    "react-ui-patterns",
+    "security-review",
+    "springboot",
+    "systematic-debugging",
+    "tdd",
+    "ui-accessibility",
+    "verification-before-completion"
+  ],
+  "agents": [
+    "code-reviewer",
+    "security-reviewer"
+  ],
+  "mcp": [
+    "playwright"
+  ],
+  "hooks": {
+    "pre-commit": [
+      "secret-scan"
+    ]
+  },
+  "budget": {
+    "always_on_tokens": 2500
+  },
+  "context_mode": "shared"
+}

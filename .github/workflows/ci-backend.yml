@@ -1,0 +1,108 @@
+name: CI Backend
+
+on:
+  pull_request:
+    branches: [main, dev, igumi]
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-backend:
+    # Ubuntu 24.04 packages PG16, including the citext extension.
+    runs-on: ubuntu-24.04
+    env:
+      BAITI_TEST_DB_MODE: native
+      TEST_DB_APP_USER: baiti_app
+      TEST_DB_MIGRATOR_USER: baiti_migrator
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Amazon Corretto JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+          cache: maven
+
+      - name: Start an isolated native PostgreSQL 16 cluster
+        id: cluster
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16
+          sudo pg_createcluster --port 55432 --start 16 baiti
+
+      - name: Provision test database and roles
+        run: |
+          APP_PW="$(openssl rand -hex 24)"
+          MIG_PW="$(openssl rand -hex 24)"
+          OWNER_TOKEN="$(cat /proc/sys/kernel/random/uuid)"
+          echo "::add-mask::$APP_PW"
+          echo "::add-mask::$MIG_PW"
+          echo "::add-mask::$OWNER_TOKEN"
+
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 <<SQL
+          CREATE ROLE baiti_migrator WITH LOGIN PASSWORD '$MIG_PW' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;
+          CREATE ROLE baiti_app WITH LOGIN PASSWORD '$APP_PW' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;
+          CREATE DATABASE baiti_test_ci OWNER baiti_migrator;
+          COMMENT ON DATABASE baiti_test_ci IS 'baiti-test:$OWNER_TOKEN';
+          \c baiti_test_ci
+          CREATE EXTENSION IF NOT EXISTS citext;
+          ALTER SCHEMA public OWNER TO baiti_migrator;
+          GRANT CONNECT ON DATABASE baiti_test_ci TO baiti_app;
+          GRANT USAGE ON SCHEMA public TO baiti_app;
+          SQL
+
+          {
+            echo "TEST_DB_URL=jdbc:postgresql://127.0.0.1:55432/baiti_test_ci"
+            echo "TEST_DB_APP_PASSWORD=$APP_PW"
+            echo "TEST_DB_MIGRATOR_PASSWORD=$MIG_PW"
+            echo "TEST_DB_OWNER_TOKEN=$OWNER_TOKEN"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify the fresh migration and load the synthetic foundation fixtures
+        working-directory: backend
+        run: |
+          sh ./mvnw -B -Dit.test=MigrationIT test-compile failsafe:integration-test failsafe:verify
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 -d baiti_test_ci \
+            -f - < src/test/resources/fixtures/foundation-tenants.sql
+          sudo -u postgres psql --cluster 16/baiti -X -v ON_ERROR_STOP=1 -d baiti_test_ci \
+            -f - < src/test/resources/fixtures/foundation-platform.sql
+
+      - name: Verify unit, architecture, and native PostgreSQL integration suites
+        working-directory: backend
+        run: sh ./mvnw -B verify
+
+      - name: Verify local OpenAPI contract freshness & JaCoCo output
+        working-directory: backend
+        run: |
+          test -s target/site/jacoco/jacoco.xml
+          test -s openapi.json
+
+      - name: Upload JaCoCo and OpenAPI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-verification-artifacts
+          path: |
+            backend/target/site/jacoco/
+            backend/openapi.json
+
+      - name: Remove the job's PostgreSQL cluster
+        if: always() && steps.cluster.outcome == 'success'
+        run: sudo pg_dropcluster --stop 16 baiti

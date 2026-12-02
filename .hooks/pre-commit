@@ -1,0 +1,4 @@
+#!/bin/sh
+# BAiTI deterministic pre-commit gate
+python ".hooks/secret_scan.py" --staged || exit 1
+python ".hooks/unicode_scan.py" --staged || exit 1

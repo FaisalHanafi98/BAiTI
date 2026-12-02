@@ -1,0 +1,168 @@
+# Locally authored under P18 (`G-PUSH` and hosted `D3` Fly.io SG provisioning not yet executed).
+name: CD Deployment Pipeline
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: Target environment
+        required: true
+        type: choice
+        options: [staging, production]
+      image_tag:
+        description: Optional existing image tag (SHA) to deploy or roll back to
+        required: false
+        type: string
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  verify-env-parity:
+    name: Verify .env.example parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check production env placeholders exist in .env.example
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_vars=(
+            DB_URL DB_APP_USER DB_APP_PASSWORD DB_POOL_MAX DB_POOL_MIN
+            DB_MIGRATOR_USER DB_MIGRATOR_PASSWORD
+            JWT_SECRET JWT_ACCESS_TTL JWT_REFRESH_TTL
+            CORS_ALLOWED_ORIGINS RATE_LIMIT_LOGIN_PER_MINUTE RATE_LIMIT_REFRESH_PER_MINUTE
+            BAITI_STORAGE_DIR APP_BASE_DOMAIN
+          )
+          for var in "${required_vars[@]}"; do
+            grep -Eq "^${var}=" .env.example || { echo "Missing ${var} in .env.example" >&2; exit 1; }
+          done
+
+  package-images:
+    name: Build & push OCI images
+    needs: verify-env-parity
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.image_tag == ''
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute immutable image tag
+        id: meta
+        run: echo "tag=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/Dockerfile.backend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/baiti-backend:${{ steps.meta.outputs.tag }}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/Dockerfile.frontend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/baiti-frontend:${{ steps.meta.outputs.tag }}
+
+  deploy-staging:
+    name: Deploy staging (Fly.io SG / manual gate)
+    needs: package-images
+    if: >-
+      always() &&
+      (needs.package-images.result == 'success' || (needs.package-images.result == 'skipped' && github.event_name == 'workflow_dispatch' && inputs.image_tag != '')) &&
+      (github.event_name == 'push' || inputs.target_env == 'staging')
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify target deployment secrets
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          STAGING_HEALTH_URL: ${{ vars.STAGING_HEALTH_URL }}
+        run: |
+          set -euo pipefail
+          : "${FLY_API_TOKEN:?Configure FLY_API_TOKEN in staging environment secrets}"
+          : "${STAGING_HEALTH_URL:?Configure STAGING_HEALTH_URL in staging environment variables}"
+
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy backend and frontend images to staging
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          TAG: ${{ inputs.image_tag || needs.package-images.outputs.tag }}
+        run: |
+          flyctl deploy --remote-only --app "${{ vars.FLY_STAGING_BACKEND_APP }}" --image "ghcr.io/${{ github.repository_owner }}/baiti-backend:${TAG}"
+          flyctl deploy --remote-only --app "${{ vars.FLY_STAGING_FRONTEND_APP }}" --image "ghcr.io/${{ github.repository_owner }}/baiti-frontend:${TAG}"
+
+      - name: Verify staging /actuator/health
+        run: |
+          for i in $(seq 1 12); do
+            curl -fsS "${{ vars.STAGING_HEALTH_URL }}" && exit 0
+            sleep 5
+          done
+          exit 1
+
+  deploy-production:
+    name: Deploy production (Fly.io SG / manual approval + checklist)
+    needs: package-images
+    if: >-
+      always() &&
+      (needs.package-images.result == 'success' || (needs.package-images.result == 'skipped' && github.event_name == 'workflow_dispatch' && inputs.image_tag != '')) &&
+      github.event_name == 'workflow_dispatch' && inputs.target_env == 'production'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Verify target deployment secrets
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          PROD_HEALTH_URL: ${{ vars.PROD_HEALTH_URL }}
+        run: |
+          set -euo pipefail
+          : "${FLY_API_TOKEN:?Configure FLY_API_TOKEN in production environment secrets}"
+          : "${PROD_HEALTH_URL:?Configure PROD_HEALTH_URL in production environment variables}"
+
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy retained or new image tag to production
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          TAG: ${{ inputs.image_tag || needs.package-images.outputs.tag }}
+        run: |
+          flyctl deploy --remote-only --app "${{ vars.FLY_PROD_BACKEND_APP }}" --image "ghcr.io/${{ github.repository_owner }}/baiti-backend:${TAG}"
+          flyctl deploy --remote-only --app "${{ vars.FLY_PROD_FRONTEND_APP }}" --image "ghcr.io/${{ github.repository_owner }}/baiti-frontend:${TAG}"
+
+      - name: Verify production /actuator/health
+        run: |
+          for i in $(seq 1 12); do
+            curl -fsS "${{ vars.PROD_HEALTH_URL }}" && exit 0
+            sleep 5
+          done
+          exit 1

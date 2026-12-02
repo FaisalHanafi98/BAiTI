@@ -1,4 +1,6 @@
 baiti:
+  storage:
+    local-dir: ${BAITI_STORAGE_DIR:${java.io.tmpdir}/baiti-uploads}
   security:
     login-per-minute: ${RATE_LIMIT_LOGIN_PER_MINUTE:5}
     refresh-per-minute: ${RATE_LIMIT_REFRESH_PER_MINUTE:30}
@@ -12,6 +14,10 @@ baiti:
 spring:
   application:
     name: baiti-backend
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 6MB
   main:
     banner-mode: console
   jpa:
@@ -35,7 +41,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus,metrics
   endpoint:
     health:
       show-details: always
@@ -48,8 +54,10 @@ management:
 info:
   app:
     name: BAiTI Backend
-    packet: P02
+    packet: P13
 
 logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p [${spring.application.name:baiti-backend}] [requestId=%X{requestId:-} tenantId=%X{tenantId:-} userId=%X{userId:-}] %logger{36} : %m%n%wEx"
   level:
     my.baiti: DEBUG

@@ -1,0 +1,13 @@
+title = "BAiTI Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures and generated API contracts"
+paths = [
+  '''^backend/openapi\.json$''',
+  '''^frontend/src/api/types\.gen\.ts$''',
+  '''^backend/src/test/''',
+  '''^frontend/tests/''',
+]
