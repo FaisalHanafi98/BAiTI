@@ -11,11 +11,18 @@ const loginSchema = z.object({
   email: z.email('errors.email').max(320, 'errors.email'),
   password: z.string().min(1, 'errors.required').max(72, 'errors.passwordLength'),
 })
+function hasPasswordComplexity(value: string) {
+  return /\p{Lu}/u.test(value)
+    && /\p{Ll}/u.test(value)
+    && /\p{Nd}/u.test(value)
+    && /[^\p{L}\p{N}\s]/u.test(value)
+    && !/\s/u.test(value)
+}
 const passwordSchema = z.object({
   currentPassword: z.string().min(1, 'errors.required'),
-  newPassword: z.string().min(12, 'errors.passwordLength').refine(
-    (value) => new TextEncoder().encode(value).length <= 72, 'errors.passwordLength',
-  ),
+  newPassword: z.string().min(8, 'errors.passwordLength')
+    .refine((value) => new TextEncoder().encode(value).length <= 72, 'errors.passwordLength')
+    .refine(hasPasswordComplexity, 'errors.passwordComplexity'),
   confirmPassword: z.string(),
 }).refine((value) => value.newPassword === value.confirmPassword, {
   path: ['confirmPassword'], message: 'errors.passwordMatch',

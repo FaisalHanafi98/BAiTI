@@ -29,6 +29,37 @@ it('redirects protected routes and shows validation beside the original field la
   )
 })
 
+it('accepts an eight-character replacement with upper, lower, digit and symbol and rejects weak ones', async () => {
+  const origin = window.location.origin
+  let submitted: { currentPassword: string; newPassword: string } | undefined
+  server.use(http.post(origin + '/api/auth/password', async ({ request }) => {
+    submitted = await request.json() as { currentPassword: string; newPassword: string }
+    return new HttpResponse(null, { status: 204 })
+  }))
+  browserSession.store.setState({ session: {
+    kind: 'password-required', slug: 'baiti-demo', accessToken: 'synthetic',
+    user: {
+      userId: 'a', tenantId: 'tenant', name: 'Synthetic Admin', email: 'admin@example.invalid',
+      role: 'Admin', permissions: [], mustChangePassword: true,
+    },
+  } })
+  view('/password')
+  await userEvent.type(screen.getByLabelText('Current password'), 'temporary')
+  await userEvent.type(screen.getByLabelText('New password'), 'abcdefgh')
+  await userEvent.type(screen.getByLabelText('Confirm new password'), 'abcdefgh')
+  await userEvent.click(screen.getByRole('button', { name: 'Change password' }))
+  expect(screen.getByText('Include uppercase and lowercase letters, a number and a symbol. Spaces are not allowed.')).toBeVisible()
+  expect(submitted).toBeUndefined()
+
+  await userEvent.clear(screen.getByLabelText('New password'))
+  await userEvent.clear(screen.getByLabelText('Confirm new password'))
+  await userEvent.type(screen.getByLabelText('New password'), 'Abcdef1!')
+  await userEvent.type(screen.getByLabelText('Confirm new password'), 'Abcdef1!')
+  await userEvent.click(screen.getByRole('button', { name: 'Change password' }))
+  expect(await screen.findByRole('status')).toHaveTextContent('Password changed. Sign in again with your new password.')
+  expect(submitted).toEqual({ currentPassword: 'temporary', newPassword: 'Abcdef1!' })
+})
+
 it('renders only unit numbers to Guards and skips the block API', async () => {
   const origin = window.location.origin
   server.use(http.get(origin + '/api/units', ({ request }) => {

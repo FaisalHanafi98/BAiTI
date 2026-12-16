@@ -1,13 +1,16 @@
 package my.baiti.security;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.Arrays;
 import java.util.List;
+import my.baiti.common.PasswordPolicy;
 import my.baiti.people.UserIdentity;
 import my.baiti.system.TenantActivity.Action;
 import my.baiti.system.TenantActivityPublisher;
@@ -158,7 +161,15 @@ public class AuthController {
 
   public record PasswordChangeRequest(
       @NotBlank @Size(max = 72) String currentPassword,
-      @NotBlank @Size(min = 12, max = 72) String newPassword) {
+      @NotBlank @Size(min = 8, max = 72) String newPassword) {
+    @JsonIgnore
+    @AssertTrue(
+        message =
+            "Password must be at least 8 characters with uppercase, lowercase, a number and a symbol, without spaces")
+    public boolean isNewPasswordValid() {
+      return newPassword == null || PasswordPolicy.isValid(newPassword);
+    }
+
     @Override
     public String toString() {
       return "PasswordChangeRequest[redacted]";

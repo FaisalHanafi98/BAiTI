@@ -2,6 +2,7 @@ package my.baiti.security;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
+import my.baiti.common.PasswordPolicy;
 import my.baiti.observability.BaitiMetrics;
 import my.baiti.people.UserAuthentication;
 import my.baiti.people.UserIdentity;
@@ -95,6 +96,7 @@ public class AuthService {
     if (current.equals(replacement)
         || current.getBytes(StandardCharsets.UTF_8).length > 72
         || replacement.getBytes(StandardCharsets.UTF_8).length > 72
+        || !PasswordPolicy.isValid(replacement)
         || !users.changeInitialPassword(principal.userId(), current, replacement)) {
       recordLoginFailure();
       throw new BadCredentialsException("Authentication failed");

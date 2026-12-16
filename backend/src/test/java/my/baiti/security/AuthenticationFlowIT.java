@@ -12,6 +12,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.servlet.http.Cookie;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -96,7 +97,7 @@ class AuthenticationFlowIT extends NativePostgresTestSupport {
         .andExpect(status().isForbidden());
     mvc.perform(refresh(previousRefresh)).andExpect(status().isUnauthorized());
 
-    var replacement = "synthetic replacement phrase";
+    var replacement = "Synthetic-Replacement-2026!";
     mvc.perform(
             request("/api/auth/password")
                 .header("Authorization", bearer)
@@ -122,6 +123,59 @@ class AuthenticationFlowIT extends NativePostgresTestSupport {
     mvc.perform(loginRequest(fixture.email(), replacement))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.user.mustChangePassword").value(false));
+  }
+
+  @Test
+  void replacementPasswordRequiresEightCharactersAndAllCharacterClasses() throws Exception {
+    fixture.scoped(
+        jdbc ->
+            jdbc.update(
+                "UPDATE users SET must_change_password = true WHERE id = ?", fixture.userId()));
+    var loginResult = login();
+    var bearer =
+        "Bearer "
+            + JSON.readTree(loginResult.getResponse().getContentAsString())
+                .get("accessToken")
+                .asString();
+    var weakPasswords =
+        List.of(
+            "Ab1!xyz",
+            "abcdef1!",
+            "ABCDEF1!",
+            "Abcdefg!",
+            "Abcdef1",
+            "Abcdef1! x",
+            "Abcdef1!".repeat(11));
+    int attempt = 0;
+    for (var weak : weakPasswords) {
+      String address = "203.0.113." + (10 + attempt++);
+      mvc.perform(
+              request("/api/auth/password")
+                  .with(
+                      req -> {
+                        req.setRemoteAddr(address);
+                        return req;
+                      })
+                  .header("Authorization", bearer)
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content(
+                      JSON.writeValueAsString(
+                          Map.of("currentPassword", PASSWORD, "newPassword", weak))))
+          .andExpect(status().isBadRequest());
+    }
+    mvc.perform(
+            request("/api/auth/password")
+                .with(
+                    req -> {
+                      req.setRemoteAddr("203.0.113.99");
+                      return req;
+                    })
+                .header("Authorization", bearer)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    JSON.writeValueAsString(
+                        Map.of("currentPassword", PASSWORD, "newPassword", "Abcdef1!"))))
+        .andExpect(status().isNoContent());
   }
 
   @Test

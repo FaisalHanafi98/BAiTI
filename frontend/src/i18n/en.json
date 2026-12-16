@@ -74,7 +74,8 @@
     "community": "Enter a community code such as taman-example.",
     "email": "Enter a valid email address.",
     "required": "Enter a value.",
-    "passwordLength": "Use at least 12 characters and no more than 72 UTF-8 bytes.",
+    "passwordLength": "Use at least 8 characters and no more than 72 UTF-8 bytes.",
+    "passwordComplexity": "Include uppercase and lowercase letters, a number and a symbol. Spaces are not allowed.",
     "passwordMatch": "The new passwords must match.",
     "passwordDifferent": "Choose a password different from the current one."
   },

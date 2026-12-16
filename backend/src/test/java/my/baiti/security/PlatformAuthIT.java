@@ -81,7 +81,7 @@ class PlatformAuthIT extends NativePostgresTestSupport {
                 assertThat(
                         new BCryptPasswordEncoder()
                             .matches(
-                                "synthetic initial phrase",
+                                "Synthetic-Initial-2026!",
                                 platform.queryForObject(
                                     "SELECT password_hash FROM users WHERE tenant_id = ?",
                                     String.class,
@@ -133,7 +133,7 @@ class PlatformAuthIT extends NativePostgresTestSupport {
             "Synthetic Community",
             "initial@example.invalid",
             "Synthetic Admin",
-            "synthetic initial phrase");
+            "Synthetic-Initial-2026!");
     assertThatThrownBy(
             () ->
                 service.create(new PlatformPrincipal(UUID.randomUUID()), registration, "127.0.0.1"))
@@ -261,6 +261,6 @@ class PlatformAuthIT extends NativePostgresTestSupport {
                 + slug
                 + "\",\"name\":\"Synthetic Community\","
                 + "\"adminEmail\":\"initial@example.invalid\",\"adminName\":\"Synthetic Admin\","
-                + "\"initialPassword\":\"synthetic initial phrase\"}");
+                + "\"initialPassword\":\"Synthetic-Initial-2026!\"}");
   }
 }

@@ -25,7 +25,7 @@ environment.
 | `BAITI_DEV_SEED_ENABLED` | `true` |
 | `BAITI_DEV_SEED_DB_TOKEN` | UUID from the dev database comment |
 | `BAITI_DEV_SEED_OPERATOR_ID` | ID of an existing active synthetic platform account in that database |
-| `BAITI_DEV_SEED_INITIAL_PASSWORD` | Private initial password, at least 12 characters and at most 72 UTF-8 bytes |
+| `BAITI_DEV_SEED_INITIAL_PASSWORD` | Private initial password, at least 8 characters with uppercase, lowercase, a number and a symbol, without spaces, and at most 72 UTF-8 bytes |
 
 Start with the `dev` Spring profile. The opt-in runner is absent when
 `test` or `prod` is active. Use fictional records and reserved example
