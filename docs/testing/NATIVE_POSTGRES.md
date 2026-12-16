@@ -4,7 +4,7 @@ Current: 29 October 2026. Docker, hosting/VPS and deployment remain deferred.
 The [normative test contract](../blueprint/06_TESTING_STRATEGY.md#36-native-postgresql-execution-contract--accepted-27-october-2026)
 owns assertions. This page explains the implemented local harness and runner.
 
-4 November checkpoint: [302 native tests](../ai-context/06_TESTING_EVIDENCE/2026-11-04_permissions.md)
+4 November checkpoint: 302 native tests
 cover the permission catalogue/sync, named method authorities and actor stamps.
 NativePostgresTestSupport disables automatic startup catalogue sync so each
 fixture controls its rows. Tests invoke the real synchroniser explicitly; the
@@ -113,7 +113,7 @@ separate unfinished gates. A green foundation run does not close those gates.
 The complete runner passed **57 unit/architecture + 45 integration tests**, with
 no failures, errors or skips. See the committed
 [verification record](../audits/foundation-2026-10-29/VERIFICATION.json) and
-[acceptance mapping](../ai-context/06_TESTING_EVIDENCE/2026-10-27_native_harness.md).
+acceptance mapping.
 The ordered clean-export scopes passed 56, 81 and 95 tests; the later history
 repair and platform characterization increased the complete suite to 102.
 
@@ -171,7 +171,7 @@ See [the policy audit](../audits/persistence-acceptance-2026-10-29/VERIFICATION.
 The final P03/P04 local suite passes 159 tests (59 unit/architecture and 100
 integration), without failures/errors/skips, on upgraded V30→V31 and fresh
 V1–V31 targets. Fresh migrations were tested before explicit fixture provisioning.
-See [the acceptance mapping](../ai-context/06_TESTING_EVIDENCE/2026-10-29_persistence_acceptance.md)
+See the acceptance mapping
 and [structured evidence](../audits/persistence-acceptance-2026-10-29/P04_ACCEPTANCE.json).
 The older checkpoints above retain their original scope and counts. P05's
 production tenant context, authentication and onboarding remain unfinished.
@@ -184,7 +184,7 @@ HibernateTenantIT uses the production resolver without that override. Native
 single-connection tests exercise binding, missing scope, pending/failed transaction
 cleanup and physical connection reuse. A bounded owner pool performs only the
 current global active-slug lookup; primary JPA/JDBC stays on baiti_app. See
-[the slice record](../ai-context/06_TESTING_EVIDENCE/2026-10-29_tenant_context.md).
+the slice record.
 Real JWT login, refresh rotation, RBAC, actor auditing and full I1–I9 remain open.
 
 ## Signed access-token checkpoint — 29 October 2026
@@ -195,7 +195,7 @@ zero failures/errors/skips. Main startup requires JWT_SECRET as Base64 of at lea
 per-process in-memory test key via dynamic properties. It never reads production
 key material or changes the seven-key native runner settings contract. No key or
 raw token is included in committed evidence. Login/refresh endpoints remain
-unfinished; [the access record](../ai-context/06_TESTING_EVIDENCE/2026-10-29_jwt_access.md)
+unfinished; the access record
 separates signed-principal tests from real user authentication.
 
 ## Authentication workflow checkpoint — 30 October 2026
@@ -207,7 +207,7 @@ shared tenants/platform canaries are retained. The suspended-tenant case changes
 its fixture only inside a rolled-back owner transaction. Native security settings
 pin test origins, limits and token TTLs independently of normal dev environment.
 Main startup requires JWT_SECRET and explicit CORS_ALLOWED_ORIGINS. See
-[workflow evidence](../ai-context/06_TESTING_EVIDENCE/2026-10-30_authentication_workflows.md).
+workflow evidence.
 
 The ordinary dev DB/seeding and browser/curl journey remain P05e work. MockMvc
 with real PG16 proves the tested server path, not TLS/browser cookie usability.

@@ -45,4 +45,4 @@ Given a user report or browser error carrying an `X-Request-Id` response header 
 
 ## 4. Rehearsed Drill Evidence
 
-Verified against local Spring Boot JAR (`127.0.0.1:18099`) + PostgreSQL `16.15`: see [2026-11-27_p13_dashboards_obs.md](../ai-context/06_TESTING_EVIDENCE/2026-11-27_p13_dashboards_obs.md).
+Verified against local Spring Boot JAR (`127.0.0.1:18099`) + PostgreSQL `16.15`: see 2026-11-27_p13_dashboards_obs.md.
