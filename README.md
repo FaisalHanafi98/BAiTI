@@ -1,76 +1,87 @@
 # BAiTI
 
-A neighbourhood and resident commercial management system.
+BAiTI is a multi-tenant community management platform for resident associations, combining association operations with neighbourhood commerce. Tenant isolation uses signed tenant claims, scoped application queries and PostgreSQL row-level security.
 
-Multi-tenant community management platform. Tenant isolation uses signed tenant claims, scoped application queries and PostgreSQL row-level security. The first pilot is a landed residents' association, combining RA management with later neighbourhood commerce.
+## Status
 
-**Blueprint**: The complete engineering blueprint lives at [`docs/blueprint/`](docs/blueprint/README.md) — start there. Implementation proceeds by executing the AI work packets in [`docs/blueprint/08_ai_packets/`](docs/blueprint/08_ai_packets/README.md).
+The v1.x module set (P00–P17) is implemented: authentication and first-use passwords, properties and occupancy, people and households, finance and billing, complaints, maintenance, dashboards and observability, facilities, community announcements and events, visitor management, and notifications with scheduled jobs.
 
-**Status — 17 November 2026.** The single BAiTI checkout uses `igumi` for development. The local P07 authentication shell and P08 property workflows have passed native PostgreSQL and browser checks. P09 People is next. See the [current status](docs/ai-context/01_CURRENT_STATUS.md) and [native test guide](docs/testing/NATIVE_POSTGRES.md).
+- Hosted backend and frontend CI checks pass on the tested revision: 372 unit and architecture tests, 212 integration tests on PostgreSQL 16, and 38 frontend tests with a production build.
+- P18 deployment artifacts are in place: Dockerfiles for the backend and frontend, Nginx configuration, GitHub Actions CD workflow, nightly PostgreSQL backup and restore-drill scripts, deployment runbooks and a go-live checklist.
+- Remote provisioning, hosted database bootstrap and production launch remain pending.
 
 ## Stack
 
-Spring Boot 4.1.2 · Java 17 source / Java 21 runtime · Maven · native PostgreSQL 16 (+RLS) · Flyway · JUnit Jupiter. React 18, TypeScript, Vite, Tailwind, TanStack Query and Vitest power the frontend. Docker/Testcontainers parity and hosting are deferred; GitHub CI is not activated.
+- **Backend:** Spring Boot 4.1.2, Java 17 source targeting the Java 21 runtime, Maven, PostgreSQL 16 with row-level security and `citext`, Flyway migrations (V1–V33), JUnit Jupiter, Spring Security with JWT tenant claims, Springdoc OpenAPI.
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, TanStack Query and Vitest.
+- **Infrastructure:** Docker images (`infra/Dockerfile.backend`, `infra/Dockerfile.frontend`), Nginx reverse proxy, GitHub Actions CI/CD, PostgreSQL backup and restore scripts.
 
-## Layout
+## Repository layout
 
+```text
+backend/    Spring Boot application, Flyway migrations, unit and integration tests
+frontend/   React single-page application and component tests
+infra/      Dockerfiles, Nginx configuration and database bootstrap scripts
+docs/       Architecture Decision Records, deployment guides, testing notes and audit evidence
+scripts/    PostgreSQL backup and restore-drill scripts
+tools/      Native PostgreSQL test runner
+perf/       k6 performance scenarios
 ```
-backend/    Spring Boot (package root my.baiti)      — authored foundation
-frontend/   Vite + React + TS                       — auth and property
-infra/      preserved container configuration, deferred
-docs/       blueprint/ (source of truth) · adr/ · ai-context/ · audits/ · …
-meeting/    collaboration records
-```
 
-See the [project overview](docs/PROJECT_OVERVIEW.md) and [documentation index](docs/README.md) for the roadmap and planning material.
+Key documentation:
 
-## Native foundation checks
+- [Native PostgreSQL testing](docs/testing/NATIVE_POSTGRES.md)
+- [Deployment guide](docs/deployment/DEPLOYMENT_GUIDE.md)
+- [Go-live checklist](docs/deployment/GO_LIVE_CHECKLIST.md)
+- [Backup and restore](docs/deployment/BACKUP_RESTORE.md)
+- [Runbook](docs/deployment/RUNBOOK.md)
+- [Architecture Decision Records](docs/adr/)
 
-Use the [native run guide](docs/testing/NATIVE_POSTGRES.md) to establish a separate
-owned PostgreSQL 16 test target, private settings and synthetic fixtures. Then run:
+## Local development
+
+The backend requires Java 21 and a separate PostgreSQL 16 database for development. Copy `.env.example` to a private environment file and set the database connections, migrator and application roles, JWT secret, base domain and CORS origins.
 
 ```powershell
-./tools/testing/Invoke-NativeTests.ps1
+cd backend
+./mvnw.cmd spring-boot:run
 ```
 
-Use a separate PostgreSQL database for normal development. The
-[dev seed guide](docs/ai-context/04_DATABASE_STATE/seeders_status.md) describes
-the opt-in fictional communities and their first-use credentials.
-
-## Frontend development
-
-Start the backend against an owned dev database using the dev seed guide above.
-Then run these commands from the frontend directory.
+The frontend expects the API at `http://localhost:8080` by default:
 
 ```powershell
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173` and sign in with a seeded community code and
-credentials. Vite proxies `/api` to `http://localhost:8080` by default.
-Set `BAITI_DEV_API` before starting Vite if the local backend uses another
-port. Set the backend CORS allowlist to the actual browser origin.
+Open `http://localhost:5173` and sign in with a seeded community code and credentials. The development profile can opt in to two fictional communities through normal onboarding; those fixtures are for local use only.
 
-Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` from
-the frontend directory. `npm run generate:api` regenerates client types from
-`backend/openapi.json`, a snapshot from authenticated `GET /v3/api-docs`
-with the request-specific servers entry omitted.
+## Verification
 
-The Chrome acceptance test uses a dedicated dev backend with a short access
-token lifetime and two fictional communities. Supply the first community's
-temporary password as `BAITI_BROWSER_INITIAL_PASSWORD`, its new password as
-`BAITI_BROWSER_REPLACEMENT`, and the second community's current password as
-`BAITI_BROWSER_OTHER_PASSWORD`. Set `BAITI_DEV_API` to that backend URL and
-run `npm run test:browser`. Use a first-use fixture for each run because the
-test changes its password. Keep the fixture credentials outside Git.
+```powershell
+# Backend: unit, architecture and integration tests
+./tools/testing/Invoke-NativeTests.ps1
 
-## Ground rules
+# Backend build and quality gates
+cd backend
+./mvnw.cmd spotless:check verify
 
-Agents and humans alike: read [`CLAUDE.md`](CLAUDE.md). Follow TDD, prove tenant isolation before feature work and keep secrets outside Git. The owner authorises continuing local commits after the shared SOP, Humanizer and relevant checks. **Never push without explicit instruction.**
+# Frontend
+cd frontend
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+## Deployment summary
+
+Production uses the `prod` Spring profile with explicit environment variables and a two-role PostgreSQL model: a migrator role owns schema changes and an application role has `NOBYPASSRLS`. The deployment runbook covers database bootstrap, Flyway migration rollout, backup verification, staging smoke journeys, rollback and first-tenant onboarding.
 
 ## Collaborators
 
-Faisal Hanafi (backend lead) · Anep (frontend lead) — decisions log: `meeting/05_OUTCOME.md`.
+Faisal Hanafi (backend lead) and Anep (frontend lead).
 
-*Legacy note: this project was planned under the name "MyComunity"; `MyComunity_PLAN.txt` and the data-model PDF are kept for traceability but are superseded by `docs/blueprint/`.*
+## License
+
+MIT — see [LICENSE](LICENSE).
