@@ -1,0 +1,82 @@
+{
+  "root": "C:\\Users\\asbou\\Desktop\\Work\\Development",
+  "date": "2026-10-22",
+  "files": 139174,
+  "directories": 17212,
+  "bytes": 8873865955,
+  "byRoot": {
+    ".agents": {
+      "files": 20,
+      "bytes": 13342
+    },
+    ".claude": {
+      "files": 24,
+      "bytes": 31484
+    },
+    ".ignore": {
+      "files": 1,
+      "bytes": 695
+    },
+    ".memsearch": {
+      "files": 4,
+      "bytes": 1528
+    },
+    ".playwright-mcp": {
+      "files": 22,
+      "bytes": 15230869
+    },
+    ".vscode": {
+      "files": 1,
+      "bytes": 122
+    },
+    "AGENTS.md": {
+      "files": 1,
+      "bytes": 341
+    },
+    "Archive": {
+      "files": 23707,
+      "bytes": 3642965132
+    },
+    "assets": {
+      "files": 4,
+      "bytes": 26114410
+    },
+    "CLAUDE.md": {
+      "files": 1,
+      "bytes": 3211
+    },
+    "core": {
+      "files": 750,
+      "bytes": 8136528
+    },
+    "private": {
+      "files": 2,
+      "bytes": 2001
+    },
+    "projects": {
+      "files": 107130,
+      "bytes": 4848465193
+    },
+    "README.md": {
+      "files": 1,
+      "bytes": 4969
+    },
+    "research": {
+      "files": 226,
+      "bytes": 48282552
+    },
+    "standards": {
+      "files": 5,
+      "bytes": 14211
+    },
+    "workspace": {
+      "files": 7275,
+      "bytes": 284599367
+    }
+  },
+  "errors": [],
+  "linksNotFollowed": [
+    "workspace/implementation-2026-10-17/private/python/cpython-3.11-windows-x86_64-none"
+  ],
+  "excludedOutput": "workspace/baiti-review-2026-10-22"
+}

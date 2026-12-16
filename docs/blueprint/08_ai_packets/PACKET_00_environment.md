@@ -3,7 +3,8 @@
 **Objective**: A verified Windows dev environment able to build and test both stacks; evidence on file. Nothing else in the programme may start before this.
 
 **Scope**
-- In: verify/install Java 17 (Corretto), Maven, Node LTS (18/20+), Docker Desktop, git, GitHub CLI; confirm Java 8 coexistence for sibling projects (per-project `JAVA_HOME`).
+- In: verify Java 17+, Maven, Node, git, GitHub CLI as needed and native PostgreSQL 16/test-target capability; keep tool changes scoped and preserve sibling-project Java settings.
+- Deferred by owner, 27 October 2026: Docker Desktop/WSL/Compose, container verification, hosting/VPS and deployment. None blocks local development.
 - Out: any file in the repo other than the verification log; any code.
 
 **Dependencies**: none.
@@ -12,14 +13,14 @@
 - `docs/audits/PHASE0_VERIFICATION.md` — raw command outputs + install actions taken.
 
 **Expected procedure**
-1. Run and capture: `java -version` · `mvn -v` · `node -v` · `npm -v` · `docker ps` · `git --version` · `gh auth status`.
-2. For each missing/old tool, install (`winget install Amazon.Corretto.17`, `Apache.Maven`, `OpenJS.NodeJS.LTS`, `Docker.DockerDesktop`, `GitHub.cli`) or record the manual-installer fallback used; re-run the check.
+1. Capture Java/Maven/Node/npm/git versions, gh status when activating GitHub work, and native PostgreSQL server version/identity for the owned target. A client version alone is not server proof.
+2. Record missing tool/target prerequisites precisely; this packet does not authorize unrelated global upgrades or a Docker/WSL repair. Follow 06 §3.6 for native test ownership and separate roles.
 3. Set a per-project `JAVA_HOME` strategy (do not change the global default if Java 8 projects depend on it); verify a sibling Laravel/Java project still functions if applicable.
-4. `docker run --rm hello-world` to prove the daemon actually runs (Docker Desktop on Windows frequently installs but doesn't start).
+4. Verify native test-target capability without treating a normal development DB as disposable. Container daemon/hello-world checks are deferred to P18 if containers are selected.
 
 **Testing requirements**: the captured outputs ARE the test. Every command must show the expected minimum version.
 
 **Definition of Done**
-- [ ] All seven commands succeed with: Java ≥17, Maven ≥3.9, Node ≥18, Docker daemon responding, git present, `gh` authenticated (or explicitly deferred with G-PUSH note).
+- [ ] Required build tools and native PG16 target capability verified; gh authenticated when remote work is activated (or deferred with G-PUSH note). Docker is deferred, not a failed development gate.
 - [ ] `PHASE0_VERIFICATION.md` committed-ready with verbatim outputs and dates.
-- [ ] Any tool that could not be installed is documented as a blocker with the attempted commands — do not proceed to P01 with missing Java/Maven/Node/Docker.
+- [ ] Missing required build/native-target prerequisites are recorded for the affected work. No Docker requirement is carried into P01–P05; no native runtime pass is inferred from planning.

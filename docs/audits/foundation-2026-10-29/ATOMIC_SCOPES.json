@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-29",
+  "baseHead": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+  "purpose": "Clean Git HEAD backend export plus explicit ordered scopes; no commit or index mutation",
+  "scopes": [
+    {
+      "id": "01-v18-baseline",
+      "title": "Correct the complaint history actor baseline",
+      "files": [
+        {
+          "path": "backend/src/main/resources/db/migration/V18__complaint_updates.sql",
+          "workingSha256": "753ed2f8116550363489f8a901c7ae26713e3556e788b89daa909c535e1f3d6e"
+        }
+      ]
+    },
+    {
+      "id": "02-native-foundation",
+      "title": "Enable native PostgreSQL foundation verification",
+      "files": [
+        {
+          "path": "backend/src/main/java/my/baiti/system/ActivityLog.java",
+          "workingSha256": "5125343cc63d9654f74978f9aee354558f7d42a35891ca62452cca7ad277bd7c"
+        },
+        {
+          "path": "backend/src/main/java/my/baiti/finance/Bill.java",
+          "workingSha256": "3550ea36e51de6af41c0a76eea198bf9de6887a2c54921cdb9d1fa152b37a071"
+        },
+        {
+          "path": "backend/src/main/resources/application-test.yml",
+          "workingSha256": "3c6090e8d5383fd685cf2e5279fe295ef4f16d780f51d6675154cc063b514215"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/HealthIT.java",
+          "workingSha256": "e1af419a1d08cb4e4085c157ea0b9ba471ad64b65f441ebb94ea3c03d07cce0e"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativeBootstrapArchitectureTest.java",
+          "workingSha256": "0191358a1ddd9545d4eea5d35247a2d463fa20c72d49a72eb6559efe8c1f6a79"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresConfig.java",
+          "workingSha256": "c391a397141701a6a12184006f58a994523d9258603eecf1264e859babaf7bea"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresConfigTest.java",
+          "workingSha256": "6677704cf79827c93e1392aefbfb38588a2177850d5776fac8db2b6ab7cb6b42"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresIdentity.java",
+          "workingSha256": "b1e2fca9692d8d5cc0148c732936534ed77087db253874130bbc2bb43718eeb5"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresIdentityTest.java",
+          "workingSha256": "d407c617669f432d0923f500f17726408f42392bf4b2e86c297642f25ca43524"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresPreflight.java",
+          "workingSha256": "f3a5529d82c1a5b931ebf0cc8ec9a6d7e1c6bf7552f10a82cf6f2c9c687e3204"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresPreflightIT.java",
+          "workingSha256": "dcfe56385841425b5e068520ed723c992b0eac98d195e5788ce98c6a77027617"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresMigrations.java",
+          "workingSha256": "8a71ac5c5693e43de2264f1431e4f9e4489297cf34a6b759f96ada0c3df51da1"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/NativePostgresTestSupport.java",
+          "workingSha256": "6154028f60e9340e3980a9b41dbdf3c4b0dcfe72462329dfe07cd98739c9fb5b"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/FoundationTenantConfiguration.java",
+          "workingSha256": "cbbd5e89a44654b04adf6a1714d36eb492534eca863d34363c4367a3160cd688"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/ActivityLogAddressIT.java",
+          "workingSha256": "16379eaf327e1b0f4f883cc838b6f7f5d3ff97544fbeb465e5837dcc9980d7f3"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/MigrationIT.java",
+          "workingSha256": "218cae261e254e64c8ae4023ff56a9858bc093667ec679d80d0bf66c0b3a07c5"
+        },
+        {
+          "path": "backend/src/test/resources/fixtures/foundation-tenants.sql",
+          "workingSha256": "748d4bfcbfbaa21883dad8dd838f1eb2a7586b123962e7c3ab8deb5ff8592b21"
+        },
+        {
+          "path": "tools/testing/Invoke-NativeTests.ps1",
+          "workingSha256": "2e03c9521631dce373545bcb7ee75948c356095522a9ac3b91a025e98d76ecd0"
+        },
+        {
+          "path": "docs/testing/NATIVE_POSTGRES.md",
+          "workingSha256": "5703600c84b6b6021344e036135b3ac747f173c9372b83df29c2fba63a36c8dc"
+        }
+      ]
+    },
+    {
+      "id": "03-tenant-role-grants",
+      "title": "Persist tenant-aware permission links and verify aggregates",
+      "files": [
+        {
+          "path": "backend/src/main/java/my/baiti/common/TenantScopedBaseEntity.java",
+          "workingSha256": "dadcb52d1ccc8229a4062239efedb55aed9484b335ad20a9318a126ccc6edf84"
+        },
+        {
+          "path": "backend/src/main/java/my/baiti/common/TenantAwareBaseEntity.java",
+          "workingSha256": "22ac7f7e41d3d6add38deb4c1e9bd5032e32329b60b8b634cce6265fde737501"
+        },
+        {
+          "path": "backend/src/main/java/my/baiti/people/RolePermissionId.java",
+          "workingSha256": "c36d4dba4a90764eb54995d7c5eed638455779ef6e0675fee4e8c6c79910423a"
+        },
+        {
+          "path": "backend/src/main/java/my/baiti/people/RolePermission.java",
+          "workingSha256": "bcff7653e0e315b279a78195d5a32d2e840ff92d0e4115ecba68ce2bb440bc06"
+        },
+        {
+          "path": "backend/src/main/java/my/baiti/people/Role.java",
+          "workingSha256": "1c19d735d0abf604226fead0d23924f1fb1bb88619493859ec5f5b0261e1d72a"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/people/RoleGrantTest.java",
+          "workingSha256": "d6ad5cd85279339f273ca0854ec396bfce58520ec01e75706fd88ef94d705d67"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/CoreRepositoryIT.java",
+          "workingSha256": "0ddd960f4a6213f70e86e64abcd43c503b18ba74fe777092f0d83f1e4ef69b12"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/AggregateRepositoryIT.java",
+          "workingSha256": "502f193e7de13e2465ddfdfbd8e70a79b48fbb19f048ab6374127b3053e11199"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/arch/ArchitectureTest.java",
+          "workingSha256": "b09ef8b1cd0835b59e491c122699c911b27def9118afbae729a551d54dfabc2a"
+        }
+      ]
+    },
+    {
+      "id": "04-safe-tenant-context",
+      "title": "Fail closed for cleared and malformed tenant settings",
+      "files": [
+        {
+          "path": "backend/src/main/resources/db/migration/V29__fail_closed_tenant_setting.sql",
+          "workingSha256": "b3d137b64db8ab56b04e7ec95941dfa2b74f862b061e9b560c011b2472f04a6f"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/DatabaseBoundaryIT.java",
+          "workingSha256": "b09d1190d9f98c0d34760c0b5fcb2fe33642aa8e7da89697986c32d73af1e3ea"
+        },
+        {
+          "path": "backend/src/test/java/my/baiti/testing/MigrationIT.java",
+          "workingSha256": "218cae261e254e64c8ae4023ff56a9858bc093667ec679d80d0bf66c0b3a07c5"
+        },
+        {
+          "path": "docs/blueprint/04_DATABASE_DESIGN.md",
+          "workingSha256": "66b8f7c8820e66f8e857fd425b3a71b058966796d54b3a790c3bf366a38b2d70"
+        }
+      ]
+    }
+  ],
+  "stage2Adjustment": "MigrationIT expects baseline 28 and omits the function-security assertion until scope 04 adds V29. Scope 03 does not introduce that migration.",
+  "excluded": "All other prior documentation/file-organisation changes, credentials, runtime/data/binaries and ignored raw logs"
+}

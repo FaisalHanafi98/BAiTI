@@ -1,0 +1,208 @@
+{
+  "date": "2026-10-27",
+  "task": "Owner-directed native PostgreSQL and deferred DevOps plan revision",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Application/test/config/SQL/infra, Anep and database blueprint unchanged",
+      "passed": true,
+      "details": {
+        "protectedFiles": 104,
+        "changed": []
+      }
+    },
+    {
+      "name": "HEAD unchanged; no commit",
+      "passed": true,
+      "details": {
+        "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+      }
+    },
+    {
+      "name": "Owner revision PD13 recorded once",
+      "passed": true,
+      "details": {
+        "decisions": 13
+      }
+    },
+    {
+      "name": "Requirements and actors retained",
+      "passed": true,
+      "details": {
+        "actors": 26,
+        "requirements": 26,
+        "qualities": 12
+      }
+    },
+    {
+      "name": "Actor and requirement traces valid",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "F0 native plan is explicit and not reported implemented",
+      "passed": true,
+      "details": {
+        "status": "PARTLY AUTHORED; HealthIT remains container-bound; native adaptation and runtime proof pending"
+      }
+    },
+    {
+      "name": "Native target/role/reset safeguards documented",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "All I1-I9 assertions retained",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Local-to-later sequence and pending work recorded",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "GitHub checks avoid container and deploy prerequisites",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Local and CI gates separated without weakening assertions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Active local document links resolve",
+      "passed": true,
+      "details": {
+        "checked": 85,
+        "broken": []
+      }
+    },
+    {
+      "name": "Native contract anchor resolves",
+      "passed": true,
+      "details": {
+        "anchor": "36-native-postgresql-execution-contract--accepted-27-october-2026"
+      }
+    },
+    {
+      "name": "Historical execution export marked superseded for environment gates",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Register regeneration is stable",
+      "passed": true,
+      "details": {}
+    }
+  ],
+  "scope": "Document/model/register consistency and byte preservation only; no application/runtime/database/container/hosted CI execution",
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+  "changedPlanningFiles": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "9aeaf5085d7c787d09349ccc65d2de1a55c33f0cb84eb4453dae6bfd2d15d11b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "46c6e5d258bdd66a894c64785f60abceccd7203707b8ef8d3bfe490e61bdfb1d"
+    },
+    {
+      "path": "CURRENT_MODULE_STATE.md",
+      "sha256": "d8770fd9052c23bf78495c0c1dfec3b811af4957bbaaf74ca52d715e4a188643"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "cc600d79d333b7fd57ffa3ca1db3586aab525c8c1ec67ab2fa6bafeb5c4c73ca"
+    },
+    {
+      "path": "docs/plans/IMPLEMENTATION_READINESS_2026-10-27.md",
+      "sha256": "1f086642fbe40173beb624da79e44096c563443b7f18e78f872b0e9a861f2028"
+    },
+    {
+      "path": "docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md",
+      "sha256": "9d89289bcd6b092ff4c1d5dc43499cd9dc77423339d6ee74f045f90e4cb1edc2"
+    },
+    {
+      "path": "docs/plans/EXECUTION_PLAN_v1.md",
+      "sha256": "d3cec50d1d87580fe45486843b68871526d0c66d6d477550698794076a2d325d"
+    },
+    {
+      "path": "docs/plans/ACTOR_REGISTER_2026-10-27.md",
+      "sha256": "478d2bc7c2c9d5d4096e62fa164ca4f96c055b8121cf1aeedaf26b131c4482bf"
+    },
+    {
+      "path": "docs/plans/READINESS_REGISTERS_2026-10-27.json",
+      "sha256": "dfa5b97f89d791eb97384dd1a704754d1f1cd2bb1286ad7fb69fba54e8e705e2"
+    },
+    {
+      "path": "docs/blueprint/README.md",
+      "sha256": "4e6384b91a971991a1af817d35d1e92810be769f16b3a5b808ce53c825bc6a2c"
+    },
+    {
+      "path": "docs/blueprint/03_ARCHITECTURE.md",
+      "sha256": "13265e2f5a6fc66987c8892023e6bac4bca005824685bb2e3e846359e6f818b7"
+    },
+    {
+      "path": "docs/blueprint/06_TESTING_STRATEGY.md",
+      "sha256": "de4cce33da7ccc0dd10a74f75c90e9b87875f0dd92c37951d2c51eeed15ff8cd"
+    },
+    {
+      "path": "docs/blueprint/07_IMPLEMENTATION_ROADMAP.md",
+      "sha256": "5ebb3f3d8d29312ca5b330b4c87c8f1f6e679d799ba1277cd6c875d2e10f7410"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/README.md",
+      "sha256": "56ba770c7a3388b999d5ff3f4b4e89747f426d547672850d4d8fb87b33ef8b73"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_00_environment.md",
+      "sha256": "909f6ac7a9ecdda547d14ab635aa13c12015a6925d66fa80d34f2cdafc7aef2f"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_01_repo_bootstrap.md",
+      "sha256": "33c6017ae5f9890b92a5d537fa933c9143c15411a4c660914453eadf53edee33"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_02_backend_skeleton.md",
+      "sha256": "380c4aa4955ca0f539ff0fd3756c5df17a01ebead8cd063fc68e913e051b1908"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_03_database_migrations.md",
+      "sha256": "f19e77c6f54db8b7f9f02daa7f4c6ea8565cb3c1045350c78164c1d3c3150f51"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_04_entities_repositories.md",
+      "sha256": "9f7cedc8dede1bbd4494e9e70c423884cc934555c66b6577c965f63a022d17b6"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_05_security_tenancy.md",
+      "sha256": "46ca00c719806dbe22b5822842e5d3501150ab06e89b1b0d866ded35bd2342bf"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_06_cicd.md",
+      "sha256": "9c99ab89638ad1c7166f75b8819eccabf55ed49c0ca20baafd7daa55d598855d"
+    },
+    {
+      "path": "docs/blueprint/08_ai_packets/PACKET_18_deployment.md",
+      "sha256": "c120ffb30c73df75f374d561191638c331c8c5d1c1f46ff974aa715809c501e0"
+    },
+    {
+      "path": "docs/ai-context/01_CURRENT_STATUS.md",
+      "sha256": "00034ade0be49d0e8ccfd5f5a938b72041c6aee9638c0c1cbb7b90116ec6bc51"
+    },
+    {
+      "path": "docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md",
+      "sha256": "84548d4b4ab7ef72ba7308a083ff51db3b72999b022ac67e53904e2c65d567ee"
+    },
+    {
+      "path": "docs/ai-context/02_SESSION_HISTORY/2026-10-27_post_readiness_native_postgres_plan.md",
+      "sha256": "fb4df3bda07f93f9689b112125a4d3ac26bde61bd4de60e97983229fa43873ae"
+    },
+    {
+      "path": "tools/diagrams/build-readiness-registers.cjs",
+      "sha256": "20203c8929ee0919096e25df92978302e6c480cd90e2a9d8c66f069989d9a033"
+    }
+  ]
+}

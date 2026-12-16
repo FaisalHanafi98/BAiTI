@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-27",
+  "error": "locator.count: SyntaxError: Failed to execute 'matches' on 'Element': '#02-billing-collections' is not a valid selector.\n    at SelectorEvaluatorImpl._matchesCSS (<anonymous>:5602:20)\n    at <anonymous>:5474:31\n    at SelectorEvaluatorImpl._cached (<anonymous>:5395:20)\n    at SelectorEvaluatorImpl._matchesSimple (<anonymous>:5471:17)\n    at <anonymous>:5538:20\n    at SelectorEvaluatorImpl._cached (<anonymous>:5395:20)\n    at SelectorEvaluatorImpl._matchesParents (<anonymous>:5521:17)\n    at <anonymous>:5434:54\n    at Array.filter (<anonymous>)\n    at <anonymous>:5434:29",
+  "checks": [
+    {
+      "name": "Actor register covers required fields and has valid requirement links",
+      "passed": true,
+      "details": {
+        "actors": 26,
+        "fields": 16
+      }
+    },
+    {
+      "name": "Functional requirements are complete and traced to actors/objectives",
+      "passed": true,
+      "details": {
+        "requirements": 26,
+        "fields": 19
+      }
+    },
+    {
+      "name": "NFRs trace acceptance to actors, components and work",
+      "passed": true,
+      "details": {
+        "qualities": 12
+      }
+    },
+    {
+      "name": "All work package references appear in the owning plan",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Every original stakeholder requirement and Anep diagram is accounted for",
+      "passed": true,
+      "details": {
+        "stakeholderRequirements": 19,
+        "anepSources": 4
+      }
+    },
+    {
+      "name": "Master prompt preserved exactly with incomplete-tail limit recorded",
+      "passed": true,
+      "details": {
+        "bytes": 20489,
+        "sha256": "a1eb8bb134949d0488414110b12d1fc0bd8e3b2e9945328bf04003b5d05cae4d"
+      }
+    },
+    {
+      "name": "Anep/application/SQL/infra/blueprint originals unchanged",
+      "passed": true,
+      "details": {
+        "protectedFiles": 132,
+        "changed": []
+      }
+    },
+    {
+      "name": "Model has PKs, tenant scope and valid declared FK targets",
+      "passed": true,
+      "details": {
+        "tables": 67,
+        "invalid": []
+      }
+    },
+    {
+      "name": "All 26 authored relations are covered without making later tables mandatory",
+      "passed": true,
+      "details": {
+        "authored": 26,
+        "proposedLogicalEntities": 41,
+        "views": 8
+      }
+    },
+    {
+      "name": "Every detailed sheet has rendered and editable assets",
+      "passed": true,
+      "details": {
+        "missingAssets": []
+      }
+    },
+    {
+      "name": "Active plan/diagram local links resolve",
+      "passed": true,
+      "details": {
+        "links": 115,
+        "broken": []
+      }
+    },
+    {
+      "name": "HEAD unchanged; no commit generated",
+      "passed": true,
+      "details": {
+        "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+      }
+    }
+  ]
+}

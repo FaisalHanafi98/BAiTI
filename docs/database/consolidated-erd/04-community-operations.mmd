@@ -1,0 +1,93 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% units: REFERENCE to EXTEND, TENANT, FOUNDATION
+    units {
+        uuid id PK
+        text unit_no
+    }
+    %% residents: REFERENCE to EXTEND, TENANT, FOUNDATION
+    residents {
+        uuid id PK
+        uuid unit_id FK
+        text name
+    }
+    %% complaint_categories: EXISTING, TENANT, FOUNDATION
+    complaint_categories {
+        uuid id PK
+        text name
+    }
+    %% complaints: EXISTING, TENANT, FOUNDATION
+    complaints {
+        uuid id PK
+        uuid resident_id FK
+        uuid unit_id FK
+        uuid category_id FK
+        text title
+        text status
+    }
+    %% complaint_updates: EXISTING, TENANT, FOUNDATION
+    complaint_updates {
+        uuid id PK
+        uuid complaint_id FK
+        uuid user_id FK
+        text message
+    }
+    %% maintenance_requests: EXISTING, TENANT, FOUNDATION
+    maintenance_requests {
+        uuid id PK
+        uuid unit_id FK
+        uuid requested_by FK
+        text description
+        text status
+    }
+    %% facilities: EXISTING, TENANT, FOUNDATION
+    facilities {
+        uuid id PK
+        text name
+        text status
+    }
+    %% facility_bookings: EXISTING, TENANT, FOUNDATION
+    facility_bookings {
+        uuid id PK
+        uuid facility_id FK
+        uuid resident_id FK
+        text status
+        date booking_date
+    }
+    %% visitor_pre_registrations: EXISTING, TENANT, FOUNDATION
+    visitor_pre_registrations {
+        uuid id PK
+        uuid resident_id FK
+        date visit_date
+        text approval_code
+        text status
+    }
+    %% visitors: EXISTING, TENANT, FOUNDATION
+    visitors {
+        uuid id PK
+        uuid resident_id FK
+        uuid pre_registration_id FK "nullable"
+        text status
+        timestamptz entry_time "nullable"
+        timestamptz exit_time "nullable"
+    }
+    units ||..o{ residents : "unit_id"
+    residents ||..o{ complaints : "resident_id"
+    units ||..o{ complaints : "unit_id"
+    complaint_categories ||..o{ complaints : "category_id"
+    complaints ||..o{ complaint_updates : "complaint_id"
+    users ||..o{ complaint_updates : "user_id"
+    units ||..o{ maintenance_requests : "unit_id"
+    users ||..o{ maintenance_requests : "requested_by"
+    facilities ||..o{ facility_bookings : "facility_id"
+    residents ||..o{ facility_bookings : "resident_id"
+    residents ||..o{ visitor_pre_registrations : "resident_id"
+    residents ||..o{ visitors : "resident_id"
+    visitor_pre_registrations |o..o{ visitors : "pre_registration_id"

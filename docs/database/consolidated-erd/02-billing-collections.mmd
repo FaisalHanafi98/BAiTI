@@ -1,0 +1,110 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% units: REFERENCE to EXTEND, TENANT, FOUNDATION
+    units {
+        uuid id PK
+        text unit_no
+    }
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% residents: REFERENCE to EXTEND, TENANT, FOUNDATION
+    residents {
+        uuid id PK
+        uuid user_id FK "nullable"
+        uuid unit_id FK
+        text status
+    }
+    %% billing_parties: NEW, TENANT, FINANCE
+    billing_parties {
+        uuid id PK "proposed"
+        uuid user_id FK "proposed; nullable"
+        text name "proposed"
+    }
+    %% billing_accounts: NEW, TENANT, FINANCE
+    billing_accounts {
+        uuid id PK "proposed"
+        uuid unit_id FK "proposed"
+        text account_ref "proposed"
+        text status "proposed"
+    }
+    %% billing_enrollments: NEW, TENANT, FINANCE
+    billing_enrollments {
+        uuid id PK "proposed"
+        uuid billing_account_id FK "proposed"
+        uuid liable_party_id FK "proposed"
+        numeric(12_2) fee_amount "proposed"
+        date valid_from "proposed"
+        date valid_to "proposed; nullable"
+        text status "proposed"
+    }
+    %% bills: EXTEND, TENANT, FOUNDATION
+    bills {
+        uuid id PK
+        uuid unit_id FK
+        uuid billing_enrollment_id FK "proposed; nullable"
+        date billing_month
+        text bill_type
+        numeric(12_2) amount
+        date due_date
+        text status
+    }
+    %% payment_methods: EXISTING, TENANT, FOUNDATION
+    payment_methods {
+        uuid id PK
+        text name
+    }
+    %% payments: EXTEND, TENANT, FOUNDATION
+    payments {
+        uuid id PK
+        uuid bill_id FK
+        uuid resident_id FK "nullable; current NOT NULL needs migration"
+        uuid payer_party_id FK "proposed; nullable"
+        uuid payment_intent_id FK,UK "proposed; nullable"
+        numeric(12_2) amount_paid
+        timestamptz paid_at
+    }
+    %% gateway_accounts: NEW, TENANT, FINANCE
+    gateway_accounts {
+        uuid id PK "proposed"
+        text provider "proposed"
+        text merchant_ref "proposed"
+        text status "proposed"
+    }
+    %% payment_intents: NEW, TENANT, FINANCE
+    payment_intents {
+        uuid id PK "proposed"
+        uuid bill_id FK "proposed"
+        uuid gateway_account_id FK "proposed"
+        text idempotency_key "proposed"
+        numeric(12_2) amount "proposed"
+        text status "proposed"
+    }
+    %% gateway_events: NEW, TENANT, FINANCE
+    gateway_events {
+        uuid id PK "proposed"
+        uuid gateway_account_id FK "proposed"
+        uuid payment_intent_id FK "proposed; nullable"
+        text provider_event_ref "proposed"
+        text processing_status "proposed"
+    }
+    users |o..o{ residents : "user_id"
+    units ||..o{ residents : "unit_id"
+    users |o..o{ billing_parties : "user_id"
+    units ||..o{ billing_accounts : "unit_id"
+    billing_accounts ||..o{ billing_enrollments : "billing_account_id"
+    billing_parties ||..o{ billing_enrollments : "liable_party_id"
+    units ||..o{ bills : "unit_id"
+    billing_enrollments |o..o{ bills : "billing_enrollment_id"
+    bills ||..o{ payments : "bill_id"
+    residents |o..o{ payments : "resident_id"
+    billing_parties |o..o{ payments : "payer_party_id"
+    payment_intents |o..o| payments : "payment_intent_id"
+    bills ||..o{ payment_intents : "bill_id"
+    gateway_accounts ||..o{ payment_intents : "gateway_account_id"
+    gateway_accounts ||..o{ gateway_events : "gateway_account_id"
+    payment_intents |o..o{ gateway_events : "payment_intent_id"

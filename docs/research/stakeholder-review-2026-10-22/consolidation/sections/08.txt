@@ -1,0 +1,257 @@
+8. Competitor Analysis, Cloud/Integration Cost Modeling, and Pilot Validation
+8.1 Malaysian Community Platform Landscape (October 2026)
+
+To evaluate BAiTI's commercial positioning (ST15–ST18) and test whether the stakeholder's proposed combination is differentiated, the chart and table below compare BAiTI against eight verified Malaysian competitors using published October 2026 pricing and module inventories.   
+
+Competitor & Vendor	Verified Oct 2026 Pricing (MYR)	Resident & Guard UX	Billing & Accounting	Security / SOS / Patrol	Hyper-Local Commerce & ROS Focus
+
+
+Teras (Teras AKAR 1.0)
+
+
+
+
+Cotaq Sdn Bhd
+
+[cite: 20, 25]
+
+	
+
+Flat per-community rate (unpublished quote); independent of gate count.
+
+	
+
+WhatsApp + Web Browser (zero resident app install); PWA guard scanner that instantly discards MyKad image for PDPA compliance.
+
+	
+
+Auto-invoicing, WhatsApp reminders, continuous digital ledger for ROS AGM audit, pay-to-pass gate control.
+
+	
+
+WhatsApp QR visitor passes, ANPR camera integration.
+
+	
+
+Strongest direct competitor on Malaysian RA / ROS compliance & handover continuity; mentions civic/commerce tools.
+
+
+
+
+JaGaApp 2.0 (JaGaSolution)
+
+
+
+
+Red Ideas Sdn Bhd
+
+[cite: 25, 31, 66]
+
+	
+
+Publicly reported at RM600/mo per entry control point (2 gates = RM1,200/mo).
+
+	
+
+Dedicated iOS/Android mobile app (3.8 App Store / 4.2 Play Store, 100k+ downloads) + dedicated guard app.
+
+	
+
+JaGaCount property accounting + JaGaPay in-app bill payment.
+
+	
+
+JaGaID visitors, JaGaRonda guard patrol tracking, panic button, intercom.
+
+	
+
+Has marketplace & Home Services Concierge (vetted external vendors), but prohibitively expensive for guardless or multi-gate landed RAs.
+
+
+
+
+i-Neighbour / iNeighbour 2.0
+
+
+
+
+TimeTec Cloud Sdn Bhd
+
+[cite: 31, 58, 69]
+
+	
+
+RM500/mo (Basic), RM650/mo (Advanced w/ accounting), RM800/mo (Premium w/ maintenance/analytics) for 
+≤
+800
+≤800 units in Klang Valley; Guard Patrol add-on RM100/mo (40 NFC checkpoints).
+
+	
+
+Native iOS/Android app + WhatsApp visitor pass sharing in 2.0.
+
+	
+
+Full i-Account double-entry GL, Form 11/20 demand notices, LPI, auto knock-off, FPX/card/e-wallet.
+
+	
+
+IoT smart barriers, LPR (RM20k hardware), NFC guard tour, SOS panic button.
+
+	Heavyweight strata JMB/MC and gated-township suite; overkill and too costly for volunteer guardless RAs.
+
+
+Condo Master + Veemios
+
+
+
+
+Comet Catcher Sdn Bhd
+
+[cite: 31]
+
+	
+
+Condo Master: RM500/mo (
+≤
+300
+≤300 units) up to RM1,200/mo (1,000–1,199 units) + RM300 setup + 8% SST. Veemios: RM0.75/unit/mo (min RM500/mo, free with Condo Master).
+
+	
+
+Native mobile app (EN, BM, ZH).
+
+	
+
+Full JMB/MC accounting, e-billing, payment gateway, e-invoice add-on.
+
+	
+
+QR visitor gate checks, blacklisting, overnight parking.
+
+	Built strictly for stratified JMBs/MCs; no guardless RA verification or neighbor micro-marketplace.
+
+
+CondoOS
+
+
+
+
+Teh C Labs
+
+[cite: 31]
+
+	
+
+RM2, RM4, or RM7 per unit/mo with a RM500/building minimum.
+
+	
+
+Modern web/mobile interface (v0.1 early stage).
+
+	
+
+Double-entry ledger + billing in RM4 Operations plan.
+
+	
+
+Visitor management in RM4 plan.
+
+	Targets modern strata buildings (RM500/mo floor excludes small RAs).
+
+
+Laksana.ai & Rumika
+
+[cite: 31]
+
+	
+
+Laksana.ai: RM89 / RM149 / RM299 per mo (no guardhouse). Rumika: RM0 / RM29 / RM79 / RM149 per mo (launching 2027).
+
+	
+
+Web / WhatsApp-first lightweight workflows.
+
+	
+
+Laksana has FPX/DuitNow collections; Rumika focuses on visitor/place logs.
+
+	
+
+No guardhouse in Laksana; host-controlled arrival pings in Rumika.
+
+	Price-competitive for small RAs, but lack integrated ROS transparency ledgers, food pre-order slots, and KRT/SRS patrol validation.
+  
+8.2 Testable Differentiation Hypothesis
+
+Existing market evidence refutes any naive claim that combining billing, WhatsApp notifications, and a marketplace is globally unique: JaGaApp already offers an in-app marketplace, panic button, and billing, Teras (Teras AKAR 1.0) specifically targets ROS-registered Malaysian RAs with browser-based access, WhatsApp reminders, and continuous AGM audit records, and Laksana.ai offers sub-RM150/month guardless FPX and DuitNow collections.   
+
+However, synthesizing the competitor gap analysis yields a sharp, Testable Differentiation Hypothesis for BAiTI: guardless and semi-guarded Malaysian landed Residents' Associations (100–400 houses) reject RM500–RM1,200/month condo platforms (JaGaApp, i-Neighbour, Condo Master, CondoOS) due to cost and hardware lock-in, and suffer low voluntary fee collection (<50%) because residents distrust spreadsheet accounting and refuse to install dedicated mobile apps. By combining a zero-install mobile-first web SPA plus WhatsApp Utility reminder loop (ST05/ST06), a PDPA-redacted real-time ROS Transparency Ledger (ST07), and an address-verified neighbor food pre-order and micro-marketplace (ST10/ST11/ST14) at a flat RM129/month SaaS tier (ST15), BAiTI can test whether transparent fund accounting and daily neighbor utility increase a pilot RA's voluntary monthly fee collection rate by 
+≥
+20
+≥20 percentage points within 90 days while achieving 
+≥
+60
+%
+≥60% household verification without requiring a guardhouse.   
+
+8.3 Cloud Infrastructure and Operational Cost Model (October 2026)
+
+As identified in CF-30 (C21), the blueprint's assumption in 03_ARCHITECTURE.md §12 that Fly.io Singapore with Managed Postgres costs US$5–$10/month is invalidated by October 2026 pricing. Because a Spring Boot 3.3.5 JVM application with HikariCP, Actuator, and Flyway requires at least 1 GB to 2 GB of RAM to avoid Linux OOM-killer termination under load, and Fly.io's Managed Postgres Basic starts at US$38.00/month, actual hosting options in the Singapore / Malaysia region must be re-baselined.   
+
+Cost Component	Pre-Revenue Pilot (1 Community, ~200 Units)	Early Commercial Scale (10 Communities, ~2,500 Units)	Primary Pricing Source (Oct 2026)
+Compute + PostgreSQL Hosting (Singapore)	US$16.39/mo (~RM72) on Fly.io SG (2GB App Machine $12.70 + 256MB PG Machine $2.19 + 10GB Volume $1.50) OR US$27.00/mo (~RM119) on AWS Lightsail / DigitalOcean SG with Managed Postgres ($12 VM + $15 Managed DB)	US
+42.15
+–
+𝑈
+𝑆
+42.15–US52.48/mo (~RM185–RM231) using Managed PostgreSQL (DO/Lightsail 2GB Managed DB $30 + 2GB/4GB App VM, or Fly.io Managed PG Basic $38 + 2GB App $12.70)	
+
+Fly.io Oct 1, 2026 pricing; AWS Lightsail; DigitalOcean.
+
+
+Object Storage (StorageService for Receipts/Proofs & pg_dump)	US$0.00/mo (within Cloudflare R2 Free Tier: 10 GB-month storage, 1M Class A writes, 10M Class B reads, free egress)	US
+0.15
+–
+𝑈
+𝑆
+0.15–US0.45/mo (~RM1–RM2) (
+10
+–
+30
+ GB
+10–30 GB above free tier @ $0.015/GB-month, zero egress fee)	
+
+Cloudflare R2 Pricing (Oct 1, 2026).
+
+
+Meta WhatsApp Cloud API (Utility Templates Only)	~RM24.70/mo (~438 Utility messages @ RM0.0564 / US$0.0140 per delivered message; 0 BSP fee)	~RM247.00/mo (~4,380 Utility messages across 10 communities @ RM0.0564, passed through or bundled into SaaS tier)	
+
+Meta Malaysia Rate Card (Apr / Oct 2026).
+
+
+Payment Gateway (Billplz Basic Plan)	RM0/mo fixed; RM1.25 + 8% SST (RM1.35) per FPX B2C payment (absorbed by RA or passed to payer)	RM0/mo fixed (or RM999/yr per high-volume RA for RM0.75 FPX)	
+
+Billplz Pricing (Oct 2026).
+
+
+Domain & Wildcard TLS (*.baiti.my or *.baiti.app)	~US
+2.00
+–
+𝑈
+𝑆
+2.00–US3.00/mo (~RM10–RM13) (annual domain registration amortized + Let's Encrypt / Cloudflare DNS)	~US
+2.00
+–
+𝑈
+𝑆
+2.00–US3.00/mo (~RM10–RM13)	
+
+Fly.io / Cloudflare DNS.
+
+
+Total Monthly Platform Operating Cost	~RM107 to RM156 / month	~RM445 to RM493 / month (generating RM1,290–RM2,490/mo revenue at RM129–RM249/community = 62%–80% gross margin)	Synthesized from verified Oct 2026 vendor rates.
+  
+
+An earlier cross-workspace research note suggested an RM30/month (~US$6.80) hosting ceiling. As the verified vendor rate cards demonstrate, RM30/month cannot cover a 24/7 2GB JVM application plus a managed PostgreSQL database on any major cloud provider in 2026. However, evaluated on a per-community unit-economics basis, onboarding just two paying RAs at RM129/month (ST15) reduces BAiTI's net infrastructure cost per tenant below RM25/month while preserving full managed database reliability and automated Cloudflare R2 off-site backups.   
+

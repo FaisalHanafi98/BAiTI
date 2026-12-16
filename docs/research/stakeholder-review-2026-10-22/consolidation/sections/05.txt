@@ -1,0 +1,58 @@
+5. Justified Product Directions and Architectural Tradeoffs
+
+Section 15 item 3 requires a rigorous comparison of three strategic directions: adapting the current platform exclusively for an RA-first pilot, adding explicitly bounded community capabilities for both RA and strata on the current stack, or rewriting in another stack such as Node.js or Python.   
+
+Evaluation Dimension	Option 1: Hard-Pivot to Landed RA-Only Platform	Option 2: Bounded Dual-Profile Platform (RA + Strata Capabilities) [RECOMMENDED]	Option 3: Rewrite in Node.js (TypeScript) or Python (FastAPI/Django)
+Core Thesis	Strip or repurpose strata concepts (blocks, facilities, maintenance_requests, visitors) to serve only guardless landed Persatuan Penduduk.	Preserve the 26-table core and parameterize tenant profiles (RA_LANDED, STRATA_JMB_MC, GUARDED_LANDED) via tenants capability flags and additive V29+ tables.	Discard the Spring Boot / JPA / Flyway codebase and rebuild from scratch in Node.js/Prisma or Python/SQLAlchemy.
+Existing Asset Reuse	~65% (requires destructive renaming or deprecation of V9–V10, V19–V21, V24–V25).	
+
+~95% (100% of V1–V28 and all 25 entities are preserved intact; V18 working-tree fix + additive V29+ migrations extend the schema cleanly).
+
+	
+
+0% code reuse (~30% conceptual reuse of 04_DATABASE_DESIGN.md SQL DDL only).
+
+
+Multi-Tenant RLS & Security Safety	
+
+High (retains dual-role PostgreSQL RLS and TenantAwareDataSource design).
+
+	
+
+High (retains 3-layer isolation: JWT claim -> Hibernate @TenantId -> PG FORCE ROW LEVEL SECURITY with baiti_migrator / baiti_app).
+
+	
+
+High Risk of Regression: Prisma and Node/Python ORMs have notorious pitfalls with connection-pool session state (set_config) and lack native equivalents to Hibernate 6 @TenantId + ArchUnit compile-time boundary enforcement.
+
+
+Exact-Money Financial Integrity	
+
+High (Java BigDecimal + NUMERIC(12,2)).
+
+	
+
+High (Java BigDecimal end-to-end + Jackson string serialization D-F2).
+
+	
+
+Medium/Low in Node.js: JavaScript Number is IEEE 754 double-precision float; requires external libraries (decimal.js) everywhere with no compiler guard against accidental float math.
+
+
+Total Addressable Market (TAM) in Malaysia	
+
+Narrow: limited to landed RAs (where fee collection is legally voluntary and budgets are small).
+
+	
+
+Broad & Resilient: Can pilot immediately with a low-friction landed RA while retaining the ability to sell to high-ARPU strata JMBs/MCs (RM500–RM1,200/month market rate) and guarded landed schemes.
+
+	Delayed by 3–4 months of rewrite overhead before reaching parity with the current August 2026 checkpoint.
+Estimated Engineering Effort to Pilot MVP (at ~12 hrs/wk combined CON-3)	~180–220 hours (~15–18 weeks), plus high technical debt if a strata or guarded community later asks to onboard.	~190–240 hours (~16–20 weeks) for Stages 0–3 (Core RA + Billing + WhatsApp + Transparency), plus ~60–80 hours for Stage 4 (Marketplace + Opt-In Safety).	~320–400+ hours (~27–34 weeks) due to rebuilding migrations, entities, dual-role Testcontainers harness, and security filters from zero.
+  
+5.1 Why Option 2 Dominates and What Evidence Would Change This Recommendation
+
+Option 2 is superior because the structural difference between a Malaysian landed RA (Persatuan Penduduk) and a stratified condominium (JMB or MC) is not a difference in software architecture; both require strict tenant isolation, role-based access control, property units, resident records, monthly invoicing, payment reconciliation, announcements, and immutable audit trails. Rather, the divergence between landed neighborhoods and high-rise strata buildings comes down to three domain policy parameters that can be cleanly configured per tenant. First, in property hierarchy vocabulary, a strata property uses Block -> Floor -> Unit, whereas a landed RA uses Phase/Street (Jalan/Lorong) -> Lot/House Number. Keeping blocks and units as the underlying relational tables while adding a block_kind discriminator and street/coordinate columns allows one schema to model both property types without altering V9 or V10. Second, in fee obligation, a strata building bills every parcel owner by share units under the Strata Management Act 2013, whereas a landed RA bills enrolled households per agreed scheme rates under the Societies Act 1966. Adding a fee_enrollment_status attribute on residency records handles both statutory compulsion and voluntary participation seamlessly. Third, in module activation, guardless RAs simply disable the /gate surface (P16) and common-area facilities (P14) while enabling address_verification, transparency_ledger, and marketplace via tenant feature flags (tenants.enabled_modules JSONB).   
+
+Specific empirical evidence would be required to alter this strategic recommendation. A shift toward Option 1 (RA-Only Simplification) would be justified only if stakeholder interviews confirm a binding commercial contract exclusively with a federation of guardless landed RAs or with JPNIN for Kawasan Rukun Tetangga (KRT) schemes with zero intention of ever onboarding gated-and-guarded neighborhoods or strata properties; even then, only the UI and API projections for facilities and visitors should be omitted while leaving the V20–V25 SQL tables intact to avoid rewriting applied Flyway history. Conversely, a shift toward Option 3 (Stack Rewrite) would be rational only if both Faisal and Anep formally revoke CON-1 and meeting/05_OUTCOME.md to abandon Java and Spring Boot and onboard a full-time engineering team whose sole production expertise is Python or Node.js.   
+

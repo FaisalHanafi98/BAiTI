@@ -1,0 +1,295 @@
+3. Complete Stakeholder Requirement Matrix (ST01–ST19)
+
+The stakeholder draft proposes 18 functional and commercial bullets across four modules plus an architecture directive (ST01–ST19). The table below classifies each requirement, links it to the BAiTI baseline and Malaysian regulations, and defines its engineering impact, failure modes, and acceptance criteria.   
+
+ID	Stakeholder Draft Item	Disposition	User Value & Target Persona	Baseline & Regulatory Source	Engineering Impact	Primary Failure Modes	Testable Acceptance Cases (Positive / Negative)	Uncertainty & Evidence Gate
+ST01	Super Admin manages system settings & registered neighborhoods (taman)	Retain & Complete (P05d)	Platform operator onboards, monitors, and suspends communities safely without cross-tenant data leakage.	
+
+V2__tenants.sql, V3__super_admins.sql, Tenant.java, SuperAdmin.java, 01_SRS.md FR-TEN-01..06
+
+[cite: 2]
+
+	Implement /api/admin/** filter chain, privileged onboarding transaction, and community_type (RA_LANDED, STRATA, MIXED) + capability flags on tenants.	
+
+C05: FORCE ROW LEVEL SECURITY on tenants/super_admins blocks baiti_app and even baiti_migrator if policies are missing.
+
+	
+
+Pos: SuperAdmin creates taman-melawati atomically; 4 default roles seeded (201). Neg: Tenant Admin JWT calling /api/admin/tenants -> 403; mid-tx failure -> 0 rows (I-9).
+
+	
+
+Confirm whether SuperAdmin needs read-only support views into tenant metadata (still no impersonation per D-F3).
+
+
+ST02	RA Admin (AJK) verifies addresses, manages finance, monitors security	Adapt	Empowers elected volunteer committee (Pengerusi, Bendahari, Setiausaha, AJK Keselamatan) to govern neighborhood without full-time office staff.	
+
+V5__roles.sql, V7__users.sql, 02_SYSTEM_ANALYSIS.md §8; Societies Act 1966 (ROS office bearers)
+
+	Replace single users.role_id (C14/ASM-5) with multi-role support or committee permission grants so an AJK is also a Resident of their own unit; add dual-control approval on expenses.	
+
+Single-role constraint forces AJK to maintain two separate email accounts (one for Admin, one for own house bills/SOS); Treasurer self-approving expenses.
+
+	Pos: User with RESIDENT + RA_COMMITTEE_ADMIN views own unit bill at /home and approves pending address verification at /console. Neg: AJK cannot approve own unit's address verification or own expense claim (403).	
+
+Confirm pilot RA's constitution (Perlembagaan) rules on committee quorum and Treasurer dual-signatory thresholds.
+
+
+ST03	Verified Resident may pay dues, use SOS, and sell in Marketplace	Adapt & Add	Establishes high-trust neighborhood boundary while separating occupancy verification from voluntary RA fee liability.	
+
+V11__residents.sql, Resident.java, C14, C24; Au Kean Hoe [2015] 4 MLJ 204
+
+	Add verification_status (UNVERIFIED, PENDING_REVIEW, VERIFIED, REJECTED, REVOKED) on residents + server-side status check on sensitive mutations to eliminate 15-min JWT lag (C24).	
+
+Relying solely on JWT claims allows a revoked/moved-out user to trigger SOS or post listings for up to 15 minutes (C24); conflating verified address with mandatory RA fee liability.
+
+	Pos: Verified resident creates marketplace listing (201) and views unit bills (200). Neg: Resident whose status is flipped to REVOKED is denied POST /api/sos/alerts (403) immediately, even with an unexpired 15-min JWT.	
+
+Define accepted proof of residency (redacted utility bill / tenancy agreement) and retention/deletion upon approval under PDPA.
+
+
+ST04	Unverified Resident only views public neighborhood announcements	Adapt	Lowers onboarding friction: new residents sign up, select their taman, and see general updates while awaiting AJK verification.	
+
+V22__announcements.sql, Announcement.java (ALL/OWNERS/TENANTS), C13
+
+[cite: 1, 2]
+
+	Expand Announcement.TargetAudience to include PUBLIC_UNVERIFIED (or explicit is_public_preview boolean) and create a dedicated projection stripping author PII and internal attachments.	
+
+C13: Exposing TargetAudience.ALL to unverified accounts leaks internal committee notices, AGM financials, or gate codes to arbitrary internet signups.
+
+	Pos: Unverified user calling GET /api/announcements receives only rows marked PUBLIC_UNVERIFIED with sanitized fields (200). Neg: Unverified user requesting an ALL or OWNERS announcement UUID -> 404; calling /api/bills -> 403.	
+
+Confirm how a new user discovers their community slug (invite link/QR from AJK vs public directory search).
+
+
+ST05	Auto-invoicing every 1st of month; DuitNow QR & FPX payments	Adapt & Add	Eliminates manual monthly bill entry and screenshot-based payment reconciliation for volunteer Treasurers.	
+
+V14__bills.sql, V15__payments.sql, Bill.java, Payment.java, PACKET_10, PACKET_17, C17
+
+[cite: 1, 2]
+
+	Add MonthlyBillingJob (00:05 Asia/Kuala_Lumpur on 1st) generating bills only for units with active fee_enrollment_status; add finance.gateway (payment_intents, gateway_webhook_events) integrating Billplz/toyyibPay.	
+
+Duplicate bills on job retry; double-crediting on concurrent webhook delivery; billing non-member homeowners in a voluntary RA (Au Kean Hoe / Lim Keng Jit).
+
+	Pos: Re-running MonthlyBillingJob for 2026-11-01 is idempotent (zero duplicates via uq_bills_unit_month_type). Valid signed webhook transitions bill to PAID and inserts payments row. Neg: Replay of identical webhook event ID -> 200 OK no-op; tampered HMAC -> 401.	
+
+Confirm gateway provider (Billplz vs toyyibPay) and verify that the pilot RA holds an active ROS Certificate and official bank account.
+
+
+ST06	Periodic friendly WhatsApp reminders to reduce fee arrears	Adapt (Opt-In Cloud API Only)	Leverages Malaysia's dominant messaging channel (~96% open rate) to nudge overdue payments without manual Treasurer chasing.	
+
+V26__notifications.sql, PACKET_17 (NotificationChannel SPI), C19; Meta Oct 2026 Pricing; PDPA 2010/2024
+
+	Implement WhatsAppCloudApiChannel under NotificationChannel SPI using Meta Utility templates (RM0.0564/msg); add notification_preferences (opt-in/out) and notification_deliveries log.	
+
+Using unofficial WhatsApp Web scrapers causes number bans; sending reminders after manual or gateway payment; sending to disputed/cancelled bills; unconsented messaging violating PDPA.
+
+	Pos: Overdue bill with whatsapp_opt_in=true and status=OVERDUE dispatches 1 Utility template on Day +3 and Day +14. Neg: Bill paid at 08:59 or marked DISPUTED suppresses the 09:00 scheduled reminder completely.	
+
+Decide whether BAiTI uses a single platform WABA number (RM0.0564/msg rebilled to RA) or per-RA WABA numbers.
+
+
+ST07	Transparency Ledger: real-time account balance & expense receipts	Adapt (Redacted Summary + Expense Ledger)	Builds resident trust in the AJK, directly increasing voluntary RA fee collection rates.	
+
+V14__bills.sql, V15__payments.sql, C18; Societies Act 1966 s.14(1); PDPA 2010/2024
+
+	Add community_funds, fund_expenses (category, vendor name, amount, approved_by, redacted receipt key), and a computed/reconciled summary endpoint for Verified Residents.	
+
+"Real-time bank balance" promised without bank API feed drifts from actual bank statement; publishing unredacted receipts exposes vendor IC/bank numbers or shames individual defaulters (PDPA breach).
+
+	Pos: Verified Resident views monthly fund inflow (aggregate collections), outflow by category (e.g., Security, Landscaping), closing balance, and redacted vendor invoices. Neg: Resident cannot see which specific neighbor unit is in arrears (403/404).	
+
+Confirm redaction workflow (AJK uploads redacted PDF/image vs server-side metadata display) and opening balance attestation.
+
+
+ST08	SOS / Neighborhood Panic Button to 10 nearest neighbors & Safety AJK	Defer & Re-Architect (Pilot Gate)	Provides rapid community awareness during break-ins, fires, or medical emergencies in guardless neighborhoods.	
+
+Absent in baseline; C19; PDPA 2010/2024 (location privacy); Liability / MERS 999
+
+	Reject continuous live GPS tracking of neighbors. Compute proximity using static verified unit coordinates (units.latitude/longitude) restricted to explicitly opted-in "Responder" residents + Safety AJK. Add sos_incidents & sos_acknowledgements.	
+
+False alarms causing panic; stale/unacknowledged alerts; residents assuming SOS replaces calling 999 Police/Ambulance; exposing victim's emergency to unvetted users.
+
+	Pos: Verified Resident holds SOS button for 5s (or selects DRILL_MODE), triggering high-priority alert to Safety AJK + up to 10 nearest opted-in responders, while displaying a prominent Call 999 action. Neg: Unverified resident or resident on cooldown cannot trigger SOS (403/429).	
+
+Requires stakeholder sign-off on legal liability disclaimer, responder opt-in minimum (≥10 responders in pilot taman), and push/SMS delivery SLA.
+
+
+ST09	Rukun Tetangga Patrol Reports via QR scan at selected lamp posts	Defer & Adapt (Optional Capability)	Digitizes volunteer night patrol attendance and incident logging for neighborhoods with active patrol teams.	
+
+V24/V25 (visitor QR is distinct); C16; Rukun Tetangga Act 2012 (Act 741) s.15–25 & Amendment Act 2026 (Act A1789)
+
+[cite: 1, 10, 11, 28]
+
+	Add patrol_checkpoints (lamp-post ID, lat/lng, HMAC-signed QR token), patrol_shifts (enforcing ≥2 patrollers per Act 741 s.18(2)), and patrol_scans (requiring client GPS within 
+≤
+50
+ m
+≤50 m of lamp post).	
+
+Patroller photographs QR code and scans it from home; informal RA patrol impersonating statutory SRS officers (offence under Act 741 s.26: RM2,000 fine / 1 yr jail).
+
+	Pos: Authorized patroller scans lamp-post QR while device GPS is within 50m during an active 2-person shift (201). Neg: Scan submitted from 500m away or outside active shift window is flagged PROXIMITY_FAILED / rejected (422).	
+
+Verify whether pilot community is a gazetted KRT/SRS under JPNIN or an informal RA patrol, and obtain PBT/TNB consent before affixing physical QR plates.
+
+
+ST10	Zero-Courier Micro-Marketplace: porch pickup or guard post pickup	Adapt (Order Directory, No Escrow)	Enables hyper-local buying/selling among verified neighbors without 30% delivery platform commissions.	
+
+Absent in baseline; C16, C20; CPETTR 2024 (KPDN seller disclosure rules)
+
+	Add marketplace_sellers (requiring CPETTR disclosures), marketplace_listings, and marketplace_orders (pickup_mode: SELLER_PORCH or COMMUNITY_HUB / GUARD_POST enabled per tenant profile).	
+
+Publishing seller's exact house number on public browse listings creates stalking/security risk; guardless taman showing "Guard Post" pickup option (C16).
+
+	Pos: In a guardless RA, only SELLER_PORCH and configured COMMUNITY_HUB pickup modes appear; exact house number is revealed only after seller confirms order. Neg: Unverified resident attempting to create a listing -> 403.	
+
+Confirm dispute/no-show policy (platform is strictly a facilitator; no custody of goods at guardhouse unless management explicitly enables it).
+
+
+ST11	Home-Cooked Food Pre-Orders with time slots and stock caps	Adapt (Slot Reservation + MOH Attestation)	Helps home cooks (peniaga makanan rumah) batch-prepare meals to eliminate food waste and earn supplemental income.	
+
+Absent in baseline; Food Act 1983 & Food Hygiene Regulations 2009 Reg. 30 & 31(1)
+
+	Add preorder_windows (order_cutoff_at, pickup_start_at, pickup_end_at, max_quantity, reserved_quantity) with atomic DB decrement (UPDATE ... WHERE reserved_quantity + :qty <= max_quantity). Require food-handler & typhoid attestation for FOOD category.	
+
+Race condition overselling limited home-cooked portions; food poisoning liability if uncertified sellers operate without MOH Kursus Pengendali Makanan and typhoid vaccine (Reg. 30/31: RM10k fine / 2 yrs jail).
+
+	Pos: Concurrent pre-orders for the last 2 portions of Nasi Lemak before cutoff result in 1 success (201) and 1 409 SLOT_SOLD_OUT. Neg: Seller attempting to publish a FOOD listing without uploading/attesting valid Reg. 30/31 details -> 422.	
+
+Confirm whether payment is direct DuitNow QR to seller upon order confirmation (recommended) to avoid platform refund accounting.
+
+
+ST12	Local Service Directory (plumbers, lawn care, tuition, babysitters)	Add (Classified Directory Only)	Connects residents with trusted local tradespeople and tutors recommended within the neighborhood.	
+
+Absent in baseline; Child Care Centre Act 1984 (Act 308) (for babysitters)
+
+	Add service_listings (category, provider details, operating hours, contact WhatsApp link, verified resident sponsor). No in-app booking calendar or fee escrow in v1.0.	
+
+Unvetted external contractors entering the neighborhood; unregistered childcare providers operating illegally.
+
+	Pos: Verified Resident browses active plumbers and clicks to message via WhatsApp (200). Neg: Listing for BABYSITTING requires explicit disclaimer and Verified Resident identity; external unverified user cannot self-list (403).	
+
+Decide whether only Verified Residents can list services or if AJK can curate external neighborhood tradespeople.
+
+
+ST13	School Carpool Matchmaker for parents sending children to same school	Reject Commercial/Child-Routing; Adapt as Parent Bulletin	Helps parents discover neighbors commuting to the same school to arrange private, mutual carpools.	
+
+V12__family_members.sql (FamilyMember.java); Land Public Transport Act 2010 (Act 715); Child Act 2001; PDPA 2024
+
+	Never expose family_members child records, names, ages, or pickup times. Create a minimal carpool_interest_posts table storing only: Parent Resident ID, School Name (from curated list), General Direction/Session (Morning/Afternoon), and Mutual-Arrangement Declaration.	
+
+Storing/matching child schedules and routes creates catastrophic child-safeguarding liability; paid transport without an APAD school van/bus permit violates Act 715.
+
+	Pos: Verified Resident posts "Looking for parent commuting to SK Taman Melawati (Morning session)" with zero child PII (201). Neg: Payload containing fare/price fields or linking family_members IDs is rejected by schema/DTO validation (400).	
+
+Requires explicit legal sign-off before even the bulletin board is enabled in production.
+
+
+ST14	Vouched by Neighbor: reputation based on neighbor verification, not public ratings	Adapt (Structured Positive Endorsements)	Replaces toxic 1-to-5 star review wars with constructive trust signals from real, verified neighbors.	
+
+Absent in baseline; Malaysian defamation law (Defamation Act 1957)
+
+	Add neighbor_vouches constrained to structured positive attributes (e.g., PUNCTUAL, GOOD_QUALITY, TRUSTWORTHY_NEIGHBOR), 1 vouch per (voucher_unit_id, target_listing_id) (preventing same-household astroturfing), plus private "Report to AJK" for misconduct.	
+
+Open-text negative reviews between next-door neighbors trigger intense personal feuds, AJK mediation burnout, and defamation suits; family members in the same house spamming self-vouches.
+
+	Pos: Verified Resident from Unit A vouches for Seller in Unit B after a completed pre-order (201). Neg: Resident from Unit B (same unit as Seller) attempting to vouch -> 409 SELF_UNIT_VOUCH_FORBIDDEN.	
+
+Confirm whether vouches require a completed in-app order (ORDER_VERIFIED) or any Verified Resident in the same taman.
+
+
+ST15	Affordable Monthly SaaS Subscription charged to RA	Add (Tiered B2B SaaS Billing)	Provides predictable recurring revenue to sustain hosting, maintenance, and customer support.	
+
+V2__tenants.sql, 03_ARCHITECTURE.md §14 (tenants.plan); competitor benchmarks
+
+	Add subscription_plan, subscription_status (TRIAL, ACTIVE, PAST_DUE, SUSPENDED), and billing_cycle_end on tenants. Implement soft-degradation (grace period: read-only finance/SOS stay up; marketplace/new bills paused) before full SUSPENDED.	
+
+Hard-locking an entire neighborhood out of SOS, gate access, or financial records on Day 1 of an overdue RM100 SaaS invoice when the RA committee just changed hands at an AGM.
+
+	
+
+Pos: Tenant in PAST_DUE (Day 1–30 grace) shows banner to AJK while allowing residents to view bills and receipts. Neg: After 30-day grace + SuperAdmin confirmation, status transitions to SUSPENDED (FR-TEN-06).
+
+	
+
+Validate price willingness with pilot RA (recommended: RM99–RM199/mo flat for Guardless RA, vs RM500+/mo condo incumbents).
+
+
+ST16	Small Gateway / Transaction Fee on dues or marketplace orders	Adapt (Direct Gateway Pass-Through; Reject Marketplace Escrow)	Covers payment processing costs (FPX RM0.75–RM1.25) without eroding BAiTI's SaaS margin.	
+
+04_DATABASE_DESIGN.md §4.5; BNM Merchant Acquiring Services PD (Financial Services Act 2013)
+
+	For RA Dues: use gateway's native split/collection fee or transparent line item (bill_amount + gateway_fee) settled directly by the licensed acquirer (Billplz/Curlec). For Marketplace: zero platform transaction fee in v1.0 (direct P2P payment).	
+
+Collecting marketplace buyer funds into BAiTI's bank account and disbursing to sellers constitutes unlicensed Merchant Acquiring / Payment Facilitation under FSA 2013, triggering BNM enforcement.
+
+	Pos: Bill payment displays exact breakdown (Dues: RM50.00, FPX Gateway Fee: RM1.25, Total: RM51.25) reconciled in separate ledger columns so amount_paid toward the bill equals RM50.00. Neg: Overpayment or mismatch rejected (409).	
+
+Verify whether the pilot RA absorbs the RM1.00–RM1.25 FPX fee or passes it to the paying resident (must be approved at RA AGM).
+
+
+ST17	Paid Promoted / Pinned Posts for local sellers on noticeboard	Adapt (Segregated Sponsored Slot, Never Above Official Comms)	Monetizes high-intent local marketplace traffic for active home sellers.	
+
+V22__announcements.sql, C13; CPETTR 2024
+
+[cite: 1, 2, 9]
+
+	Keep announcements strictly for official RA/JMB governance. Implement pinned promotions as a promoted_until TIMESTAMPTZ attribute on marketplace_listings (max 2 pinned slots at top of Marketplace feed, explicitly badged DITAJA / SPONSORED).	
+
+Allowing paid commercial posts to pin at the top of the official announcements board buries urgent water disruption, security, or AGM notices, destroying resident trust.
+
+	Pos: Active promoted listing renders in the Marketplace Sponsored carousel with DITAJA badge until promoted_until expires. Neg: Promoted listing never appears in GET /api/announcements (200).	
+
+Define who collects the RM5–RM20 pin fee (BAiTI platform revenue vs revenue-share with the RA treasury).
+
+
+ST18	External Business Ads within 3–5 km (workshops, clinics, grocers)	Defer (Phase 4 / Post-Scale)	Generates high-margin local B2B ad revenue once multiple adjacent taman are onboarded.	
+
+Absent in baseline; PDPA 2010/2024 (no resident PII shared with advertisers)
+
+	Defer implementation until 
+≥
+5
+≥5 active communities exist. Design schema concept (external_campaigns, geofenced by tenant centroid distance 
+≤
+5
+ km
+≤5 km, requiring AJK opt-in/veto per community).	
+
+Building a self-serve ad network, radius matcher, and ad-billing portal for 1 pilot community wastes scarce part-time engineering capacity (CON-3) for zero revenue; unvetted ads (e.g., unlicensed moneylenders/Ah Long) ruin brand reputation.
+
+	Pos (When built): SuperAdmin creates verified clinic ad within 3km of taman-melawati; AJK approves; renders in dedicated Nearby Services card with zero resident data leaked to advertiser. Neg: Unapproved category blocked.	
+
+Defer until pilot validation confirms resident MAU and AJK willingness to allow external ads.
+
+
+ST19	System Architecture: suitable tech stack & 3rd-party integrations (Billplz/FPX, SMS/WhatsApp)	Retain Stack; Add Bounded Integrations	Preserves 4+ months of architectural blueprint and 55 compiled Java classes while adding high-value Malaysian integrations.	
+
+03_ARCHITECTURE.md, pom.xml, meeting/02_STACK_RATIONALE.md, meeting/05_OUTCOME.md
+
+[cite: 1, 2]
+
+	Retain Spring Boot 3.3.5 / Java 17 / PostgreSQL 16 (RLS) / React 18 + TS + Vite. Integrate Billplz (or toyyibPay) via webhook/REST, Meta WhatsApp Cloud API via NotificationChannel SPI, and Cloudflare R2 via StorageService.	
+
+Rewriting in Node.js/Python re-introduces float-money bugs, loses Hibernate @TenantId + dual-role RLS enforcement, and resets project to zero code.
+
+	
+
+Pos: mvn verify passes HealthIT, MigrationIT, TenantIsolationIT (I-1–I-9), and gateway/WhatsApp contract tests on existing Spring Boot stack. Neg: Cross-tenant query returns 404 (0 rows at RLS layer).
+
+	
+
+Resolve local Docker Desktop daemon issue on dev machine to execute HealthIT and MigrationIT immediately.
+
+  
+3.1 Analytical Justification of Key Requirement Improvements
+
+The dispositions in the requirement matrix transform the stakeholder's preliminary concept from a legally vulnerable feature wish-list into an institutional-grade product specification. The most consequential refinement is decoupling address verification (ST02 and ST03) from mandatory fee billing (ST05). In the raw stakeholder draft, becoming a "Verified Resident" automatically places the user into the monthly invoicing and arrears-reminder loop. Under Malaysian law, while a strata JMB or MC possesses statutory compulsion under Sections 25 and 52 of the Strata Management Act 2013 to bill every parcel owner in proportion to allocated share units, a landed RA registered under the Societies Act 1966 operates on voluntary membership and consensual participation, as affirmed by the Federal Court in Au Kean Hoe v Persatuan Penduduk D'Villa Equestrian [2015] 4 MLJ 204 and the Court of Appeal in Lim Keng Jit v MBPJ [2023]. By separating verification_status (proving physical occupancy to unlock community announcements, marketplace access, and safety alerts) from fee_enrollment_status (contractual enrollment in the monthly security or maintenance contribution scheme), BAiTI achieves complete neighborhood onboarding without unlawfully invoicing non-consenting homeowners.   
+
+Equally critical is protecting official governance channels from commercial clutter across ST04, ST17, and ST18. The preliminary draft conflates official neighborhood noticeboards (papan kenyataan) with paid commercial pinned posts (ST17) and exposes general announcements to unverified signups (ST04). Separating Announcement.TargetAudience.PUBLIC_UNVERIFIED from ALL (which remains restricted to verified residents) prevents outsiders from harvesting Annual General Meeting (AGM) financial PDFs or gate security notices (C13). Likewise, confining paid pinned promotions (ST17) to the Marketplace feed with a mandatory DITAJA / SPONSORED label ensures that official RA safety and utility alerts are never subordinated to commercial advertising.   
+
+Finally, the proposed modifications de-risk life-safety (ST08), volunteer patrols (ST09), and child safeguarding (ST13). Broadcasting live smartphone GPS coordinates to 10 random neighbors (ST08) or matching school children into carpools (ST13) creates severe personal liability under the Personal Data Protection (Amendment) Act 2024, the Child Act 2001, and the Land Public Transport Act 2010. Replacing live GPS tracking with static lot-coordinate lookup restricted to pre-consented neighborhood responders, and reducing carpooling to a zero-child-PII parent bulletin board, delivers the intended community utility while eliminating statutory and privacy exposure.   
+

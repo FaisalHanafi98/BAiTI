@@ -1,0 +1,119 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% tenants: EXTEND, PLATFORM, FOUNDATION
+    tenants {
+        uuid id PK
+        citext slug
+        text name
+        text status
+        text postcode "proposed"
+        boolean has_guardhouse "proposed"
+    }
+    %% super_admins: EXISTING, PLATFORM, FOUNDATION
+    super_admins {
+        uuid id PK
+        citext email
+        text status
+    }
+    %% roles: EXISTING, TENANT, FOUNDATION
+    roles {
+        uuid id PK
+        uuid tenant_id FK
+        text name
+    }
+    %% permissions: EXISTING, TENANT, FOUNDATION
+    permissions {
+        uuid id PK
+        text code
+        text module
+    }
+    %% roles_permissions: EXISTING, TENANT, FOUNDATION
+    roles_permissions {
+        uuid role_id PK,FK
+        uuid permission_id PK,FK
+        uuid tenant_id FK
+    }
+    %% users: EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        uuid tenant_id FK
+        uuid role_id FK
+        text name
+        citext email
+        text status
+    }
+    %% refresh_tokens: EXISTING, TENANT, FOUNDATION
+    refresh_tokens {
+        uuid id PK
+        uuid user_id FK
+        uuid family_id
+        timestamptz expires_at
+        timestamptz revoked_at "nullable"
+    }
+    %% blocks: EXTEND, TENANT, FOUNDATION
+    blocks {
+        uuid id PK
+        uuid tenant_id FK
+        text name
+        text group_kind "proposed"
+    }
+    %% units: EXTEND, TENANT, FOUNDATION
+    units {
+        uuid id PK
+        uuid block_id FK
+        text unit_no
+        text street_address "proposed"
+        text postcode "proposed"
+    }
+    %% residents: EXTEND, TENANT, FOUNDATION
+    residents {
+        uuid id PK
+        uuid user_id FK "nullable"
+        uuid unit_id FK
+        text resident_type
+        text status
+        date occupancy_started_on "proposed; nullable"
+        date occupancy_ended_on "proposed; nullable"
+    }
+    %% family_members: EXISTING, TENANT, FOUNDATION
+    family_members {
+        uuid id PK
+        uuid resident_id FK
+        text name
+        text relationship "nullable"
+    }
+    %% residency_verifications: NEW, TENANT, CORE
+    residency_verifications {
+        uuid id PK "proposed"
+        uuid resident_id FK "proposed"
+        uuid submitted_by_user_id FK "proposed"
+        uuid reviewed_by_user_id FK "proposed; nullable"
+        uuid proof_document_id FK "proposed; nullable"
+        text status "proposed"
+        timestamptz decided_at "proposed; nullable"
+    }
+    %% document_objects: NEW, TENANT, CORE
+    document_objects {
+        uuid id PK "proposed"
+        uuid uploaded_by_user_id FK "proposed"
+        text storage_key "proposed"
+        text purpose "proposed"
+        text status "proposed"
+    }
+    roles ||..o{ roles_permissions : "role_id"
+    permissions ||..o{ roles_permissions : "permission_id"
+    tenants ||..o{ users : "tenant_id"
+    roles ||..o{ users : "role_id"
+    users ||..o{ refresh_tokens : "user_id"
+    tenants ||..o{ blocks : "tenant_id"
+    blocks ||..o{ units : "block_id"
+    users |o..o{ residents : "user_id"
+    units ||..o{ residents : "unit_id"
+    residents ||..o{ family_members : "resident_id"
+    residents ||..o{ residency_verifications : "resident_id"
+    users ||..o{ residency_verifications : "submitted_by_user_id"
+    users |o..o{ residency_verifications : "reviewed_by_user_id"
+    document_objects |o..o{ residency_verifications : "proof_document_id"
+    users ||..o{ document_objects : "uploaded_by_user_id"

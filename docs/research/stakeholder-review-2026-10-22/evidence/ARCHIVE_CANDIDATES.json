@@ -1,0 +1,582 @@
+[
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-report/data/1edd26cb23ade0dd2eea53442eef074156bece44.zip",
+    "bytes": 14257768,
+    "modifiedUtc": "2026-04-24T14:18:07.677Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-report/data/5293a51927e8c93a9f24359f5ecb995f56d53c0f.zip",
+    "bytes": 9314,
+    "modifiedUtc": "2026-04-24T14:18:08.081Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-report/data/d2032418290e3dc7ff0a5ac02d860b0dbbdc41c7.zip",
+    "bytes": 51171,
+    "modifiedUtc": "2026-04-24T14:18:10.540Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/auth-logout-Authentication-3583c-an-login-again-after-logout-chromium/trace.zip",
+    "bytes": 19994225,
+    "modifiedUtc": "2026-04-24T14:18:11.562Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/auth-logout-Authentication-3e8ec-min-can-logout-successfully-chromium/trace.zip",
+    "bytes": 19620237,
+    "modifiedUtc": "2026-04-24T14:18:11.781Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/auth-logout-Authentication-d2a15-on-does-not-restore-session-chromium/trace.zip",
+    "bytes": 18576612,
+    "modifiedUtc": "2026-04-24T14:18:11.949Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/auth-logout-Authentication-dcc19-different-user-after-logout-chromium/trace.zip",
+    "bytes": 20092531,
+    "modifiedUtc": "2026-04-24T14:18:12.064Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/dashboard-admin-dashboard--1cf56-splays-all-required-widgets-chromium/trace.zip",
+    "bytes": 8961602,
+    "modifiedUtc": "2026-04-24T14:18:12.277Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/dashboard-admin-dashboard--67aa4-widgets-load-within-timeout-chromium/trace.zip",
+    "bytes": 9366013,
+    "modifiedUtc": "2026-04-24T14:18:12.439Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/dashboard-admin-dashboard--a1a66-activities-section-displays-chromium/trace.zip",
+    "bytes": 20132973,
+    "modifiedUtc": "2026-04-24T14:18:12.831Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/dashboard-admin-dashboard--d68e4-tics-display-numeric-values-chromium/trace.zip",
+    "bytes": 19988540,
+    "modifiedUtc": "2026-04-24T14:18:13.096Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-0688e-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 19964407,
+    "modifiedUtc": "2026-04-24T14:18:13.437Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-1b6d6-e-activity-difficulty-level-chromium/trace.zip",
+    "bytes": 15115648,
+    "modifiedUtc": "2026-04-24T14:18:13.696Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-3fd4e-ions-Can-delete-an-activity-chromium/trace.zip",
+    "bytes": 14753887,
+    "modifiedUtc": "2026-04-24T14:18:13.865Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-47e7d-etes-within-acceptable-time-chromium/trace.zip",
+    "bytes": 14657398,
+    "modifiedUtc": "2026-04-24T14:18:13.975Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-51040-s-Can-view-activity-details-chromium/trace.zip",
+    "bytes": 14626534,
+    "modifiedUtc": "2026-04-24T14:18:14.060Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-599a9-schedule-displays-correctly-chromium/trace.zip",
+    "bytes": 9031360,
+    "modifiedUtc": "2026-04-24T14:18:14.132Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-5f181-update-activity-information-chromium/trace.zip",
+    "bytes": 15029060,
+    "modifiedUtc": "2026-04-24T14:18:14.276Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-74076-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 19904112,
+    "modifiedUtc": "2026-04-24T14:18:14.414Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-80e58-rch-for-a-specific-activity-chromium/trace.zip",
+    "bytes": 14649900,
+    "modifiedUtc": "2026-04-24T14:18:14.572Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-8363b-new-activity-through-wizard-chromium/trace.zip",
+    "bytes": 14749645,
+    "modifiedUtc": "2026-04-24T14:18:14.678Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-b18e0-vigate-between-wizard-steps-chromium/trace.zip",
+    "bytes": 19710262,
+    "modifiedUtc": "2026-04-24T14:18:14.844Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-c785f-n-database-verified-via-UI--chromium/trace.zip",
+    "bytes": 14924790,
+    "modifiedUtc": "2026-04-24T14:18:15.034Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-d2347-for-duplicate-activity-name-chromium/trace.zip",
+    "bytes": 19961307,
+    "modifiedUtc": "2026-04-24T14:18:15.268Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-activity-crud-F-f08c9-n-database-verified-via-UI--chromium/trace.zip",
+    "bytes": 14718570,
+    "modifiedUtc": "2026-04-24T14:18:15.444Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-asset-managemen-2c666-Listing-Can-view-asset-list-chromium/trace.zip",
+    "bytes": 9229645,
+    "modifiedUtc": "2026-04-24T14:18:15.498Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-asset-managemen-92855-ist-page-loads-successfully-chromium/trace.zip",
+    "bytes": 9206740,
+    "modifiedUtc": "2026-04-24T14:18:15.573Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-asset-managemen-cab6d-oad-Asset-create-page-loads-chromium/trace.zip",
+    "bytes": 8313199,
+    "modifiedUtc": "2026-04-24T14:18:15.671Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-asset-managemen-cfdc6-ions-Can-view-asset-reports-chromium/trace.zip",
+    "bytes": 19977079,
+    "modifiedUtc": "2026-04-24T14:18:15.828Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-1bceb-on-form-has-required-fields-chromium/trace.zip",
+    "bytes": 7994976,
+    "modifiedUtc": "2026-04-24T14:18:15.906Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-1f2a7-ist-page-loads-successfully-chromium/trace.zip",
+    "bytes": 19997447,
+    "modifiedUtc": "2026-04-24T14:18:16.066Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-90cc0-ons-Can-view-centre-details-chromium/trace.zip",
+    "bytes": 8226724,
+    "modifiedUtc": "2026-04-24T14:18:16.174Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-c3536-ate-page-loads-successfully-chromium/trace.zip",
+    "bytes": 20088362,
+    "modifiedUtc": "2026-04-24T14:18:16.320Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-cc5f0-ails-page-shows-information-chromium/trace.zip",
+    "bytes": 19968798,
+    "modifiedUtc": "2026-04-24T14:18:16.417Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-e5dd1-Can-access-centre-edit-form-chromium/trace.zip",
+    "bytes": 20083882,
+    "modifiedUtc": "2026-04-24T14:18:16.620Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-centre-crud-Fun-e7b8f-re-details-shows-statistics-chromium/trace.zip",
+    "bytes": 8181285,
+    "modifiedUtc": "2026-04-24T14:18:16.743Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--17652-es-Can-update-goal-progress-chromium/trace.zip",
+    "bytes": 20022615,
+    "modifiedUtc": "2026-04-24T14:18:16.992Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--24919-t-shows-trainee-information-chromium/trace.zip",
+    "bytes": 20089847,
+    "modifiedUtc": "2026-04-24T14:18:17.228Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--5cc62-P-Listing-Can-view-IEP-list-chromium/trace.zip",
+    "bytes": 20118579,
+    "modifiedUtc": "2026-04-24T14:18:17.517Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--b7fe3--shows-goals-and-objectives-chromium/trace.zip",
+    "bytes": 8355028,
+    "modifiedUtc": "2026-04-24T14:18:17.571Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--b91b5-etails-Can-view-IEP-details-chromium/trace.zip",
+    "bytes": 8751837,
+    "modifiedUtc": "2026-04-24T14:18:17.611Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-iep-management--fdccc-pdates-Can-add-goals-to-IEP-chromium/trace.zip",
+    "bytes": 20018108,
+    "modifiedUtc": "2026-04-24T14:18:17.681Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-messages-notifi-55435-page-displays-notifications-chromium/trace.zip",
+    "bytes": 20117707,
+    "modifiedUtc": "2026-04-24T14:18:17.768Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-messages-notifi-9ad7a-n-access-notifications-page-chromium/trace.zip",
+    "bytes": 19782931,
+    "modifiedUtc": "2026-04-24T14:18:17.948Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-messages-notifi-c9e83--page-displays-message-list-chromium/trace.zip",
+    "bytes": 8222515,
+    "modifiedUtc": "2026-04-24T14:18:17.999Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-066d9-rations-Can-view-staff-list-chromium/trace.zip",
+    "bytes": 19649581,
+    "modifiedUtc": "2026-04-24T14:18:18.072Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-1279a-e-staff-member-phone-number-chromium/trace.zip",
+    "bytes": 9307236,
+    "modifiedUtc": "2026-04-24T14:18:18.139Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-2648e-etes-within-acceptable-time-chromium/trace.zip",
+    "bytes": 9220587,
+    "modifiedUtc": "2026-04-24T14:18:18.259Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-5fb6a-member-with-supervisor-role-chromium/trace.zip",
+    "bytes": 9443953,
+    "modifiedUtc": "2026-04-24T14:18:18.373Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-67d33--staff-member-with-AJK-role-chromium/trace.zip",
+    "bytes": 9465278,
+    "modifiedUtc": "2026-04-24T14:18:18.503Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-76e53-s-Can-delete-a-staff-member-chromium/trace.zip",
+    "bytes": 9698639,
+    "modifiedUtc": "2026-04-24T14:18:18.692Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-7f845-for-a-specific-staff-member-chromium/trace.zip",
+    "bytes": 9225689,
+    "modifiedUtc": "2026-04-24T14:18:18.743Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-8357c-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 20269464,
+    "modifiedUtc": "2026-04-24T14:18:18.885Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-8a074-ff-member-with-teacher-role-chromium/trace.zip",
+    "bytes": 20152722,
+    "modifiedUtc": "2026-04-24T14:18:19.025Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-c36c4-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 19687301,
+    "modifiedUtc": "2026-04-24T14:18:19.256Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-staff-crud-Func-d205b-tions-Can-change-staff-role-chromium/trace.zip",
+    "bytes": 9797510,
+    "modifiedUtc": "2026-04-24T14:18:19.430Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-1a9b7-etes-within-acceptable-time-chromium/trace.zip",
+    "bytes": 11306856,
+    "modifiedUtc": "2026-04-24T14:18:19.605Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-231c6-n-database-verified-via-UI--chromium/trace.zip",
+    "bytes": 10904728,
+    "modifiedUtc": "2026-04-24T14:18:19.741Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-41e1b-iew-trainee-profile-details-chromium/trace.zip",
+    "bytes": 10966195,
+    "modifiedUtc": "2026-04-24T14:18:19.880Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-5d175-n-database-verified-via-UI--chromium/trace.zip",
+    "bytes": 10939966,
+    "modifiedUtc": "2026-04-24T14:18:19.931Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-61a4c-or-invalid-IC-number-format-chromium/trace.zip",
+    "bytes": 10523624,
+    "modifiedUtc": "2026-04-24T14:18:19.985Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-75ba7-ee-with-all-required-fields-chromium/trace.zip",
+    "bytes": 10843204,
+    "modifiedUtc": "2026-04-24T14:18:20.038Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-771f9-n-error-for-duplicate-email-chromium/trace.zip",
+    "bytes": 11536854,
+    "modifiedUtc": "2026-04-24T14:18:20.101Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-8028a-arch-for-a-specific-trainee-chromium/trace.zip",
+    "bytes": 10801856,
+    "modifiedUtc": "2026-04-24T14:18:20.169Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-804b5-n-database-verified-via-UI--chromium/trace.zip",
+    "bytes": 11075916,
+    "modifiedUtc": "2026-04-24T14:18:20.287Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-84af2--updating-with-invalid-data-chromium/trace.zip",
+    "bytes": 11078074,
+    "modifiedUtc": "2026-04-24T14:18:20.348Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-bd68c-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 20079097,
+    "modifiedUtc": "2026-04-24T14:18:20.451Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-bfa27--update-trainee-information-chromium/trace.zip",
+    "bytes": 10946625,
+    "modifiedUtc": "2026-04-24T14:18:20.538Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-dc5ba-for-missing-required-fields-chromium/trace.zip",
+    "bytes": 9520056,
+    "modifiedUtc": "2026-04-24T14:18:20.674Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-e4d67-oads-within-acceptable-time-chromium/trace.zip",
+    "bytes": 19900860,
+    "modifiedUtc": "2026-04-24T14:18:20.814Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-e5ab4-ations-Can-delete-a-trainee-chromium/trace.zip",
+    "bytes": 10842424,
+    "modifiedUtc": "2026-04-24T14:18:20.906Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/functional-trainee-crud-Fu-e6f39-ent-checkboxes-are-required-chromium/trace.zip",
+    "bytes": 10122998,
+    "modifiedUtc": "2026-04-24T14:18:21.009Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-admin-access-RBAC---A-1edcb-dmin-can-access-own-profile-chromium/trace.zip",
+    "bytes": 20195079,
+    "modifiedUtc": "2026-04-24T14:18:21.229Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-admin-access-RBAC---A-7b787-in-can-access-centre-assets-chromium/trace.zip",
+    "bytes": 19879659,
+    "modifiedUtc": "2026-04-24T14:18:21.387Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-admin-access-RBAC---A-91ee8--can-access-create-activity-chromium/trace.zip",
+    "bytes": 19876108,
+    "modifiedUtc": "2026-04-24T14:18:21.566Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-admin-access-RBAC---A-a7e67-an-access-centre-attendance-chromium/trace.zip",
+    "bytes": 20094848,
+    "modifiedUtc": "2026-04-24T14:18:21.767Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-ajk-access-RBAC---AJK-4a37d-an-access-centre-management-chromium/trace.zip",
+    "bytes": 20171949,
+    "modifiedUtc": "2026-04-24T14:18:22.006Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-ajk-access-RBAC---AJK-4ee9e-CANNOT-access-admin-centres-chromium/trace.zip",
+    "bytes": 20044932,
+    "modifiedUtc": "2026-04-24T14:18:22.206Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-ajk-access-RBAC---AJK-4fca8-an-access-activity-schedule-chromium/trace.zip",
+    "bytes": 19866575,
+    "modifiedUtc": "2026-04-24T14:18:22.435Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-ajk-access-RBAC---AJK-9b6f2-OT-access-teacher-dashboard-chromium/trace.zip",
+    "bytes": 19819689,
+    "modifiedUtc": "2026-04-24T14:18:22.654Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-supervisor-access-RBA-69b9a-or-can-access-activity-list-chromium/trace.zip",
+    "bytes": 20340808,
+    "modifiedUtc": "2026-04-24T14:18:23.017Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-supervisor-access-RBA-6d460-ccess-admin-user-management-chromium/trace.zip",
+    "bytes": 20236878,
+    "modifiedUtc": "2026-04-24T14:18:23.191Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-supervisor-access-RBA-9d5aa-access-trainee-registration-chromium/trace.zip",
+    "bytes": 19588096,
+    "modifiedUtc": "2026-04-24T14:18:23.339Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-supervisor-access-RBA-b327f-NNOT-access-admin-dashboard-chromium/trace.zip",
+    "bytes": 19917617,
+    "modifiedUtc": "2026-04-24T14:18:23.544Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-supervisor-access-RBA-b4510--access-activity-categories-chromium/trace.zip",
+    "bytes": 20024142,
+    "modifiedUtc": "2026-04-24T14:18:23.807Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-teacher-access-RBAC---0850a-entre-attendance-management-chromium/trace.zip",
+    "bytes": 20170069,
+    "modifiedUtc": "2026-04-24T14:18:24.012Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-teacher-access-RBAC---4bb5e-acher-can-create-activities-chromium/trace.zip",
+    "bytes": 19824540,
+    "modifiedUtc": "2026-04-24T14:18:24.188Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-teacher-access-RBAC---a2c68-access-trainee-registration-chromium/trace.zip",
+    "bytes": 19988586,
+    "modifiedUtc": "2026-04-24T14:18:24.507Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-teacher-access-RBAC---cb4c3-access-supervisor-dashboard-chromium/trace.zip",
+    "bytes": 20160802,
+    "modifiedUtc": "2026-04-24T14:18:24.644Z"
+  },
+  {
+    "path": "Archive/CREAMS/Historical_UAT/playwright-traces/rbac-teacher-access-RBAC---fa996-her-can-access-trainee-list-chromium/trace.zip",
+    "bytes": 20095681,
+    "modifiedUtc": "2026-04-24T14:18:24.754Z"
+  },
+  {
+    "path": "Archive/_RECOVERY_FREEZES/Portfolio_canonical_20260630-153046/.claude/worktrees/festive-aryabhata-08aa6e/backend.tar.gz",
+    "bytes": 111665,
+    "modifiedUtc": "2026-05-18T14:53:48.000Z"
+  },
+  {
+    "path": "Archive/_RECOVERY_FREEZES/Portfolio_canonical_20260630-153046/backend.tar.gz",
+    "bytes": 111665,
+    "modifiedUtc": "2026-03-02T12:23:10.000Z"
+  },
+  {
+    "path": "Archive/_RECOVERY_FREEZES/Portfolio_doubled_20260630-153046/backend.tar.gz",
+    "bytes": 111665,
+    "modifiedUtc": "2026-01-21T23:37:24.000Z"
+  },
+  {
+    "path": "core/bootstrap/standards.zip",
+    "bytes": 8228,
+    "modifiedUtc": "2026-10-19T17:28:03.932Z"
+  },
+  {
+    "path": "projects/CREAMS/archive/creams-safety-20260424-1404.tar.gz",
+    "bytes": 2780549,
+    "modifiedUtc": "2026-04-23T23:07:56.000Z"
+  },
+  {
+    "path": "projects/CREAMS/archive/CREAMS_automation_backup_2026-06-11.tar.gz",
+    "bytes": 134622,
+    "modifiedUtc": "2026-06-11T00:23:16.000Z"
+  },
+  {
+    "path": "projects/Portfolio/.claude/worktrees/festive-aryabhata-08aa6e/backend.tar.gz",
+    "bytes": 111665,
+    "modifiedUtc": "2026-05-18T14:53:48.000Z"
+  },
+  {
+    "path": "projects/Portfolio/backend.tar.gz",
+    "bytes": 111665,
+    "modifiedUtc": "2026-03-02T12:23:10.000Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/after-git.json.gz",
+    "bytes": 252399,
+    "modifiedUtc": "2026-10-18T02:11:58.859Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/after-inventory.json.gz",
+    "bytes": 2919478,
+    "modifiedUtc": "2026-10-18T02:12:39.108Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/before-git.json.gz",
+    "bytes": 245907,
+    "modifiedUtc": "2026-10-17T03:51:17.413Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/before-inventory.json.gz",
+    "bytes": 3010634,
+    "modifiedUtc": "2026-10-17T03:51:49.165Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/final-git.json.gz",
+    "bytes": 252399,
+    "modifiedUtc": "2026-10-18T02:19:20.856Z"
+  },
+  {
+    "path": "workspace/implementation-2026-10-17/private/final-inventory.json.gz",
+    "bytes": 2919484,
+    "modifiedUtc": "2026-10-18T02:21:00.402Z"
+  },
+  {
+    "path": "workspace/reels-improvement-2026-10-19/private/pre-supplement-2026-10-21.json.gz",
+    "bytes": 106167,
+    "modifiedUtc": "2026-10-21T03:41:33.867Z"
+  },
+  {
+    "path": "workspace/reels-improvement-2026-10-19/private/REELS_IMPROVEMENT_PLAN.v1.0.md.gz",
+    "bytes": 55930,
+    "modifiedUtc": "2026-10-19T09:10:05.304Z"
+  },
+  {
+    "path": "workspace/reorganization-2026-10-16/private/inventory-after.json.gz",
+    "bytes": 3010634,
+    "modifiedUtc": "2026-10-16T15:29:54.800Z"
+  },
+  {
+    "path": "workspace/reorganization-2026-10-16/private/inventory-before.json.gz",
+    "bytes": 3000876,
+    "modifiedUtc": "2026-10-16T15:17:24.195Z"
+  },
+  {
+    "path": "workspace/reorganization-2026-10-16/private/repositories-after.json.gz",
+    "bytes": 195094,
+    "modifiedUtc": "2026-10-16T15:29:59.004Z"
+  },
+  {
+    "path": "workspace/reorganization-2026-10-16/private/repositories-before.json.gz",
+    "bytes": 193565,
+    "modifiedUtc": "2026-10-16T15:17:31.231Z"
+  },
+  {
+    "path": "workspace/research-review-2026-10-17/private/browser-artifact-hashes.json.gz",
+    "bytes": 24612,
+    "modifiedUtc": "2026-10-16T22:25:38.578Z"
+  },
+  {
+    "path": "workspace/research-review-2026-10-17/private/current-inventory.json.gz",
+    "bytes": 3010636,
+    "modifiedUtc": "2026-10-16T22:23:54.058Z"
+  },
+  {
+    "path": "workspace/research-review-2026-10-17/private/repository-snapshots.json.gz",
+    "bytes": 247281,
+    "modifiedUtc": "2026-10-16T22:24:02.700Z"
+  },
+  {
+    "path": "workspace/session-handoff-2026-10-19/private/documentation-before.zip",
+    "bytes": 10006,
+    "modifiedUtc": "2026-10-18T16:58:52.092Z"
+  },
+  {
+    "path": "workspace/storage-audit-2026-10-19/FILE_MANIFEST.json.gz",
+    "bytes": 5284836,
+    "modifiedUtc": "2026-10-18T17:55:20.249Z"
+  },
+  {
+    "path": "workspace/storage-audit-2026-10-19/private/workspace-before.json.gz",
+    "bytes": 2724646,
+    "modifiedUtc": "2026-10-18T17:47:23.498Z"
+  }
+]

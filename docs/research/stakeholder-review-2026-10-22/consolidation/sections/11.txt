@@ -1,0 +1,41 @@
+11. Verification Limits and Epistemic Boundaries
+
+To ensure complete transparency for the consolidation step, the table below records the exact verification boundaries of this report, distinguishing what was established from primary sources versus what remains unverified due to environment or access constraints:   
+
+Verification Area	What Was Verified and How	What Remains Unverified & What Evidence Would Settle It
+BAiTI Codebase, Schema & Git State	
+
+Verified via supplied-file inspection of BAITI_CONTEXT_FOR_GEMINI.md and BAITI_SOURCE_APPENDIX.md (178 files, SHA-256 digests, full SQL V1–V28 text, full Java entity/config/test text, blueprint 00–08, and offline mvn -o test-compile log).
+
+	
+
+Runtime execution against PostgreSQL 16: Not executed because dockerDesktopLinuxEngine is down on the host machine. Starting Docker and running ./mvnw verify with the new MigrationIT and TenantIsolationIT (I-1–I-9) will settle runtime behavior.
+
+
+Applied Flyway History (V18 Dirty State)	
+
+Verified that committed V18 had duplicate updated_by columns (invalid SQL) and that the working tree renames the actor FK to user_id matching ComplaintUpdate.java.
+
+	
+
+Whether any local Docker volume (baiti_pgdata) or external database ever recorded a flyway_schema_history row for V1–V17 or V18. Running SELECT version, checksum, success FROM flyway_schema_history; on the dev container once Docker starts will settle it.
+
+
+Malaysian Primary Statutes & Case Law	
+
+Verified statutory provisions and appellate holdings for Societies Act 1966 (s.2, s.14(1), s.41), Au Kean Hoe [2015] 4 MLJ 204 (FC), Lim Keng Jit / Chow Hau Mun v MBPJ [2023] (CA), Persatuan Penduduk Taman Bangsar [2023] 2 MLRA 425, Strata Management Act 2013 (s.8, 21, 25, 34, 35, 52, 59, 60(3)(b), 105, 123; PD1 v SCP Assets 2025 MLJU 2051), PDPA Amendment Act 2024 (Jan/Apr/Jun 2025 phases, s.12A/12B, Circular 2/2025), Rukun Tetangga Act 2012 (s.8, 15–21, 25, 26) & Amendment Act 2026 (Act A1789), Food Hygiene Regulations 2009 (Reg. 30, 31(1)), CPETTR 2024 (KPDN), Land Public Transport Act 2010 (Act 715), and Financial Services Act 2013 (BNM Merchant Acquiring PD).
+
+	
+
+Legal Counsel Opinion: Statutory and case-law verification in an engineering report is not a substitute for formal Malaysian legal counsel representation. Specific local council (PBT / Majlis) Guarded Neighbourhood guidelines vary by municipality (e.g., MBPJ vs MBSJ vs DBKL vs Majlis Bandaraya Seremban) and must be checked against the pilot taman's exact municipality.
+
+
+Third-Party Vendor & Cloud Pricing (Oct 2026)	
+
+Verified October 2026 published rate cards for Meta WhatsApp Cloud API (Malaysia Utility RM0.0564 / US$0.0140–$0.0161; Marketing RM0.3467; Oct 1, 2026 service reply cap of 1,000 free/mo), Billplz (Basic RM0/yr, FPX RM1.25, DuitNow QR 1.5%; Standard RM999/yr, FPX RM0.75), toyyibPay (FPX RM1.00), Curlec (FPX 1.5%/min RM1, T+2), Stripe MY (3% + RM1), Cloudflare R2 (10GB free, $0.015/GB-mo, $0 egress), Fly.io (Oct 1, 2026 RAM increase to $6/GB/mo; Managed PG Basic $38/mo), AWS Lightsail ($12 2GB VM, $15 Managed PG), and DigitalOcean ($15.15 Managed PG).
+
+	
+
+Exact custom enterprise quotes for unpublished competitors (Teras, MyTaman, GPROP, CSS Home) and whether the pilot RA qualifies for non-profit / charity fee waivers with specific payment gateways.
+
+  

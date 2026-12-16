@@ -1,0 +1,29 @@
+digraph G {
+    graph [rankdir=LR, bgcolor="white", pad="0.5", nodesep="0.5", ranksep="0.8", fontname="Arial", labelloc=t, fontsize=21, label="BAiTI / Consolidated system map
+Logical proposal - 27 October 2026 - module map, not a table ERD"];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, margin="0.24,0.18", color="#cbd5e1", fillcolor="#f8fafc", fontcolor="#163045"];
+    edge [color="#94a3b8", penwidth=1.4];
+    tenant [label="TAMAN / tenant
+Shared community boundary", fillcolor="#e9f5f2", color="#11645f"];
+    identity [label="01  Identity + property
+Account / house / residency / verification", fillcolor="#eaf0fc"];
+    billing [label="02  Billing + collections
+Liable account / bill / payment", fillcolor="#eaf0fc"];
+    funds [label="03  Funds + corrections
+Allocations / expenses / reconciliation", fillcolor="#eaf0fc"];
+    operations [label="04  Community operations
+Complaints / maintenance / facilities / visitors", fillcolor="#e9f5f2"];
+    comms [label="05  Communications + audit
+Announcements / outbox / delivery", fillcolor="#eaf0fc"];
+    commerce [label="06  Neighborhood commerce
+Listings / slots / orders / vouches", fillcolor="#fff4df"];
+    safety [label="07  Safety + patrol
+Opt-in response / checkpoints / scans", fillcolor="#fff4df"];
+    business [label="08  Platform business
+RA subscriptions / future placements", fillcolor="#f0eef6"];
+    tenant -> identity; tenant -> business;
+    identity -> billing; billing -> funds;
+    identity -> operations; identity -> comms;
+    identity -> commerce; identity -> safety;
+    funds -> comms [style=dashed, label="redacted projection"];
+  }

@@ -1,0 +1,332 @@
+{
+  "mainJavaFiles": 55,
+  "entities": [
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/community/Announcement.java",
+      "table": "announcements"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/community/Event.java",
+      "table": "events"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/complaints/Complaint.java",
+      "table": "complaints"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/complaints/ComplaintCategory.java",
+      "table": "complaint_categories"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/complaints/ComplaintUpdate.java",
+      "table": "complaint_updates"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/facilities/Facility.java",
+      "table": "facilities"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/facilities/FacilityBooking.java",
+      "table": "facility_bookings"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/finance/Bill.java",
+      "table": "bills"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/finance/Payment.java",
+      "table": "payments"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/finance/PaymentMethod.java",
+      "table": "payment_methods"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/maintenance/MaintenanceRequest.java",
+      "table": "maintenance_requests"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/people/FamilyMember.java",
+      "table": "family_members"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/people/Permission.java",
+      "table": "permissions"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/people/Resident.java",
+      "table": "residents"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/people/Role.java",
+      "table": "roles"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/people/User.java",
+      "table": "users"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/property/Block.java",
+      "table": "blocks"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/property/Unit.java",
+      "table": "units"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/security/RefreshToken.java",
+      "table": "refresh_tokens"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/security/SuperAdmin.java",
+      "table": "super_admins"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/system/ActivityLog.java",
+      "table": "activity_logs"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/system/Notification.java",
+      "table": "notifications"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/tenancy/Tenant.java",
+      "table": "tenants"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/visitors/Visitor.java",
+      "table": "visitors"
+    },
+    {
+      "path": "projects/baiti/backend/src/main/java/my/baiti/visitors/VisitorPreRegistration.java",
+      "table": "visitor_pre_registrations"
+    }
+  ],
+  "repositories": [
+    "projects/baiti/backend/src/main/java/my/baiti/community/AnnouncementRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/community/EventRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/complaints/ComplaintCategoryRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/complaints/ComplaintRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/facilities/FacilityBookingRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/facilities/FacilityRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/finance/BillRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/finance/PaymentMethodRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/finance/PaymentRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/maintenance/MaintenanceRequestRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/people/FamilyMemberRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/people/PermissionRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/people/ResidentRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/people/RoleRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/people/UserRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/property/BlockRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/property/UnitRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/security/RefreshTokenRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/security/SuperAdminRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/system/ActivityLogRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/system/NotificationRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/tenancy/TenantRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/visitors/VisitorPreRegistrationRepository.java",
+    "projects/baiti/backend/src/main/java/my/baiti/visitors/VisitorRepository.java"
+  ],
+  "controllers": [],
+  "services": [],
+  "testFiles": [
+    "projects/baiti/backend/src/test/java/my/baiti/HealthIT.java"
+  ],
+  "migrations": [
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V1__baseline_extensions_and_grants.sql",
+      "tables": []
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V10__units.sql",
+      "tables": [
+        "units"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V11__residents.sql",
+      "tables": [
+        "residents"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V12__family_members.sql",
+      "tables": [
+        "family_members"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V13__payment_methods.sql",
+      "tables": [
+        "payment_methods"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V14__bills.sql",
+      "tables": [
+        "bills"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V15__payments.sql",
+      "tables": [
+        "payments"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V16__complaint_categories.sql",
+      "tables": [
+        "complaint_categories"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V17__complaints.sql",
+      "tables": [
+        "complaints"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V18__complaint_updates.sql",
+      "tables": [
+        "complaint_updates"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V19__maintenance_requests.sql",
+      "tables": [
+        "maintenance_requests"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V2__tenants.sql",
+      "tables": [
+        "tenants"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V20__facilities.sql",
+      "tables": [
+        "facilities"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V21__facility_bookings.sql",
+      "tables": [
+        "facility_bookings"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V22__announcements.sql",
+      "tables": [
+        "announcements"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V23__events.sql",
+      "tables": [
+        "events"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V24__visitor_pre_registrations.sql",
+      "tables": [
+        "visitor_pre_registrations"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V25__visitors.sql",
+      "tables": [
+        "visitors"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V26__notifications.sql",
+      "tables": [
+        "notifications"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V27__activity_logs.sql",
+      "tables": [
+        "activity_logs"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V28__enable_rls.sql",
+      "tables": []
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V3__super_admins.sql",
+      "tables": [
+        "super_admins"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V4__permissions.sql",
+      "tables": [
+        "permissions"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V5__roles.sql",
+      "tables": [
+        "roles"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V6__roles_permissions.sql",
+      "tables": [
+        "roles_permissions"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V7__users.sql",
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V8__refresh_tokens.sql",
+      "tables": [
+        "refresh_tokens"
+      ]
+    },
+    {
+      "path": "projects/baiti/backend/src/main/resources/db/migration/V9__blocks.sql",
+      "tables": [
+        "blocks"
+      ]
+    }
+  ],
+  "frontendDirectoryExists": false,
+  "githubWorkflowDirectoryExists": false,
+  "rlsEnabledTables": [
+    "permissions",
+    "roles",
+    "roles_permissions",
+    "users",
+    "refresh_tokens",
+    "blocks",
+    "units",
+    "residents",
+    "family_members",
+    "payment_methods",
+    "bills",
+    "payments",
+    "complaint_categories",
+    "complaints",
+    "complaint_updates",
+    "maintenance_requests",
+    "facilities",
+    "facility_bookings",
+    "announcements",
+    "events",
+    "visitor_pre_registrations",
+    "visitors",
+    "notifications",
+    "activity_logs",
+    "tenants",
+    "super_admins"
+  ]
+}

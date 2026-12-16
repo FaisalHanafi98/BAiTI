@@ -1,0 +1,53 @@
+2. Evidence Baseline and Reconstruction Boundary
+2.1 Epistemic Access Declaration and Authority Hierarchy
+
+This independent review is conducted exclusively through supplied-file inspection of BAITI_CONTEXT_FOR_GEMINI.md and BAITI_SOURCE_APPENDIX.md, supplemented by verifiable external Malaysian statutory and vendor documentation. The reviewer does not have direct access to the local C:/Users/asbou/Desktop/Work/Development filesystem, the local Git object database, the Windows Docker Desktop engine, or any live PostgreSQL runtime. Every technical conclusion in this report distinguishes between static source observation, historical session records, planned blueprint intent, reasoned static concern, and unverified runtime behavior.   
+
+Epistemic Category	Established Boundary in BAiTI	Source Authority
+Observed (Static Source & Build)	178 project files inventoried (projects/baiti/); 55 main Java source files across 11 domain packages; 25 @Entity classes; 24 Spring Data JpaRepository interfaces; 28 Flyway SQL migrations (V1–V28) defining 26 relations plus RLS policies; 1 integration test class (HealthIT.java); offline mvn -o test-compile (including Spotless check) succeeded in 11.813 s under Maven 3.9.16 and Temurin JDK 21.0.11 targeting Java 17.	
+
+BAITI_CONTEXT_FOR_GEMINI.md §2, §5; BAITI_SOURCE_APPENDIX.md
+
+[cite: 1, 2, 16]
+
+
+Observed (Dirty Working Tree)	Pre-existing uncommitted state: deleted .gitmessage; modified CLAUDE.md, V18__complaint_updates.sql, 01_CURRENT_STATUS.md, ENGINEERING_HANDOVER_2026-07-08.md, and EXECUTION_PLAN_v1.md; untracked 2026-10-16_workspace_reorganization.md and FRONTEND_FOUNDATION_v1.md.	
+
+BAITI_CONTEXT_FOR_GEMINI.md §5
+
+
+Historical (Session Provenance)	Project evolved from MyComunity (March–May 2026) to BAiTI (July 2026 blueprint, 9 docs + 19 packets P00–P18). Faisal ratified meeting/05_OUTCOME.md on 2026-07-07. P01 (467d574), P02 (794a641), P03 (4e7e257, 807e560, f82927c), and P04 (9e6e22d, 2b5cd7c) were authored between July and August 2026. Repository moved to projects/baiti on 2026-10-16.	
+
+01_CURRENT_STATUS.md, 02_SESSION_HISTORY/*, meeting/05_OUTCOME.md
+
+[cite: 1, 2, 16]
+
+
+Planned (Unbuilt Architecture)	Zero controllers, zero business services, zero DTOs, zero OpenAPI outputs, zero CI workflows (.github/workflows/ absent), zero frontend code (frontend/ absent). Security core (P05: JWT filter, TenantContext, TenantAwareDataSource, @TenantId resolver, and G-RLS isolation tests I-1–I-9) is completely unimplemented.	
+
+BAITI_CONTEXT_FOR_GEMINI.md §5, §6, §9; PACKET_05–PACKET_18
+
+[cite: 1, 2]
+
+
+Unknown (Runtime & Commercial)	Because dockerDesktopLinuxEngine is unavailable on the host machine, no PostgreSQL container has booted, no Flyway migration (V1–V28) has been proven to apply cleanly, Hibernate ddl-auto: validate has never executed against a live schema, and it is unknown whether V1–V28 were ever applied to any external database. Anep's direct sign-off on FRONTEND_FOUNDATION_v1.md and the identity of the first paying RA/JMB pilot customer remain unknown.	
+
+BAITI_CONTEXT_FOR_GEMINI.md §1, §4, §5, §14
+
+  
+2.2 Verification of the Briefing: Omissions and Deeper Static Findings
+
+Cross-examining the exact source files in BAITI_SOURCE_APPENDIX.md against the summary in BAITI_CONTEXT_FOR_GEMINI.md confirms that the briefing's file counts, commit history, and contradiction register (C01–C24) are highly accurate. However, rigorous line-by-line inspection of the Java entities, SQL migrations, and packet definitions reveals six material omissions or deeper static defects (CF-25 through CF-30) that were not fully surfaced in the briefing's narrative.   
+
+First, regarding Unauthored Mandatory Deliverables in Packets P03 and P04 (CF-25), while the briefing notes that mvn verify has not run because Docker is down, comparing PACKET_03_database_migrations.md and PACKET_04_entities_repositories.md against the 178-file manifest proves that the P03 and P04 sessions (2026-08-23 and 2026-08-24) skipped authoring the mandatory test and configuration files entirely. Specifically, PACKET_03 required creating backend/src/test/java/my/baiti/db/MigrationIT.java and removing flyway.fail-on-missing-locations: false from application.yml. Similarly, PACKET_04 required creating backend/src/test/java/my/baiti/arch/ArchitectureTest.java, common/AuditorAwareImpl.java, people/RolePermission.java, and 24 per-aggregate *RepositoryIT.java files, as well as making repository interfaces package-private where possible. None of those test classes exist in the repository, and application.yml still contains fail-on-missing-locations: false and info.app.packet: P02. Consequently, P03 and P04 are only partially authored rather than merely unverified at runtime.   
+
+Second, inspecting backend/src/main/java/my/baiti/community/Event.java uncovers a Read-Only JoinColumn Defect on Mandatory Actor Foreign Keys (CF-26, deepening C09). In Event.java, the creator association is mapped as @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "created_by", insertable = false, updatable = false) private User createdByUser;. Because insertable = false, calling event.setCreatedByUser(user) in a service has zero effect on generated SQL INSERT statements. Instead, the created_by column value is supplied exclusively by TenantAwareBaseEntity.createdBy via Spring Data's @CreatedBy auditing. Beyond failing while JpaConfig.auditorProvider() returns Optional.empty(), this mapping violates Engineering Decision ED-12 (EXECUTION_PLAN_v1.md §14), which stipulates that base audit columns (created_by and updated_by) are plain UUIDs without foreign keys whereas domain actor references must be explicit foreign keys. If a background job or privileged seeder creates an Event, V23__events.sql (created_by UUID NOT NULL REFERENCES users(id)) will reject the insert.   
+
+Third, inspecting Role.java against V6__roles_permissions.sql reveals that Unmapped Pivot Columns Guarantee a Runtime NOT NULL Failure (CF-27, deepening C04). PACKET_04 explicitly listed RolePermission.java in its required file manifest because V6__roles_permissions.sql defines tenant_id UUID NOT NULL REFERENCES tenants(id) alongside created_at and updated_at on the roles_permissions table. Instead, Role.java was authored with a bare @ManyToMany @JoinTable(name = "roles_permissions", joinColumns = @JoinColumn(name = "role_id"), inverseJoinColumns = @JoinColumn(name = "permission_id")). Hibernate's @TenantId discriminator on TenantAwareBaseEntity does not automatically inject tenant_id into implicit @ManyToMany join-table INSERT statements. Flushing a Role with permissions will generate INSERT INTO roles_permissions (role_id, permission_id) VALUES (?, ?), which PostgreSQL will reject immediately with a NOT NULL constraint violation on tenant_id even before Row-Level Security WITH CHECK is evaluated.   
+
+Fourth, Payment.java and ActivityLog.java Lack @Immutable, Creating a JPA Dirty-Checking Trap (CF-28). V28__enable_rls.sql revokes UPDATE, DELETE privileges on payments and activity_logs from baiti_app. However, both Payment.java and ActivityLog.java extend TenantAwareBaseEntity with public Lombok @Setter methods and @LastModifiedDate / @LastModifiedBy auditing listeners, and neither class is annotated with @org.hibernate.annotations.Immutable. Any accidental field modification on a managed Payment or ActivityLog instance within a @Transactional boundary will cause Hibernate dirty-checking to emit an UPDATE statement at flush time, crashing the transaction with a database permission error (SQLState 42501).   
+
+Fifth, Complaint.java Configures orphanRemoval = true in Conflict with ON DELETE RESTRICT (CF-29). Complaint.java declares @OneToMany(mappedBy = "complaint", cascade = CascadeType.ALL, orphanRemoval = true) private List<ComplaintUpdate> updates = new ArrayList<>();. However, 02_SYSTEM_ANALYSIS.md §4.4 defines complaint_updates as an immutable collaboration history, and V18__complaint_updates.sql enforces complaint_id UUID NOT NULL REFERENCES complaints(id) ON DELETE RESTRICT. Enabling orphanRemoval = true and CascadeType.REMOVE (via ALL) allows application code to silently delete history rows by mutating the Java collection and causes JPA complaint deletion to cascade-delete child updates, defeating the database's ON DELETE RESTRICT constraint.   
+
+Sixth, external verification exposes Outdated Infrastructure Pricing in the Blueprint (CF-30, deepening C21). 03_ARCHITECTURE.md §12 and EXECUTION_PLAN_v1.md §14 (ED-20) justify selecting Fly.io Singapore (D3) on an estimated monthly cost of US$5–$10/month including Managed Postgres. Current primary pricing from Fly.io as of October 2026 shows that Fly.io raised Machine RAM pricing from 5 to $6/GB/month on 1 October 2026, and Fly Managed Postgres Basic alone costs US$38.00/month plus $0.28/GB storage, putting a minimal 1GB–2GB Spring Boot app plus Managed Postgres on Fly.io at US$45.28–US52.50/month (~RM200–RM230/month).   
+

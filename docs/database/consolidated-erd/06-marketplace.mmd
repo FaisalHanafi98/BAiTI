@@ -1,0 +1,82 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% units: REFERENCE to EXTEND, TENANT, FOUNDATION
+    units {
+        uuid id PK
+        text unit_no
+    }
+    %% pickup_points: NEW, TENANT, COMMERCE
+    pickup_points {
+        uuid id PK "proposed"
+        uuid unit_id FK "proposed; nullable"
+        text name "proposed"
+        text kind "proposed"
+        text status "proposed"
+    }
+    %% marketplace_listings: NEW, TENANT, COMMERCE
+    marketplace_listings {
+        uuid id PK "proposed"
+        uuid seller_user_id FK "proposed"
+        uuid pickup_point_id FK "proposed; nullable"
+        text listing_type "proposed"
+        text title "proposed"
+        numeric(12_2) price "proposed; nullable"
+        text status "proposed"
+    }
+    %% preorder_slots: NEW, TENANT, COMMERCE
+    preorder_slots {
+        uuid id PK "proposed"
+        uuid listing_id FK "proposed"
+        timestamptz starts_at "proposed"
+        timestamptz cutoff_at "proposed"
+        integer capacity "proposed"
+        text status "proposed"
+    }
+    %% marketplace_orders: NEW, TENANT, COMMERCE
+    marketplace_orders {
+        uuid id PK "proposed"
+        uuid buyer_user_id FK "proposed"
+        uuid seller_user_id FK "proposed"
+        uuid pickup_point_id FK "proposed"
+        text request_key "proposed"
+        numeric(12_2) total "proposed"
+        text status "proposed"
+    }
+    %% marketplace_order_items: NEW, TENANT, COMMERCE
+    marketplace_order_items {
+        uuid id PK "proposed"
+        uuid order_id FK "proposed"
+        uuid listing_id FK "proposed"
+        uuid preorder_slot_id FK "proposed; nullable"
+        integer quantity "proposed"
+        numeric(12_2) unit_price_snapshot "proposed"
+    }
+    %% neighbor_vouches: NEW, TENANT, COMMERCE
+    neighbor_vouches {
+        uuid id PK "proposed"
+        uuid order_id FK "proposed"
+        uuid from_user_id FK "proposed"
+        uuid to_user_id FK "proposed"
+        text endorsement_type "proposed"
+        text status "proposed"
+    }
+    units |o..o{ pickup_points : "unit_id"
+    users ||..o{ marketplace_listings : "seller_user_id"
+    pickup_points |o..o{ marketplace_listings : "pickup_point_id"
+    marketplace_listings ||..o{ preorder_slots : "listing_id"
+    users ||..o{ marketplace_orders : "buyer_user_id"
+    users ||..o{ marketplace_orders : "seller_user_id"
+    pickup_points ||..o{ marketplace_orders : "pickup_point_id"
+    marketplace_orders ||..o{ marketplace_order_items : "order_id"
+    marketplace_listings ||..o{ marketplace_order_items : "listing_id"
+    preorder_slots |o..o{ marketplace_order_items : "preorder_slot_id"
+    marketplace_orders ||..o{ neighbor_vouches : "order_id"
+    users ||..o{ neighbor_vouches : "from_user_id"
+    users ||..o{ neighbor_vouches : "to_user_id"

@@ -1,0 +1,94 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% units: REFERENCE to EXTEND, TENANT, FOUNDATION
+    units {
+        uuid id PK
+        text unit_no
+    }
+    %% residents: REFERENCE to EXTEND, TENANT, FOUNDATION
+    residents {
+        uuid id PK
+        uuid user_id FK "nullable"
+        uuid unit_id FK
+        text status
+    }
+    %% sos_responder_enrollments: NEW, TENANT, SAFETY
+    sos_responder_enrollments {
+        uuid id PK "proposed"
+        uuid user_id FK "proposed"
+        uuid unit_id FK "proposed"
+        timestamptz consented_at "proposed"
+        text status "proposed"
+    }
+    %% sos_incidents: NEW, TENANT, SAFETY
+    sos_incidents {
+        uuid id PK "proposed"
+        uuid triggered_by_resident_id FK "proposed"
+        uuid unit_id FK "proposed"
+        numeric(9_6) latitude "proposed; nullable"
+        numeric(9_6) longitude "proposed; nullable"
+        text status "proposed"
+        timestamptz triggered_at "proposed"
+    }
+    %% sos_recipients: NEW, TENANT, SAFETY
+    sos_recipients {
+        uuid id PK "proposed"
+        uuid incident_id FK "proposed"
+        uuid responder_enrollment_id FK "proposed"
+        timestamptz selected_at "proposed"
+        timestamptz acknowledged_at "proposed; nullable"
+        text response_status "proposed"
+    }
+    %% patrol_checkpoints: NEW, TENANT, SAFETY
+    patrol_checkpoints {
+        uuid id PK "proposed"
+        text name "proposed"
+        text qr_token_hash "proposed"
+        text status "proposed"
+    }
+    %% patrol_sessions: NEW, TENANT, SAFETY
+    patrol_sessions {
+        uuid id PK "proposed"
+        uuid led_by_user_id FK "proposed"
+        timestamptz starts_at "proposed"
+        timestamptz ends_at "proposed; nullable"
+        text status "proposed"
+    }
+    %% patrol_members: NEW, TENANT, SAFETY
+    patrol_members {
+        uuid id PK "proposed"
+        uuid session_id FK "proposed"
+        uuid user_id FK "proposed"
+        timestamptz joined_at "proposed"
+    }
+    %% patrol_scans: NEW, TENANT, SAFETY
+    patrol_scans {
+        uuid id PK "proposed"
+        uuid session_id FK "proposed"
+        uuid checkpoint_id FK "proposed"
+        uuid scanned_by_user_id FK "proposed"
+        text client_event_id "proposed"
+        timestamptz observed_at "proposed"
+        timestamptz received_at "proposed"
+    }
+    users |o..o{ residents : "user_id"
+    units ||..o{ residents : "unit_id"
+    users ||..o{ sos_responder_enrollments : "user_id"
+    units ||..o{ sos_responder_enrollments : "unit_id"
+    residents ||..o{ sos_incidents : "triggered_by_resident_id"
+    units ||..o{ sos_incidents : "unit_id"
+    sos_incidents ||..o{ sos_recipients : "incident_id"
+    sos_responder_enrollments ||..o{ sos_recipients : "responder_enrollment_id"
+    users ||..o{ patrol_sessions : "led_by_user_id"
+    patrol_sessions ||..o{ patrol_members : "session_id"
+    users ||..o{ patrol_members : "user_id"
+    patrol_sessions ||..o{ patrol_scans : "session_id"
+    patrol_checkpoints ||..o{ patrol_scans : "checkpoint_id"
+    users ||..o{ patrol_scans : "scanned_by_user_id"

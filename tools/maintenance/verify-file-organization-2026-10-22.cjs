@@ -1,0 +1,63 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const cp=require('node:child_process');
+const project=path.resolve(__dirname,'../..');
+const root=path.resolve(project,'../..');
+const audit=path.join(project,'docs/audits/file-organization-2026-10-22');
+const load=p=>JSON.parse(fs.readFileSync(path.join(audit,p),'utf8').replace(/^\uFEFF/,''));
+const before=load('BEFORE.json');
+const moves=load('FINAL_MOVE_MANIFEST.json');
+const updates=load('REFERENCE_UPDATES.json');
+const recovery=load('RECOVERY_VERIFIED.json');
+const rel=f=>path.relative(root,f).split(path.sep).join('/');
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const full=p=>path.resolve(root,p);
+const byFrom=new Map(moves.map(m=>[m.from,m]));
+const checks=[];
+const check=(name,pass,detail)=>checks.push({name,pass,detail});
+const changedMoveFiles=[];
+const moveFailures=[];
+for(const m of moves){const f=full(m.to);if(!fs.existsSync(f)){moveFailures.push({path:m.to,error:'missing'});continue;}if(sha(f)!==m.sha256){changedMoveFiles.push(m.to);if(m.to.includes('/archive/')||!updates.some(u=>u.path===m.to))moveFailures.push({path:m.to,error:'unexplained content change'});}}
+check('Every planned file has its final destination; only recorded active-link edits differ',moves.length===82&&moveFailures.length===0,{files:moves.length,changedMoveFiles,moveFailures});
+const archived=moves.filter(m=>m.to.includes('/archive/'));
+check('Every archived original remains byte-identical',archived.every(m=>sha(full(m.to))===m.sha256),{files:archived.length});
+const pack='projects/baiti/docs/research/stakeholder-review-2026-10-22';
+const capture=path.join(root,pack,'consolidation/INTAKE_BASELINE.json');
+const intake=JSON.parse(fs.readFileSync(capture));
+check('All four independent inputs preserved',intake.originals.every(r=>sha(path.join(root,pack,r.path))===r.sha256),{files:intake.originals.map(r=>r.path)});
+check('Gemini capture preserved',sha(path.join(root,pack,'gemini/GEMINI_RENDERED_AS_RECEIVED.txt'))===intake.reportSha256,{sha256:intake.reportSha256});
+const register=JSON.parse(fs.readFileSync(path.join(root,pack,'consolidation/DECISION_REGISTER.json')));
+check('Decision coverage and owner answers retained',register.decisions.length===60&&register.reviewUnits.length===164&&register.requirements.length===19&&register.findings.length===30&&register.questions.length===12&&register.ownerDecisions[2].answer==='Budget has not been decided',{decisions:60,units:164,requirements:19,findings:30,questions:12});
+const appFiles=before.projectFiles.filter(f=>/^projects\/baiti\/(backend|infra)\//.test(f.path));
+check('Every application/SQL/infra file preserved',appFiles.every(f=>fs.existsSync(full(f.path))&&sha(full(f.path))===f.sha256),{files:appFiles.length});
+const unexplained=[];
+const allowed=new Set([...updates.map(r=>r.path),'projects/baiti/.gitignore','projects/baiti/README.md','projects/baiti/CURRENT_MODULE_STATE.md','projects/baiti/docs/ai-context/README.md','projects/baiti/docs/ai-context/01_CURRENT_STATUS.md']);
+for(const row of before.projectFiles){const move=byFrom.get(row.path);if(move)continue;if(!fs.existsSync(full(row.path))||sha(full(row.path))!==row.sha256){if(!allowed.has(row.path))unexplained.push(row.path);}}
+check('All other pre-existing project files preserved or explicitly documented',unexplained.length===0,{unexplained});
+const retained=before.externalScan.hits.filter(h=>!byFrom.has(h.path));
+const sharedChanged=retained.filter(h=>!fs.existsSync(full(h.path))||sha(full(h.path))!==h.sha256).map(h=>h.path);
+check('All shared/multi-project sources remain unchanged',sharedChanged.length===0,{files:retained.length,sharedChanged});
+check('Verified recovery ZIP still matches its checked hash',recovery.passed&&recovery.files===136&&sha(path.join(project,recovery.zip))===recovery.sha256,{files:recovery.files,bytes:recovery.bytes,sha256:recovery.sha256});
+check('Old review pack and meeting directories removed after moves',!fs.existsSync(full(before.sourcePack))&&!fs.existsSync(path.join(project,'meeting')),{});
+const protectedFiles=['archive/recovery/before-file-organization-2026-10-22.zip','docs/research/stakeholder-review-2026-10-22/evidence/ROOT_FILE_INVENTORY.local.ndjson'];
+const ignored=protectedFiles.map(p=>({path:p,ignored:cp.spawnSync('git',['check-ignore','-q',p],{cwd:project}).status===0}));
+check('Recovery and full workspace path inventory are gitignored',ignored.every(r=>r.ignored),ignored);
+const broken=[];let links=0;const checkedDocs=[];
+const frozen=new Set(['BAITI_CONTEXT_FOR_GEMINI.md','BAITI_SOURCE_APPENDIX.md','CODEX_INDEPENDENT_RESEARCH.md','GEMINI_REVIEW_UNITS.md']);
+const self=path.join(audit,'VERIFICATION.json');
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isSymbolicLink())continue;if(e.isDirectory()){if(['.git','target','archive','.memsearch','.claude','node_modules'].includes(e.name))continue;walk(f);}else if(e.isFile()&&f.endsWith('.md')){
+ if(frozen.has(e.name)||f.includes(path.sep+'evidence'+path.sep))continue;
+ checkedDocs.push(rel(f));const s=fs.readFileSync(f,'utf8');for(const m of s.matchAll(/\[[^\]\n]*\]\((<[^>]+>|[^)\n]+)\)/g)){let target=m[1];if(/^(https?:|mailto:|codex:|#)/.test(target))continue;target=target.replace(/^<|>$/g,'').split('#')[0];if(!target)continue;links++;const resolved=path.resolve(path.dirname(f),target);if(resolved===self)continue;if(!fs.existsSync(resolved))broken.push({file:rel(f),target});}
+}}}
+walk(project);
+check('Active local Markdown links resolve',broken.length===0,{documents:checkedDocs.length,links,broken});
+const index=fs.readFileSync(path.join(project,'docs/references/SHARED_WORKSPACE_REFERENCES.md'),'utf8');
+check('Every retained shared reference is indexed',retained.every(h=>index.includes(h.path)&&index.includes(h.sha256)),{files:retained.length});
+const head=cp.execFileSync('git',['rev-parse','HEAD'],{cwd:project,encoding:'utf8'}).trim();
+const coreStatus=cp.execFileSync('git',['status','--porcelain=v1'],{cwd:path.join(root,'core'),encoding:'utf8'}).trim();
+check('No commit created and core only lost the two moved project documents',head===before.head&&coreStatus.split('\n').filter(Boolean).length===2&&coreStatus.includes('baiti-frontend-foundation.md')&&coreStatus.includes('MYCOMUNITY_SESSION_2026-04-01.md'),{head,coreStatus});
+const result={date:'2026-10-22',passed:checks.every(c=>c.pass),checks,errors:checks.filter(c=>!c.pass).map(c=>c.name),scope:{movedFiles:moves.length,archivedOriginals:archived.length,sharedReferencesRetained:retained.length,applicationTestsExecuted:false,databaseOperations:false,commitPushDeploy:false},repo:{head,status:cp.execFileSync('git',['status','--porcelain=v1'],{cwd:project,encoding:'utf8'}).trim()}};
+fs.writeFileSync(self,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({passed:result.passed,checks:checks.length,errors:result.errors,movedFiles:moves.length,archivedOriginals:archived.length,shared:retained.length,links,broken,unexplained,moveFailures},null,2));
+if(!result.passed)process.exitCode=1;

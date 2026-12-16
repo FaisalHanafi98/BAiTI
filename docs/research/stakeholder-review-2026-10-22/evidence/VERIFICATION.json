@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-22",
+  "status": "PASS",
+  "checks": {
+    "originalProjectPathsPresent": true,
+    "onlyExpectedProjectDocsChanged": true,
+    "metadataOnlyLocalSettingsUnchanged": true,
+    "allProjectArtifactsSummarized": true,
+    "externalReferencesAccountedFor": true,
+    "sourceAppendixCount": true,
+    "stakeholderPreservedInCommonBrief": true,
+    "allCommonRequirements": true,
+    "allIndependentAssessments": true,
+    "noUnresolvedAssemblyMarker": true,
+    "exactSourceCounts": true,
+    "freshCompilationEvidence": true,
+    "dockerFailureReported": true,
+    "noHighConfidenceSecretPatternInShareableFiles": true,
+    "localArtifactLinksResolve": true,
+    "coreDocumentsPresent": true,
+    "headUnchanged": true
+  },
+  "originalProjectFiles": 178,
+  "unchangedOriginalHashedFiles": 174,
+  "expectedChangedDocs": [
+    "projects/baiti/CURRENT_MODULE_STATE.md",
+    "projects/baiti/docs/ai-context/01_CURRENT_STATUS.md",
+    "projects/baiti/docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md"
+  ],
+  "missing": [],
+  "metadataOnly": [
+    {
+      "path": "projects/baiti/.claude/settings.local.json",
+      "sameSize": true,
+      "sameModifiedTime": true
+    }
+  ],
+  "recount": {
+    "mainJava": 55,
+    "entities": 25,
+    "repositories": 24,
+    "tables": 26,
+    "migrations": 28
+  },
+  "sourceAppendixFiles": 165,
+  "projectArtifactSummaries": 178,
+  "sourceExcerptSectionsIncluded": 10,
+  "externalReferenceFiles": 56,
+  "brokenLinks": [],
+  "secretCandidateFiles": [],
+  "secretCheckLimits": "Bounded high-confidence patterns only, not a comprehensive secret-history audit. Local settings/env values excluded from shareable source export.",
+  "applicationTestsExecuted": false,
+  "databaseOperationsPerformed": false,
+  "applicationRuntimeVerified": false,
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+  "artifacts": [
+    {
+      "name": "README.md",
+      "bytes": 3466,
+      "sha256": "9f0ec3c6db764325f14848e0f5ec174446493a836e8fb7abf105ebd54f249f31"
+    },
+    {
+      "name": "BAITI_CONTEXT_FOR_GEMINI.md",
+      "bytes": 177385,
+      "sha256": "94e5cd4c23894cc16f7fa592aaf901d2c40919418c067c32be762ea8b583cb6f"
+    },
+    {
+      "name": "BAITI_SOURCE_APPENDIX.md",
+      "bytes": 620017,
+      "sha256": "92b843b0bc8f09ca7ae970f05df7d2dfe81614ab4134cfb230016426fe443097"
+    },
+    {
+      "name": "CODEX_INDEPENDENT_RESEARCH.md",
+      "bytes": 52379,
+      "sha256": "949eb3b3247516dfab3e074893d0e9b40a8513e94ff71072c058d4140a0aae52"
+    },
+    {
+      "name": "STAKEHOLDER_DRAFT_AS_RECEIVED.txt",
+      "bytes": 2653,
+      "sha256": "531bc631e0dc14a64b20a9bf36fa7544c2eb0cff30a757b983e25f239bfbe74a"
+    },
+    {
+      "name": "RESUME_REPORT.md",
+      "bytes": 2135,
+      "sha256": "e85e5434a9d188eb06a4bcc419c89cfbb62430ef9b47ed509f8825e6080c77d8"
+    }
+  ],
+  "gitStatusAfter": "D .gitmessage\n M CLAUDE.md\n M CURRENT_MODULE_STATE.md\n M backend/src/main/resources/db/migration/V18__complaint_updates.sql\n M docs/ai-context/01_CURRENT_STATUS.md\n M docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md\n M docs/ai-context/ENGINEERING_HANDOVER_2026-07-08.md\n M docs/plans/EXECUTION_PLAN_v1.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-16_workspace_reorganization.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_stakeholder_research_pack.md\n?? docs/plans/FRONTEND_FOUNDATION_v1.md"
+}

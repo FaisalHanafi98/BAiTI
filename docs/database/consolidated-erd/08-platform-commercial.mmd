@@ -1,0 +1,93 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% tenants: REFERENCE to EXTEND, PLATFORM, FOUNDATION
+    tenants {
+        uuid id PK
+        text name
+    }
+    %% super_admins: REFERENCE to EXISTING, PLATFORM, FOUNDATION
+    super_admins {
+        uuid id PK
+        citext email
+    }
+    %% subscription_plans: NEW, PLATFORM, DEFERRED_COMMERCIAL
+    subscription_plans {
+        uuid id PK "proposed"
+        text name "proposed"
+        numeric(12_2) period_amount "proposed"
+        char(3) currency "proposed"
+        text billing_interval "proposed"
+        text status "proposed"
+    }
+    %% ra_subscriptions: NEW, PLATFORM, DEFERRED_COMMERCIAL
+    ra_subscriptions {
+        uuid id PK "proposed"
+        uuid customer_tenant_id FK "proposed"
+        uuid plan_id FK "proposed"
+        date starts_on "proposed"
+        text status "proposed"
+    }
+    %% subscription_invoices: NEW, PLATFORM, DEFERRED_COMMERCIAL
+    subscription_invoices {
+        uuid id PK "proposed"
+        uuid subscription_id FK "proposed"
+        date period_start "proposed"
+        numeric(12_2) amount "proposed"
+        text status "proposed"
+    }
+    %% subscription_payments: NEW, PLATFORM, DEFERRED_COMMERCIAL
+    subscription_payments {
+        uuid id PK "proposed"
+        uuid invoice_id FK "proposed"
+        numeric(12_2) amount "proposed"
+        text provider_ref "proposed"
+        timestamptz paid_at "proposed"
+    }
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% marketplace_listings: REFERENCE to NEW, TENANT, COMMERCE
+    marketplace_listings {
+        uuid id PK "proposed"
+        uuid seller_user_id FK "proposed"
+        text title "proposed"
+    }
+    %% listing_promotions: NEW, TENANT, DEFERRED_COMMERCIAL
+    listing_promotions {
+        uuid id PK "proposed"
+        uuid listing_id FK "proposed"
+        uuid approved_by_user_id FK "proposed; nullable"
+        timestamptz starts_at "proposed"
+        timestamptz ends_at "proposed"
+        text status "proposed"
+    }
+    %% local_advertisers: NEW, TENANT, DEFERRED_COMMERCIAL
+    local_advertisers {
+        uuid id PK "proposed"
+        text name "proposed"
+        text business_contact_ref "proposed"
+        text status "proposed"
+    }
+    %% local_advertisements: NEW, TENANT, DEFERRED_COMMERCIAL
+    local_advertisements {
+        uuid id PK "proposed"
+        uuid advertiser_id FK "proposed"
+        uuid approved_by_user_id FK "proposed; nullable"
+        text title "proposed"
+        timestamptz starts_at "proposed"
+        timestamptz ends_at "proposed"
+        text status "proposed"
+    }
+    tenants ||..o{ ra_subscriptions : "customer_tenant_id"
+    subscription_plans ||..o{ ra_subscriptions : "plan_id"
+    ra_subscriptions ||..o{ subscription_invoices : "subscription_id"
+    subscription_invoices ||..o{ subscription_payments : "invoice_id"
+    users ||..o{ marketplace_listings : "seller_user_id"
+    marketplace_listings ||..o{ listing_promotions : "listing_id"
+    users |o..o{ listing_promotions : "approved_by_user_id"
+    local_advertisers ||..o{ local_advertisements : "advertiser_id"
+    users |o..o{ local_advertisements : "approved_by_user_id"

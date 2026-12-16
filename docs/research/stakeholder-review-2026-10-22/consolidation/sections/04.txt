@@ -1,0 +1,211 @@
+4. Contradictions, Static Defects, and Technical Findings
+
+To establish a verifiable engineering baseline before any new feature work begins, every contradiction in the briefing (C01–C24) and the newly discovered static code defects (CF-25–CF-30) are mapped below to their exact source locations and concrete verification remedies.   
+
+ID	Category	Source Location(s)	Observed Conflict or Defect	Concrete Engineering & Verification Remedy
+C01	Doc/State Drift	
+
+README.md, CLAUDE.md, CURRENT_MODULE_STATE.md, 01_CURRENT_STATUS.md
+
+[cite: 1, 2]
+
+	README.md and CLAUDE.md claim "pre-code, next packet: P02", while 01_CURRENT_STATUS.md has mixed July/August sections claiming P03/P04 are complete.	Consolidate status into a single dated Truth Table in 01_CURRENT_STATUS.md and CURRENT_MODULE_STATE.md reflecting: P02/P03/P04 statically authored and compile-verified, runtime DoD (HealthIT, MigrationIT, *RepositoryIT, ArchitectureTest) pending Docker and missing test files. Update CLAUDE.md and README.md headers.
+C02	Archive Protocol	
+
+docs/ai-context/README.md §On Session Start step 5
+
+	Protocol mandates reading 08_DOC_ALIGNMENT/deviation_register.md, which does not exist (docs_vs_code_alignment.md and documentation_inventory.md exist instead).	
+
+Update docs/ai-context/README.md step 5 to point to docs/blueprint/04_DATABASE_DESIGN.md §9 (the authoritative PDF Deviation Register) and 08_DOC_ALIGNMENT/docs_vs_code_alignment.md.
+
+
+C03	Schema Arithmetic	
+
+00_PROJECT_SOURCE_OF_TRUTH.md, 00_REPOSITORY_INVENTORY.md §3.1, 04_DATABASE_DESIGN.md §2
+
+	Legacy docs state "22 PDF tables / 23 total", whereas the PDF has 23 boxes, SQL has 26 CREATE TABLE files (V2–V27), and Java has 25 @Entity classes.	
+
+Treat 26 SQL relations (23 PDF tables + tenants + super_admins + refresh_tokens) as canonical. Author RolePermission.java (making 26 @Entity classes) to resolve both C03 and C04.
+
+
+C04 & CF-27	JPA / RLS Pivot Failure	
+
+Role.java lines 38–43; V6__roles_permissions.sql lines 2–11; V28__enable_rls.sql lines 21–26
+
+	Role.java uses @ManyToMany @JoinTable(name = "roles_permissions") joining only role_id and permission_id, but V6 requires tenant_id UUID NOT NULL with no default, and V28 enforces FORCE ROW LEVEL SECURITY with WITH CHECK on tenant_id.	
+
+Replace @ManyToMany in Role.java with an explicit RolePermission.java entity (@Table(name = "roles_permissions")) extending a tenant-aware composite-key base (with @TenantId UUID tenantId, createdAt, updatedAt), as originally intended in PACKET_04. Prove with RoleRepositoryIT under active RLS.
+
+
+C05	Privileged RLS Deadlock	
+
+03_ARCHITECTURE.md §6.5; V2__tenants.sql; V3__super_admins.sql; V28__enable_rls.sql lines 177–190
+
+	V28 runs ALTER TABLE tenants FORCE ROW LEVEL SECURITY (with only a self-SELECT policy on app.current_tenant) and ALTER TABLE super_admins FORCE ROW LEVEL SECURITY (with zero policies). Because FORCE binds even the table owner (baiti_migrator), queries against super_admins and INSERT/UPDATE on tenants will fail with 0 rows / policy violation even on @UsesPrivilegedDataSource!	
+
+In a forward migration V29__fix_platform_rls_and_actors.sql, either: (a) ALTER TABLE tenants NO FORCE ROW LEVEL SECURITY; ALTER TABLE super_admins NO FORCE ROW LEVEL SECURITY; (since baiti_app is non-owner NOBYPASSRLS, ENABLE ROW LEVEL SECURITY without FORCE still 100% blocks baiti_app while allowing owner baiti_migrator on the privileged admin datasource to manage tenants and super_admins), OR (b) add explicit TO baiti_migrator USING (true) WITH CHECK (true) policies on platform tables. Add positive test in SuperAdminAuthIT and I-9.
+
+
+C06	GUC Reset / Empty String Cast	
+
+V28__enable_rls.sql (current_setting('app.current_tenant', true)::uuid); 03_ARCHITECTURE.md §6.3
+
+	In PostgreSQL, set_config('app.current_tenant', '', false) sets the GUC to an empty string '', not NULL. Evaluating ''::uuid throws ERROR: invalid input syntax for type uuid: "" (22P02) instead of returning 0 rows! Even RESET app.current_tenant can leave '' if default is empty.	In V29, update the RLS policy expression (or wrap in a stable IMMUTABLE/STABLE helper function app_current_tenant_id()) using NULLIF(current_setting('app.current_tenant', true), '')::uuid. In TenantAwareDataSource, execute RESET app.current_tenant on return, and if close() or RESET throws SQLException, evict (hikariProxyConnection.evict()) the physical connection from the pool so a dirty connection can never be reused.
+C07	Cross-Tenant FK Integrity	
+
+V7–V26 single-column FKs (REFERENCES units(id)); 04_DATABASE_DESIGN.md §7
+
+	Standard FKs (unit_id REFERENCES units(id)) only check global UUID existence; if baiti_migrator or a bug inserts a row, a single-column FK does not enforce that parent.tenant_id = child.tenant_id at the constraint level.	While V28 RLS USING + WITH CHECK prevents baiti_app from seeing or referencing foreign-tenant rows during JPA lookups (I-3), add composite unique constraints (tenant_id, id) on core parent tables (units, residents, bills, users) and composite FKs (tenant_id, unit_id) REFERENCES units(tenant_id, id) on high-risk financial/safety tables in V29, plus service-layer lookup validation.
+C08	Dirty V18 Actor Column	
+
+V18__complaint_updates.sql line 6; ComplaintUpdate.java line 26; 04_DATABASE_DESIGN.md §4.6
+
+	Committed V18 had duplicate column updated_by (actor FK + base audit column, which is invalid SQL 42701!). The local working tree fixed V18 to user_id UUID NOT NULL REFERENCES users(id) matching ComplaintUpdate.java.	Preserve the local working-tree edit to V18__complaint_updates.sql! Because committed V18 contained duplicate updated_by columns in the same CREATE TABLE statement, it was syntactically impossible for committed V18 to have ever succeeded in PostgreSQL. Once local Docker is verified to have no applied V18 ledger, commit the working-tree V18 fix and update 04_DATABASE_DESIGN.md §4.6 to document user_id.
+C09 & CF-26	Event Creator & Empty Auditor	
+
+Event.java lines 38–40; V23__events.sql line 9; JpaConfig.java lines 15–18
+
+	V23 has created_by UUID NOT NULL REFERENCES users(id) (no separate domain column), Event.java maps createdByUser as insertable=false, updatable=false, and JpaConfig returns Optional.empty().	
+
+In V29, add created_by_user_id UUID NOT NULL REFERENCES users(id) to events (and drop the FK constraint from base audit created_by, making created_by nullable plain UUID per ED-12). Update Event.java to map created_by_user_id normally (insertable=true). Wire AuditorAwareImpl in P05.
+
+
+C10	ActivityLog INET vs String	
+
+ActivityLog.java line 32; V27__activity_logs.sql line 8
+
+	V27 defines ip_address INET NULL, while ActivityLog.java maps @Column(name = "ip_address") private String ipAddress; without @JdbcTypeCode(SqlTypes.INET).	Under Hibernate 6 + pgjdbc with ddl-auto: validate, mapping String to PostgreSQL inet fails schema validation or PreparedStatement.setString() (ERROR: column "ip_address" is of type inet but expression is of type character varying). Either annotate ActivityLog.ipAddress with @JdbcTypeCode(SqlTypes.INET) (using InetAddress or Hibernate 6 SqlTypes.INET string conversion) or alter ip_address to TEXT in V29. Prove in ActivityLogRepositoryIT.
+C11	Async Audit vs Financial/Safety Durability	
+
+01_SRS.md FR-AUD-03; 03_ARCHITECTURE.md §10
+
+	FR-AUD-03 allows async audit/notification failures to be logged and dropped. For gateway webhooks, WhatsApp arrears reminders, and SOS alerts, silent loss is unacceptable.	
+
+Introduce a transactional_outbox table (V29) written inside the same @Transactional boundary as financial, verification, and SOS state transitions (activating the outbox escalation rule already pre-authorized in 03_ARCHITECTURE.md §10 and ED-15).
+
+
+C12	Positive-Only Payments vs Reversals	
+
+V15__payments.sql (CHECK (amount_paid > 0)); V28 (REVOKE UPDATE, DELETE); 02_SYSTEM_ANALYSIS.md §4.3
+
+	Docs state corrections are "compensating entries", but payments forbids negative numbers (amount_paid > 0) and has no entry_type (CREDIT/DEBIT) or reverses_payment_id column.	Add payment_adjustments table (or add entry_type TEXT NOT NULL DEFAULT 'PAYMENT' CHECK (entry_type IN ('PAYMENT', 'REVERSAL', 'REFUND', 'CREDIT_NOTE')) and reference_payment_id UUID NULL REFERENCES payments(id) on payments while keeping amount_paid > 0 and subtracting REVERSAL/REFUND in balance calculation).
+C13	Public vs Resident Announcements	
+
+V22__announcements.sql (CHECK (target_audience IN ('ALL', 'OWNERS', 'TENANTS'))); ST04
+
+[cite: 1, 2]
+
+	ALL means all verified residents (OWNER + TENANT), not unverified signups (ST04).	Expand target_audience CHECK constraint in V29 to ('PUBLIC_UNVERIFIED', 'ALL', 'OWNERS', 'TENANTS'). Unverified callers can query only PUBLIC_UNVERIFIED.
+C14	Single-Role & Verification Gap	
+
+V7__users.sql (role_id); V11__residents.sql (ACTIVE/MOVED_OUT); ST02, ST03
+
+[cite: 1, 2]
+
+	A resident cannot hold both RESIDENT and RA_ADMIN roles simultaneously under users.role_id (unless permissions are merged), and residents has no address-verification state machine.	
+
+Execute the ASM-5 escape path in V29: add users_roles pivot table so an AJK member holds both RESIDENT (own-unit scope) and COMMITTEE_ADMIN (community management scope). Add verification_status (UNVERIFIED, PENDING_REVIEW, VERIFIED, REJECTED, REVOKED) to residents.
+
+
+C15	Landed RA vs Mandatory Block->Unit	
+
+V9__blocks.sql, V10__units.sql (block_id NOT NULL); ST01–ST09
+
+[cite: 1, 2]
+
+	Every unit requires a block_id, and there are no street, postcode, or coordinate columns for landed houses.	Keep block_id NOT NULL to preserve V9/V10 compatibility, but add block_kind TEXT NOT NULL DEFAULT 'BUILDING_BLOCK' CHECK (block_kind IN ('BUILDING_BLOCK', 'STREET_LORONG', 'PHASE_ZONE')) on blocks, and add nullable street_address, lot_no, latitude NUMERIC(9,6), longitude NUMERIC(9,6) on units in V29. In RA UI, label blocks as Jalan / Fasa (Street / Phase) and units as No. Rumah / Lot.
+C16	Guardless RA vs Guard Post UI/Pickup	
+
+FRONTEND_FOUNDATION_v1.md §4.4 (/gate); ST02 (Guardless) vs ST10 (Pos Pengawal)
+
+	Draft heading says "Guardless Focus" (ST02) while ST10 offers pickup at pos pengawal (guard post) and baseline includes a Guard surface.	Parameterize community capabilities via tenants.has_guardhouse BOOLEAN NOT NULL DEFAULT false and community_pickup_points table. When has_guardhouse = false, hide /gate surface and GUARD_POST pickup option, offering SELLER_PORCH and designated COMMUNITY_HUB (e.g., Surau / Balai Raya gazebo) instead.
+C17	Manual Finance vs Auto-Billing & Gateway	
+
+01_SRS.md FR-FIN-01..08 (ASM-4); ST05, ST16
+
+[cite: 1, 2]
+
+	Baseline defers gateways (FR-FIN-08 = Could) and scheduled jobs (P17 = v1.x), whereas stakeholder draft makes 1st-of-month auto-billing and FPX/DuitNow QR core to the RA value proposition.	Promote MonthlyBillingJob, OverdueBillsJob, and Direct-Merchant Gateway integration (Billplz/toyyibPay) into the Stage 3 Core Pilot Release immediately after P08–P10 manual finance foundation is proven.
+C18	Receipts Model vs Real-Time Transparency	
+
+V14__bills.sql, V15__payments.sql; ST07
+
+[cite: 1, 2]
+
+	bills and payments only track resident inflows; there is no table for RA bank balances, opening balances, or operational expenses (security vendor, grass cutting, TNB).	Add community_funds and fund_expenses tables in V29 with dual-committee approval workflow and redacted receipt storage to power the Resident Transparency Dashboard (ST07).
+C19	Deferred Notifications vs Early Comms/SOS	
+
+PACKET_15, PACKET_17; ST04, ST06, ST08
+
+[cite: 1, 2]
+
+	Baseline puts announcements (P15) and notification channels (P17) in v1.x after go-live (P18), whereas the RA pilot requires public announcements (ST04) at onboarding and WhatsApp reminders (ST06) with billing.	Re-sequence P15 (Announcements with PUBLIC_UNVERIFIED) into Stage 2 alongside Residency Verification, and P17 (NotificationChannel SPI + WhatsApp Utility integration) into Stage 3 alongside Finance. Keep ST08 (SOS) gated in Stage 4.
+C20	EN-Only & No Commerce vs BM & CPETTR	
+
+meeting/05_OUTCOME.md (D5 EN-only); ST01–ST18; CPETTR 2024
+
+[cite: 1, 2, 9]
+
+	Baseline ships English (en.json) only with BM deferred, while the stakeholder draft is in Malay, RAs operate predominantly in Bahasa Malaysia, and CPETTR 2024 legally mandates Bahasa Malaysia for online marketplace product titles/descriptions.	
+
+Ship bilingual ms.json (Bahasa Malaysia) + en.json from Day 1 of P07 (trivial cost since react-i18next and no-literal-strings ESLint rules are already in P07 scope). Enforce BM description fields and CPETTR seller disclosures in Marketplace forms.
+
+
+C21 & CF-30	Scale & Cloud Cost Contradictions	
+
+01_SRS.md NFR-PERF-01 (20k units) vs 04_DATABASE_DESIGN.md §8 (100k units); 03_ARCHITECTURE.md §12 ($5–$10/mo)
+
+	Scale targets differ by 5x, and Fly.io Managed Postgres actually costs $38/mo base (total ~$45–$53/mo), exceeding the $5–$10/mo blueprint estimate and the historical RM30/mo workspace ceiling.	
+
+Standardize v1.0 scale target to 50 communities / 20,000 units (with 100,000 units as the partitioning trigger threshold). For pilot hosting, use AWS Lightsail Singapore ($12/mo 2GB VM + $15/mo Managed PG = $27/mo) or DigitalOcean Singapore ($12/mo Droplet + $15.15/mo Managed PG = $27.15/mo), or self-manage PG on a Fly Volume with automated R2 pg_dump (~$16.39/mo) during pre-revenue pilot.
+
+
+C22	Cross-Workspace Scope Creep	
+
+workspace/reels-improvement-2026-10-19/REELS_IMPROVEMENT_PLAN.md (BT-M01, BT-A1, BT-A2)
+
+	Cross-workspace notes propose vendor/procurement (BT-M01), local policy LLM (BT-A1), and statutory reserve planning (BT-A2), none of which exist in BAiTI code or the stakeholder draft.	
+
+Adopt the engineering hardening items (BT01 pool/RLS gates, BT02 exact-money string contract, BT03 state reconciliation). Defer/Exclude BT-M01 (procurement), BT-A1 (policy LLM), and BT-A2 from the RA pilot to prevent scope creep under CON-3.
+
+
+C23	Global Audit vs tenant_id NOT NULL	
+
+V27__activity_logs.sql (tenant_id UUID NOT NULL); 01_SRS.md FR-AUD-01/02
+
+[cite: 1, 2]
+
+	activity_logs.tenant_id is NOT NULL and RLS-bound to app.current_tenant, making it impossible to log SuperAdmin logins, failed logins on unknown tenant slugs, or platform-level actions in activity_logs.	
+
+Create a separate platform-global platform_activity_logs table in V29 (no tenant_id, accessed via @UsesPrivilegedDataSource alongside super_admins and tenants) for SuperAdmin mutations, tenant onboarding/suspension, and unscoped auth failures.
+
+
+C24	15-Minute JWT Claim Lag on Revocation	
+
+03_ARCHITECTURE.md §7.3; ST03, ST08
+
+[cite: 1, 2]
+
+	A 15-minute stateless JWT access token lag means a user whose residency verification or account is revoked can still trigger SOS alerts or post marketplace listings for up to 15 minutes.	Keep stateless JWTs for fast reads, but enforce a live database status check (ResidentScopeGuard.requireActiveVerifiedResident(userId)) inside the @Transactional service method for all sensitive mutations (SOS trigger, marketplace listing/order, payment initiation, committee approval), plus an optional in-memory Caffeine revocation blacklist keyed by (tenantId, userId) with 15-min TTL.
+CF-25	Unauthored P03/P04 Test & Config Items	
+
+application.yml; PACKET_03; PACKET_04
+
+[cite: 2]
+
+	MigrationIT.java, ArchitectureTest.java, AuditorAwareImpl.java, and 24 *RepositoryIT.java files are completely absent; application.yml still has fail-on-missing-locations: false.	
+
+Author MigrationIT.java, ArchitectureTest.java, and repository smoke tests, and remove fail-on-missing-locations: false as Stage 0 before starting P05.
+
+
+CF-28 & CF-29	JPA Mutability on Append-Only Tables	
+
+Payment.java, ActivityLog.java, Complaint.java
+
+[cite: 1, 2]
+
+	Payment and ActivityLog lack @Immutable (risking UPDATE permission crashes under V28), and Complaint.updates has orphanRemoval = true (violating ON DELETE RESTRICT and trail immutability).	
+
+Add @org.hibernate.annotations.Immutable to Payment.java and ActivityLog.java (removing public setters or restricting to builder/constructor), and change Complaint.updates to cascade = {CascadeType.PERSIST, CascadeType.MERGE} with orphanRemoval = false.
+
+  

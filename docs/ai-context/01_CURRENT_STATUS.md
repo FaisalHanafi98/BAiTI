@@ -1,5 +1,43 @@
 # BAiTI — Current Status
 
+## Local dev boot and 8-character password policy — 16 December 2026
+
+Local running setup is documented in the
+[session record](02_SESSION_HISTORY/2026-12-16_local_dev_and_password_policy.md):
+private PostgreSQL 16.15 on `127.0.0.1:55432`, dev database
+`baiti_dev_local`, Flyway V1–V33, and both synthetic communities seeded.
+Ignored `.vscode/` tasks start PostgreSQL, the backend, and the Vite frontend.
+
+Chosen passwords now require at least 8 characters (not 12), at most 72 UTF-8
+bytes, uppercase, lowercase, a digit and a symbol, with no whitespace. The
+rule is enforced in the backend policy, first-use password change, tenant
+registration, the frontend form, and the OpenAPI snapshot. Focused tests passed:
+372 unit/architecture and 23 integration tests, plus frontend typecheck, 5
+focused Vitest tests, OpenAPI parity and lint. See
+[evidence](06_TESTING_EVIDENCE/2026-12-16_password_policy.md).
+
+## P19 household liability design drafted — 9 December 2026
+
+P19 is now a reviewable design and draft work order, not implemented code. The
+design separates household identity, verified occupancy, effective-dated
+ownership and effective-dated billing liability, then snapshots the liable party
+on each bill and adds a correction path that preserves the original. The packet
+directory now carries a DRAFT P19 and a PLANNED P20 transparency ledger.
+
+Source inspection found four concrete gaps: bills have no payer, period or
+replacement lineage; own-scope bill reads follow the active unit rather than the
+liable party; a partially paid bill can still be cancelled; and
+`payments.resident_id` prevents an absentee owner from paying. The OpenAPI money
+**request** fields are JSON numbers while responses are decimal strings, and the
+payment form converts `amountPaid` with `Number(...)`.
+
+No migration, production code or test was changed, and no test was run this
+session. Execution is blocked on the committee's default-liable-party decision,
+mid-period rule, approval thresholds and evidence policy. See the
+[design note](../plans/P19_HOUSEHOLD_LIABILITY_DESIGN_2026-12-09.md), the
+[draft packet](../blueprint/08_ai_packets/PACKET_19_household_liability.md) and
+the [session record](02_SESSION_HISTORY/2026-12-09_p19_household_liability_design.md).
+
 ## PR #6 passed backend and frontend CI — 2 December 2026
 
 Both hosted checks passed on `igumi` at `76aae78` in [draft PR #6](https://github.com/FaisalHanafi98/BAiTI/pull/6). The backend applied V1–V33 on native PostgreSQL 16.16 and passed 372 unit/architecture and 212 integration tests with zero skips. The frontend passed all 38 tests on Node 22.23.5 and built the production bundle. P00–P17 have local journey evidence, including 10/10 Chrome specs. P18 has local deployment artifacts and a scratch restore. Its next technical check is to build and boot both images with a disposable database. Branch protection, target provisioning, staging journeys, scheduled backups and target recovery remain open. See the [CI evidence](06_TESTING_EVIDENCE/2026-12-02_ci_repairs.md), [session handoff](02_SESSION_HISTORY/2026-12-02_ci_repairs.md) and [go-live checklist](../deployment/GO_LIVE_CHECKLIST.md).

@@ -1,0 +1,658 @@
+{
+  "date": "2026-10-22",
+  "captureGroups": 70,
+  "uniqueOriginalExternalUrls": 44,
+  "geminiSources": [
+    {
+      "id": "GS01",
+      "url": "https://mampuai.com/blog-posts/whatsapp-api-pricing-malaysia",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3037,
+        66,
+        3022,
+        3056
+      ]
+    },
+    {
+      "id": "GS02",
+      "url": "https://forwardchat.my/blog/whatsapp-api-cost-malaysia",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3037,
+        3022,
+        3056
+      ]
+    },
+    {
+      "id": "GS03",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      "type": "primary vendor documentation",
+      "disposition": "Direct fetch rate-limited; replaced pricing basis with P09. No endorsement of Gemini cap/rates.",
+      "citationGroups": [
+        3037
+      ]
+    },
+    {
+      "id": "GS04",
+      "url": "https://malaysia.incorp.asia/guides/pdpa-compliance-malaysia-complete-guide/",
+      "type": "commercial advisory commentary",
+      "disposition": "Do not adopt blanket privacy/payment registration conclusions; replace material basis with P07/P10/P11 and applicability review.",
+      "citationGroups": [
+        66,
+        1342,
+        2561,
+        2776,
+        2784,
+        2793,
+        3022
+      ]
+    },
+    {
+      "id": "GS05",
+      "url": "https://hitpayapp.com/blog/billplz-pricing-comparison",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        66,
+        2689,
+        3082,
+        4092
+      ]
+    },
+    {
+      "id": "GS06",
+      "url": "https://open-exam-prep.com/practice/my-moh-food-handler",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        79,
+        2929
+      ]
+    },
+    {
+      "id": "GS07",
+      "url": "https://faolex.fao.org/docs/pdf/mal91581.pdf",
+      "type": "intergovernmental legal-text repository",
+      "disposition": "Food regulations reprint lead; version/current local applicability not independently confirmed this turn.",
+      "citationGroups": [
+        79,
+        2929
+      ]
+    },
+    {
+      "id": "GS08",
+      "url": "https://blog.lelong.my/2025/06/consumer-protection-electronic-trade-transactions-regulations-2024/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        79,
+        1326,
+        2929
+      ]
+    },
+    {
+      "id": "GS09",
+      "url": "https://mylaw.my/legislation/akta-rukun-tetangga-2012/section-16",
+      "type": "third-party legislation reproduction",
+      "disposition": "Replace Act-number/current-text claims with ministry source P06; amendment verification remains pending.",
+      "citationGroups": [
+        95,
+        2898,
+        4008
+      ]
+    },
+    {
+      "id": "GS10",
+      "url": "http://rsisinternational.org/journals/ijriss/uploads/vol10-iss5-pg3723-3734-202605_pdf.pdf",
+      "type": "journal article",
+      "disposition": "Secondary social/market evidence; does not establish pilot collection baseline or statutory interpretation.",
+      "citationGroups": [
+        95
+      ]
+    },
+    {
+      "id": "GS11",
+      "url": "https://www.thevibes.com/articles/news/102735/regulator-revokes-license-of-bus-operator-involved-in-genting-highlands-accident",
+      "type": "news report",
+      "disposition": "Bus-operator enforcement story does not determine licensing/insurance for every parent lift.",
+      "citationGroups": [
+        104,
+        1342,
+        2957
+      ]
+    },
+    {
+      "id": "GS12",
+      "url": "https://helpdesk.apad.gov.my/help/article/land-public-transport-act-2010-act-715",
+      "type": "primary authority helpdesk",
+      "disposition": "Reference lead only; exact applicability to proposed carpool not independently determined.",
+      "citationGroups": [
+        104,
+        1342,
+        2957
+      ]
+    },
+    {
+      "id": "GS13",
+      "url": "https://www.bnm.gov.my/documents/20124/943361/PD_Merchant_Acquiring_Services.pdf",
+      "type": "primary regulator",
+      "disposition": "Direct PDF read; use P10/P11 with applicability limits.",
+      "citationGroups": [
+        104
+      ]
+    },
+    {
+      "id": "GS14",
+      "url": "https://docs.fly.io/about/pricing",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        523,
+        3474,
+        3586,
+        3594
+      ]
+    },
+    {
+      "id": "GS15",
+      "url": "https://teras.app/guides/ros-requirements-residents-associations-malaysia",
+      "type": "vendor guide/comparison",
+      "disposition": "Primary only for its own assertions; competitor pricing and legal summaries are not independently verified.",
+      "citationGroups": [
+        1279,
+        3070,
+        3082,
+        3274,
+        3286,
+        3426,
+        3436,
+        3461,
+        4008,
+        4092
+      ]
+    },
+    {
+      "id": "GS16",
+      "url": "https://hhq.com.my/posts/stranded-in-strata-how-unpaid-maintenance-fees-impact-tenants-under-the-strata-management-act-2013-sma/",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        1300,
+        2280
+      ]
+    },
+    {
+      "id": "GS17",
+      "url": "https://mahwengkwai.com/single-rate-maintenance-charges-management-corporations/",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        1300
+      ]
+    },
+    {
+      "id": "GS18",
+      "url": "https://lewischonggg.com/blog/strata-maintenance-charge-how-calculated/",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        1300,
+        2280
+      ]
+    },
+    {
+      "id": "GS19",
+      "url": "https://www.scribd.com/document/623100739/Au-Kean-Hoe-v-Persatuan-Penduduk-D-villa-Equestrian-2015-4-MLJ-204",
+      "type": "third-party user-uploaded legal document",
+      "disposition": "Possible judgment reproduction; provenance and full holding not independently verified.",
+      "citationGroups": [
+        1300,
+        2238,
+        2330,
+        3274
+      ]
+    },
+    {
+      "id": "GS20",
+      "url": "https://e-perundangan.pkns.gov.my/pdf/LIM%20KENG%20JIT%20LWN%20MBPJ.pdf",
+      "type": "government-hosted court document",
+      "disposition": "Potential primary judgment lead; no blanket fee-enforcement conclusion adopted from a short case summary.",
+      "citationGroups": [
+        2330,
+        3274
+      ]
+    },
+    {
+      "id": "GS21",
+      "url": "https://speedhome.com/blog/jmb-malaysia-strata-management-act/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        2330,
+        4008
+      ]
+    },
+    {
+      "id": "GS22",
+      "url": "https://www.legalthatworks.com/blog/pdpa-compliance-malaysia-2024-amendment-act",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        2561,
+        2793
+      ]
+    },
+    {
+      "id": "GS23",
+      "url": "https://malaysiapg.com.my/vs/stripe-malaysia-vs-toyyibpay/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        2689,
+        3082
+      ]
+    },
+    {
+      "id": "GS24",
+      "url": "https://main.billplz.com/",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        2689
+      ]
+    },
+    {
+      "id": "GS25",
+      "url": "https://www.timeteccloud.com/blog/how-jmbs-and-mcs-can-use-i-neighbour-to-handle-defaulters-effectively-without-overdoing-it/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        2784
+      ]
+    },
+    {
+      "id": "GS26",
+      "url": "https://www.cljlaw.com/files/bills/pdf/2012/MY_FS_BIL_2012_20.pdf",
+      "type": "historical bill hosted by legal publisher",
+      "disposition": "2012 bill is not proof of current consolidated 2026 Act. Replace with P06 and verify amendment.",
+      "citationGroups": [
+        2898
+      ]
+    },
+    {
+      "id": "GS27",
+      "url": "https://www.mediation.my/wp-content/uploads/Essential-Skills-in-Mediation-extract-English.pdf",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        2957
+      ]
+    },
+    {
+      "id": "GS28",
+      "url": "https://mediaplusdigital.com.my/whatsapp-business-api-in-malaysia/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3056
+      ]
+    },
+    {
+      "id": "GS29",
+      "url": "https://www.youtube.com/watch?v=ODETHGk919Y",
+      "type": "video source",
+      "disposition": "Not independently watched/transcribed; not relied on for current legal or pricing claims.",
+      "citationGroups": [
+        3070,
+        3082
+      ]
+    },
+    {
+      "id": "GS30",
+      "url": "https://main.billplz.com/pricing",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        3082
+      ]
+    },
+    {
+      "id": "GS31",
+      "url": "https://hhq.com.my/posts/gated-and-guarded-community-in-malaysia-the-legality-of-this-scheme-in-non-stratified-properties/",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        3274
+      ]
+    },
+    {
+      "id": "GS32",
+      "url": "https://hlplawyers.com/case-commentary-au-kean-hoe-v-persatuan-penduduk-dvilla-equestrian/",
+      "type": "legal/practitioner commentary",
+      "disposition": "Context lead; not a substitute for primary current legislation, complete judgments or activity-specific legal assessment.",
+      "citationGroups": [
+        3274
+      ]
+    },
+    {
+      "id": "GS33",
+      "url": "https://teras.app/compare/jagaapp",
+      "type": "vendor guide/comparison",
+      "disposition": "Primary only for its own assertions; competitor pricing and legal summaries are not independently verified.",
+      "citationGroups": [
+        3286,
+        3426,
+        3436,
+        3461
+      ]
+    },
+    {
+      "id": "GS34",
+      "url": "https://daulatlabs.com/guides/condo-visitor-management-apps-malaysia",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3286,
+        3461,
+        4092
+      ]
+    },
+    {
+      "id": "GS35",
+      "url": "https://www.i-neighbour.com/pricing",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        3286
+      ]
+    },
+    {
+      "id": "GS36",
+      "url": "https://www.jagasolution.com/jagaapp/billing",
+      "type": "provider own product marketing",
+      "disposition": "Potential primary product lead; current exact feature/package/quote not independently validated in this consolidation.",
+      "citationGroups": [
+        3436
+      ]
+    },
+    {
+      "id": "GS37",
+      "url": "https://jagasolution.com/",
+      "type": "provider own product marketing",
+      "disposition": "Potential primary product lead; current exact feature/package/quote not independently validated in this consolidation.",
+      "citationGroups": [
+        3436
+      ]
+    },
+    {
+      "id": "GS38",
+      "url": "https://dev.to/pavel-hostim/flyio-pricing-2026-what-changed-on-1-october-and-what-it-costs-in-europe-1pjl",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3474,
+        3586
+      ]
+    },
+    {
+      "id": "GS39",
+      "url": "https://fly.io/pricing/",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        3474,
+        3586
+      ]
+    },
+    {
+      "id": "GS40",
+      "url": "https://aws.amazon.com/lightsail/pricing/",
+      "type": "provider own product/pricing",
+      "disposition": "Direct current provider pages checked where material; use P08/P13/P14/P15, not third-party arithmetic or deployment claims.",
+      "citationGroups": [
+        3586,
+        3594
+      ]
+    },
+    {
+      "id": "GS41",
+      "url": "https://www.cloudzero.com/blog/amazon-lightsail-pricing/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3586
+      ]
+    },
+    {
+      "id": "GS42",
+      "url": "https://infratally.com/articles/digitalocean-managed-postgres-deep-dive/",
+      "type": "secondary commercial/blog/comparison",
+      "disposition": "Not independently revalidated or relied on to establish exact current law, competitor prices, vendor rates or capacity. Material claims replaced by primary evidence or marked unresolved.",
+      "citationGroups": [
+        3594
+      ]
+    },
+    {
+      "id": "GS43",
+      "url": "https://www.zitadelleag.com/news/malaysia-merchant-acquiring-license-bnm-guide",
+      "type": "commercial advisory commentary",
+      "disposition": "Do not adopt blanket privacy/payment registration conclusions; replace material basis with P07/P10/P11 and applicability review.",
+      "citationGroups": [
+        3804
+      ]
+    },
+    {
+      "id": "GS44",
+      "url": "https://globaladvisoryexperts.com/merchant-acquiring-license-malaysia/",
+      "type": "commercial advisory commentary",
+      "disposition": "Do not adopt blanket privacy/payment registration conclusions; replace material basis with P07/P10/P11 and applicability review.",
+      "citationGroups": [
+        3804
+      ]
+    }
+  ],
+  "primaryChecks": [
+    {
+      "id": "P01",
+      "title": "Spring Boot 3.3.13 announcement",
+      "url": "https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/",
+      "access": "direct page read",
+      "observedDate": "2026-10-22",
+      "observation": "3.3.13 marked the end of open-source support for Spring Boot 3.3.",
+      "limit": "Does not select a current target version or verify BAiTI upgrade compatibility."
+    },
+    {
+      "id": "P02",
+      "title": "PostgreSQL 16 row security",
+      "url": "https://www.postgresql.org/docs/16/ddl-rowsecurity.html",
+      "access": "direct read during independent review; carried forward",
+      "observedDate": "2026-10-22",
+      "observation": "FORCE applies to ordinary owners; integrity checks bypass RLS.",
+      "limit": "Local policies, role privileges and connection behavior still require PostgreSQL execution."
+    },
+    {
+      "id": "P03",
+      "title": "HikariDataSource upstream implementation",
+      "url": "https://github.com/brettwooldridge/HikariCP/blob/dev/src/main/java/com/zaxxer/hikari/HikariDataSource.java",
+      "access": "primary indexed source inspected",
+      "observedDate": "2026-10-22",
+      "observation": "Datasource exposes evictConnection(Connection), with semantics depending on connection state.",
+      "limit": "Development branch reference; verify API and wrapper behavior against BAiTI resolved version before implementation."
+    },
+    {
+      "id": "P04",
+      "title": "Hibernate immutable entity Javadoc",
+      "url": "https://docs.jboss.org/hibernate/orm/6.6/javadocs/org/hibernate/annotations/Immutable.html",
+      "access": "primary indexed documentation inspected",
+      "observedDate": "2026-10-22",
+      "observation": "Immutable entity modifications are ignored without an exception.",
+      "limit": "Does not establish installed-version validation or prevent every delete/API path."
+    },
+    {
+      "id": "P05",
+      "title": "KPDN electronic trade regulations 2024",
+      "url": "https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf",
+      "access": "direct official PDF text read; 11 pages",
+      "observedDate": "2026-10-22",
+      "observation": "Schedule public seller disclosures differ from regulation 8 operator records; internal records include identity/passport details and three-year retention. Regulation 4 addresses national-language disclosure.",
+      "limit": "Applicability depends on BAiTI actual service and role; not a legal opinion or exemption for classifieds."
+    },
+    {
+      "id": "P06",
+      "title": "Ministry Rukun Tetangga Act text",
+      "url": "https://www.perpaduan.gov.my/images/document/dasar-perpaduan/Akta_751_AKTA_RUKUN_TETANGGA.pdf",
+      "access": "direct official PDF text read; 20 pages",
+      "observedDate": "2026-10-22",
+      "observation": "Act number 751; section 18(2) in this text addresses SRS patrol groups of at least two.",
+      "limit": "Older unconsolidated text. A1789 amendment appears in secondary indexes, but current official amendment and commencement text were not independently obtained; do not rely on old numerical eligibility/tenure rules as current."
+    },
+    {
+      "id": "P07",
+      "title": "JPDP DPO registration manual",
+      "url": "https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2025/07/Manual_Pengguna_Pendaftaran_DPO_EN.pdf",
+      "access": "official indexed excerpt; direct URL returned 404",
+      "observedDate": "2026-10-22",
+      "observation": "Index identifies DPO circular 1/2025 and subject/processing-based criteria, not property-unit count.",
+      "limit": "Full current official text not directly accessible. Cross-border section 129 and incident obligations need accessible current material and activity-specific assessment."
+    },
+    {
+      "id": "P08",
+      "title": "Billplz own pricing",
+      "url": "https://main.billplz.com/pricing",
+      "access": "direct provider page read",
+      "observedDate": "2026-10-22",
+      "observation": "Published Basic/Standard annual and B2C FPX headline fees; QR and other rails have distinct products and terms.",
+      "limit": "Not a merchant-specific quote, confirmed tax treatment, guaranteed approval time or proof of ROS eligibility."
+    },
+    {
+      "id": "P09",
+      "title": "WhatsApp Business Platform pricing",
+      "url": "https://whatsappbusiness.com/products/platform-pricing/",
+      "access": "direct official page read",
+      "observedDate": "2026-10-22",
+      "observation": "Service messages and qualifying utility replies to users are free; billing depends on delivered category/market.",
+      "limit": "Exact Malaysia MYR rate not independently confirmed. Developer rate-card endpoint returned 429. Sender/provider-specific fees remain unquoted."
+    },
+    {
+      "id": "P10",
+      "title": "BNM application for approval and registration",
+      "url": "https://www.bnm.gov.my/application-for-approval-and-registration",
+      "access": "direct regulator page read",
+      "observedDate": "2026-10-22",
+      "observation": "Merchant acquiring registration assessment depends on proposed business model.",
+      "limit": "Does not classify BAiTI or authorize it to acquire merchants."
+    },
+    {
+      "id": "P11",
+      "title": "BNM Merchant Acquiring Services policy",
+      "url": "https://www.bnm.gov.my/documents/20124/943361/PD_Merchant_Acquiring_Services.pdf",
+      "access": "direct official PDF read; 69 pages",
+      "observedDate": "2026-10-22",
+      "observation": "Policy distinguishes registered acquirers, payment facilitators appointed by acquirers and gateway technology.",
+      "limit": "Funds-flow and contractual analysis still required; no blanket registration conclusion from the stakeholder draft."
+    },
+    {
+      "id": "P12",
+      "title": "W3C Service Workers specification",
+      "url": "https://www.w3.org/TR/service-workers/",
+      "access": "primary indexed specification inspected",
+      "observedDate": "2026-10-22",
+      "observation": "openWindow is subject to transient activation and other restrictions.",
+      "limit": "Does not guarantee native tel/SMS handling or a connected call on any device; requires real device testing."
+    },
+    {
+      "id": "P13",
+      "title": "iNeighbour own pricing",
+      "url": "https://www.i-neighbour.com/pricing",
+      "access": "direct provider page read",
+      "observedDate": "2026-10-22",
+      "observation": "RM500/650/800 displayed as a limited-time offer with product/package conditions.",
+      "limit": "Not a generic market minimum or proof all competing products require guardhouse hardware."
+    },
+    {
+      "id": "P14",
+      "title": "Fly own pricing",
+      "url": "https://docs.fly.io/about/pricing",
+      "access": "direct provider page read",
+      "observedDate": "2026-10-22",
+      "observation": "Managed Postgres starts at US$38 before additional resources; compute pricing varies by region and provisioned resources.",
+      "limit": "A US-region example is not a Singapore quote; no local JVM memory or Malaysian latency measurement."
+    },
+    {
+      "id": "P15",
+      "title": "AWS Lightsail own pricing",
+      "url": "https://aws.amazon.com/lightsail/pricing/",
+      "access": "direct page opened",
+      "observedDate": "2026-10-22",
+      "observation": "Provider publishes instance and database plans with distinct availability/resource terms.",
+      "limit": "No exact all-in Singapore architecture/HA/backup quote validated for BAiTI; Gemini US$27 topology remains unapproved."
+    },
+    {
+      "id": "P16",
+      "title": "Cloudflare R2 own pricing",
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "access": "direct page opened",
+      "observedDate": "2026-10-22",
+      "observation": "Storage and operations are priced separately with allowances.",
+      "limit": "Free-tier assumptions do not establish backup correctness, retention, restore time or whole-platform cost."
+    },
+    {
+      "id": "P17",
+      "title": "WhatsApp business messaging policy",
+      "url": "https://business.whatsapp.com/policy",
+      "access": "direct read during independent review; carried forward",
+      "observedDate": "2026-10-22",
+      "observation": "Permission, opt-out and policy-compliant templates matter; policies include appeal processes.",
+      "limit": "Not a guarantee of approval or a fixed template category for every reminder."
+    },
+    {
+      "id": "P18",
+      "title": "JPDP cross-border transfer guideline",
+      "url": "https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2025/08/GP_CBPDT_EN.pdf",
+      "access": "official indexed excerpts inspected; full direct text not obtained",
+      "observedDate": "2026-10-22",
+      "observation": "Guideline identifies section 129 and multiple possible transfer conditions.",
+      "limit": "Accessible current complete official text and BAiTI activity-specific assessment remain outstanding; do not infer that consent alone resolves all transfers."
+    }
+  ],
+  "localEvidence": [
+    {
+      "id": "L01",
+      "path": "INTAKE_BASELINE.json",
+      "description": "This task capture metadata and pre-consolidation hashes; not a runtime audit."
+    },
+    {
+      "id": "L02",
+      "path": "../CODEX_INDEPENDENT_RESEARCH.md",
+      "description": "Preserved independent Codex analysis and original file/source coverage; conclusions remain subject to this reconciliation."
+    },
+    {
+      "id": "L03",
+      "path": "../BAITI_SOURCE_APPENDIX.md",
+      "description": "Frozen original selected project text, rechecked against current unchanged application files and repository HEAD during this task."
+    },
+    {
+      "id": "L04",
+      "path": "../../../projects/baiti/docs/blueprint/08_ai_packets/PACKET_03_database_migrations.md",
+      "description": "Normative P03 migration, test and configuration DoD; local file path relative to consolidation."
+    },
+    {
+      "id": "L05",
+      "path": "../../../projects/baiti/docs/blueprint/08_ai_packets/PACKET_04_entities_repositories.md",
+      "description": "Normative P04 mapping, auditing, architecture and per-aggregate test DoD."
+    },
+    {
+      "id": "L06",
+      "path": "../STAKEHOLDER_DRAFT_AS_RECEIVED.txt",
+      "description": "User preliminary requirements, not approval of Gemini defaults."
+    },
+    {
+      "id": "L07",
+      "path": "OWNER_DECISIONS.json",
+      "description": "Three direct user clarifications in this task: landed RA, hybrid means RA plus commerce, budget undecided."
+    }
+  ]
+}

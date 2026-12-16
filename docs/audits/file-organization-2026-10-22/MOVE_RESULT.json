@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-22",
+  "moves": 82,
+  "movedAllOriginalFiles": true,
+  "archivedOriginalBytesPreserved": true,
+  "note": "Files renamed successfully; an empty read-only meeting directory required native PowerShell -Force removal. No recursive delete was used."
+}

@@ -1,5 +1,21 @@
 # Docs vs Code Alignment Matrix
 
+## Scoped P19 liability review — 9 December 2026
+
+Source inspection at `igumi` / `ab027a0`. This was a design pass, not a test
+run. The P00–P17 implementation remains the baseline; the P19 proposal has no
+code or migration.
+
+| Topic | Current observation | Classification / action |
+|---|---|---|
+| Household identity | `residents` mixes occupancy, ownership and portal identity; `user_id` is nullable | P19 proposes separate `billing_parties`, `unit_ownerships` and `residency_verifications`. Blueprint change required. |
+| Billing liability | Bills belong to a unit and carry no payer, period or enrollment | PROPOSAL. P19 adds an effective-dated enrollment and an immutable bill snapshot. |
+| Bill correction | Cancellation only checks `UNPAID`; partial payments do not block it; no replacement link | POSSIBLE DEFECT. P19 blocks cancellation with payments/credits and adds cancel/replace plus a credit ledger. |
+| Payer access | Own-scope reads use the caller's active unit | POSSIBLE DEFECT. P19 scopes by liable party and keeps a tested legacy fallback. |
+| Payment party | `payments.resident_id` is `NOT NULL` | SCHEMA GAP. The consolidated ERD already flags the future payer change; P19 implements it. |
+| Money contract | Request fields are OpenAPI numbers; responses are strings; the form uses `Number(...)` | CONTRACT DEFECT. P19 changes requests to exact strings. |
+| P18 release | Local artifacts and hosted CI exist; container boot, staging, branch protection and observed backups remain open | Unchanged by this design pass. |
+
 ## Scoped People review — 22 November 2026
 
 FR-RBAC-05 account creation, role assignment and deactivation have application

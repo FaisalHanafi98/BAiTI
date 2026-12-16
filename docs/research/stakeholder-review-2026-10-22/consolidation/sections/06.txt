@@ -1,0 +1,345 @@
+6. Proposed Product, Domain, Data, and Architecture Design
+6.1 Five-Plane Identity, Residency, Membership, and Access Model
+
+A foundational flaw in the preliminary stakeholder draft is collapsing user authentication, physical residency, RA membership, and fee liability into a single four-tier hierarchy (Super Admin, RA Admin, Verified Resident, Unverified Resident). In a real Malaysian neighborhood, an RA Committee Treasurer (Bendahari) is simultaneously a resident living at No. 12, Jalan Melawati 3 who owes monthly dues, needs to pre-order food from a neighbor, and needs to trigger SOS in an emergency (C14). Furthermore, a verified homeowner living on the street may legally decline to join the RA or pay voluntary security fees (Au Kean Hoe / Lim Keng Jit), or an absentee landlord (OWNER) may pay the RA fee while their renter (TENANT) occupies the house and uses the SOS button (C14, ST03, ST05).   
+
+To model this cleanly without breaking V1–V28, BAiTI must enforce its three-layer tenant isolation perimeter while separating identity and access across five orthogonal domain planes, as detailed in the structural mapping table below.   
+
+Architectural Perimeter / Domain Plane	Core Tables & Discriminators	State Machine / Enforcement Rule	Capabilities Unlocked or Triggered
+Three-Layer Tenant Isolation Perimeter	
+
+Layer 1: Signed JWT tenantId vs X-Tenant-Slug / subdomain.
+
+
+
+
+Layer 2: Hibernate 6 @TenantId on TenantAwareBaseEntity.
+
+
+
+
+Layer 3: PostgreSQL FORCE ROW LEVEL SECURITY (baiti_app with NOBYPASSRLS) comparing tenant_id to NULLIF(current_setting('app.current_tenant', true), '')::uuid.
+
+	
+
+Mismatch at Layer 1 returns 401; foreign-tenant UUID lookup returns neutral 404 (0 rows); unset or empty GUC fails closed (0 rows).
+
+	
+
+Guarantees zero cross-community data leakage across all five functional planes below.
+
+
+Plane 1: Software Tenant & Community Profile	
+
+tenants (id, slug, community_type: RA_LANDED | GUARDED_LANDED | STRATA_JMB_MC, has_guardhouse, enabled_modules JSONB, subscription_status).
+
+	
+
+SuperAdmin provisions atomically via @UsesPrivilegedDataSource (I-9); SUSPENDED blocks tenant authentication (FR-TEN-06).
+
+	
+
+Adapts UI labels (Jalan / No. Rumah vs Block / Unit), toggles /gate surface (C16), and gates optional modules (marketplace, sos, patrol).
+
+
+Plane 2: Portal Principal & Multi-Role RBAC	
+
+users, users_roles (pivot replacing single role_id per ASM-5), roles, permissions, roles_permissions (RolePermission.java).
+
+	
+
+Method-level @PreAuthorize("hasAuthority('...')") + service-layer ResidentScopeGuard for *_OWN predicates.
+
+	
+
+Allows an RA Committee (AJK) member to hold both RESIDENT (/home personal view) and COMMITTEE_ADMIN (/console management view) under a single login (ST02, C14).
+
+
+Plane 3: Physical Property Lot / Unit	
+
+blocks (block_kind: BUILDING_BLOCK | STREET_LORONG | PHASE_ZONE), units (unit_no, street_address, postcode, latitude, longitude, status).
+
+	
+
+UNIQUE (tenant_id, block_id, unit_no) prevents duplicate lots; delete restricted while residents or units exist (FR-PROP-03).
+
+	
+
+Provides the physical address for billing/verification and the static spatial coordinates (latitude/longitude) for ST08 SOS proximity without mobile device tracking.
+
+
+Plane 4: Residency & Address Verification	
+
+residents (resident_type: OWNER | TENANT, status: ACTIVE | MOVED_OUT, verification_status: UNVERIFIED $\rightarr PENDING_REVIEW $\rightarr VERIFIED | REJECTED ` $\rightar REVOKED).
+
+	
+
+UNVERIFIED / PENDING_REVIEW sees only PUBLIC_UNVERIFIED announcements (ST04, C13). Live DB check on mutations prevents 15-min JWT revocation lag (C24).
+
+	
+
+VERIFIED status unlocks full community announcements (ALL/OWNERS/TENANTS), Transparency Summary (ST07), SOS trigger (ST08), and Marketplace (ST10–ST12).
+
+
+Plane 5: Association Membership & Fee Liability	
+
+residents.fee_enrollment_status (MANDATORY_STATUTORY for Strata; ACTIVE_MEMBER | VOLUNTARY_CONTRIBUTOR | OPTED_OUT_NON_MEMBER | EXEMPT for Landed RA).
+
+	
+
+Decouples physical occupancy (Plane 4) from contractual/statutory fee liability (Plane 5) in compliance with Au Kean Hoe and SMA 2013.
+
+	
+
+Triggers MonthlyBillingJob auto-invoicing on the 1st of the month (ST05) and opt-in WhatsApp Utility arrears reminders (ST06) strictly for enrolled payers.
+
+  
+
+Separating these five planes resolves every role, property, and verification contradiction in the briefing (C13, C14, C15, and C24). In Plane 1, each registered neighborhood (taman) or condominium is isolated as one row in tenants, while community_type, has_guardhouse, and enabled_modules allow the backend and React shell to adapt terminology and active surfaces dynamically (ST01, C15, C16). In Plane 2, activating the ASM-5 escape path (04_DATABASE_DESIGN.md §4.2) via a users_roles join table allows an elected volunteer committee member to hold the base Resident role alongside RA_Committee_Admin or RA_Safety_AJK under one account (ST02, C14), using the surface switcher in FRONTEND_FOUNDATION_v1.md §4.2 to toggle between /home and /console. In Plane 3, landed streets (Jalan/Lorong) map to blocks and individual houses map to units, augmented with static latitude and longitude (NUMERIC(9,6)) to anchor spatial features without tracking personal phones.   
+
+In Plane 4, the residency verification lifecycle (UNVERIFIED 
+→
+→ PENDING_REVIEW 
+→
+→ VERIFIED | REJECTED 
+→
+→ REVOKED) governs trust boundaries (ST02, ST03, ST04). While UNVERIFIED and PENDING_REVIEW users can authenticate and query GET /api/announcements/public (ST04), all sensitive endpoints (POST /api/sos/alerts, POST /api/marketplace/listings, GET /api/finance/transparency-summary, and GET /api/bills/my) invoke ResidentScopeGuard.requireVerifiedResident(userId) against the database (or a 60-second tenant-scoped cache invalidated on status change), neutralizing the 15-minute JWT claim lag (C24). Furthermore, to honor the PDPA Retention and Security Principles, once an RA Admin (who must not reside in the same unit) marks a residency request VERIFIED, the uploaded utility bill proof in StorageService is automatically purged after 7 days, retaining only the immutable audit metadata (verified_by, verified_at, and document type). Finally, Plane 5 tracks fee_enrollment_status independently of verification: in a STRATA_JMB_MC tenant, every parcel is MANDATORY_STATUTORY (OWNER liable) per SMA 2013 Section 25, whereas in an RA_LANDED tenant, only units in ACTIVE_MEMBER or VOLUNTARY_CONTRIBUTOR status are billed by MonthlyBillingJob (ST05), respecting the voluntary legal nature of Malaysian RAs under the Societies Act 1966.   
+
+6.2 Billing, Exact Money, Gateway Webhooks, Refunds, and Transparency Ledger
+
+To reconcile manual v1.0 finance (P10) with automated monthly invoicing (ST05), gateway fees (ST16), compensating reversals (C12), and financial transparency (ST07, C18), the financial domain must enforce strict end-to-end invariants. First, regarding Exact-Money Serialization (D-F2 and FR-FIN-06), all monetary columns use PostgreSQL NUMERIC(12,2) and Java BigDecimal with RoundingMode.HALF_UP. Configuring a global Jackson serializer or @JsonFormat(shape = JsonFormat.Shape.STRING) on all DTO BigDecimal fields forces JSON serialization as exact decimal strings (such as "50.00"), ensuring that openapi-typescript generates string in types.gen.ts and preventing JavaScript IEEE 754 floating-point rounding defects (FRONTEND_FOUNDATION_v1.md §12.3).   
+
+Second, Idempotent Scheduled Invoicing (ST05) is executed by MonthlyBillingJob on the 1st of each month at 00:05 Asia/Kuala_Lumpur (16:05 UTC on the final day of the prior month). Following the scheduler tenancy pattern in PACKET_17, the job iterates active tenants, sets TenantContext per tenant (I-8), and inserts bills rows only for units with an active fee enrollment using billing_month = LocalDate.now(ZoneId.of("Asia/Kuala_Lumpur")).withDayOfMonth(1). Because V14__bills.sql enforces CONSTRAINT uq_bills_unit_month_type UNIQUE (tenant_id, unit_id, billing_month, bill_type), re-running the job after a crash or container restart is completely idempotent and cannot generate duplicate invoices.   
+
+Third, Bill State Transitions, Gateway Intents, and Webhook Idempotency (ST05, ST16) extend the baseline UNPAID, OVERDUE, PAID, and CANCELLED lifecycle by adding a DISPUTED state that pauses automated WhatsApp arrears reminders while the AJK reviews a billing query. When a Verified Resident initiates an online payment via FPX or DuitNow QR, BAiTI creates a payment_intents row (status = PENDING, bill_amount = 50.00, gateway_fee_amount = 1.25, total_charge_amount = 51.25, idempotency_key = UUID) and calls the tenant's configured Billplz or toyyibPay Collection API. When the payment gateway posts a signed webhook callback (POST /api/webhooks/payments/{provider}), BAiTI verifies the cryptographic HMAC signature (such as Billplz's X-Signature), resolves the tenant from the intent, opens a @Transactional boundary, locks the target bills row with SELECT ... FOR UPDATE, verifies that provider_txn_id has not already been processed via a unique constraint UNIQUE (tenant_id, provider, provider_txn_id), inserts an immutable payments row for amount_paid = 50.00 (recording gateway_fee_paid = 1.25 separately so bill principal arithmetic remains exact), transitions bills.status to PAID, and writes a transactional_outbox event for receipt delivery.   
+
+Fourth, to support Compensating Adjustments and Reversals (C12) under V15__payments.sql (CHECK (amount_paid > 0)) and V28__enable_rls.sql (REVOKE UPDATE, DELETE ON payments FROM baiti_app), erroneous manual payment entries or gateway chargebacks are recorded in an append-only payment_adjustments table (id, tenant_id, payment_id, bill_id, adjustment_type in ('REVERSAL', 'REFUND', 'CREDIT_NOTE'), amount NUMERIC(12,2) CHECK (amount > 0), reason TEXT NOT NULL, and approved_by UUID NOT NULL REFERENCES users(id)). The net settled balance of a bill is computed inside the SELECT ... FOR UPDATE transaction lock as:   
+
+Net Paid
+=
+∑
+payments.amount_paid
+−
+∑
+payment_adjustments.amount
+Net Paid=∑payments.amount_paid−∑payment_adjustments.amount
+
+If a recorded reversal causes 
+Net Paid
+<
+bill.amount
+Net Paid<bill.amount, the service atomically transitions bills.status from PAID back to UNPAID or OVERDUE within the same transaction.   
+
+Fifth, the Redacted Transparency Ledger (ST07, C18) provides real-time financial visibility without violating the PDPA or relying on brittle bank screen-scraping. Forward migration V29 introduces community_funds (such as Tabung Keselamatan and Tabung Penyelenggaraan) and fund_expenses (category, vendor_display_name, description, amount, expense_date, redacted_receipt_key, recorded_by, and approved_by enforcing a database check approved_by <> recorded_by). The Resident Transparency endpoint (GET /api/finance/transparency-summary) calculates the live fund position as:   
+
+Current Fund Balance
+=
+Opening Audited Balance
++
+∑
+Net Payments Collected
+−
+∑
+Approved Fund Expenses
+Current Fund Balance=Opening Audited Balance+∑Net Payments Collected−∑Approved Fund Expenses
+
+Verified Residents view aggregate monthly collection progress (for example, 142 of 180 enrolled households paid for October 2026, or 78.89%), expense breakdowns by category, and dual-approved vendor receipts whose personal bank account and NRIC numbers have been redacted prior to upload, while never exposing individual neighbor arrears lists (C18).   
+
+6.3 SOS Panic Broadcast Operational Boundaries (ST08)
+
+A neighborhood panic button carries critical life-safety expectations: if a resident experiencing a break-in or medical emergency triggers SOS and the alert fails silently, both the committee and the platform face severe scrutiny. Conversely, continuously tracking every resident's smartphone GPS in the background is technically infeasible in a web SPA, drains battery in mobile wrappers, and constitutes high-risk systematic surveillance under the Personal Data Protection (Amendment) Act 2024.   
+
+BAiTI resolves this tension through six operational boundaries. First, Proximity Selection Uses Static Lot Coordinates and Opt-In Responders: proximity is calculated using the triggering resident's verified unit coordinates (units.latitude, units.longitude) against other units in the same tenant_id via the Haversine distance formula in PostgreSQL, dispatching alerts exclusively to active members of the community's Safety_AJK role and up to the 10 nearest Verified Residents who have explicitly toggled sos_responder_opt_in = true (excluding the triggering unit) within a configurable 500-meter radius. Second, the UI enforces a Mandatory "Call 999 First" Interstitial and 5-Second Hold: triggering SOS requires a 5-second continuous press paired with an emergency category (BREAK_IN, FIRE, MEDICAL, SUSPICIOUS_ACTIVITY, or TEST_DRILL), immediately surfacing a prominent one-tap tel:999 (MERS 999 Emergency Services) button with the explicit Malay/English warning that neighborhood alerts do not replace police or ambulance dispatch.   
+
+Third, an Acknowledgement and Escalation State Machine tracks each alert in sos_incidents (ACTIVE 
+→
+→ ACKNOWLEDGED 
+→
+→ RESOLVED | FALSE_ALARM) and dispatches notifications via transactional_outbox to Web Push and high-priority WhatsApp/SMS channels; when any responder taps "Responding" (POST /api/sos/incidents/{id}/acknowledge), the victim's screen updates live with the responder count. Fourth, for Stale or Offline Behavior, if the resident's device has no network connectivity when pressing SOS, the PWA ServiceWorker immediately invokes the native tel:999 dialer and a pre-addressed SMS to the Safety AJK hotline rather than silently queueing an emergency request offline. Fifth, Test Mode and Anti-Abuse Cooldowns allow residents to test the interface via TEST_DRILL (which sends a self-notification without paging neighbors) while rate-limiting real alerts to one active incident per unit with a 10-minute cooldown after a FALSE_ALARM and granting AJK admins a RESIDENT_SOS_SUSPENDED revocation control. Sixth, a Measurable Pilot Gate keeps enabled_modules.sos = false until at least 80% of registered units have verified coordinates, at least 2 Safety AJK members and 15 Verified Residents have opted in as responders, and an AJK-supervised live drill achieves notification delivery in under 10 seconds with at least 3 responder acknowledgements within 120 seconds.   
+
+6.4 Volunteer Patrol Checkpoints (ST09), Micro-Marketplace (ST10–ST12, ST14), Carpool (ST13), and Monetization (ST15–ST18)
+
+Each of the remaining community and commercial modules is bounded to deliver immediate pilot utility without incurring statutory or operational liabilities. For QR Patrol Checkpoints (ST09), each lamp-post checkpoint stores a checkpoint_id, location_label, latitude, longitude, and a cryptographic secret_salt in patrol_checkpoints. The weather-resistant QR sticker encodes /patrol/scan?cp={id}&sig={HMAC}. To defeat static QR photo spoofing—where a patroller photographs a lamp-post QR code once and scans the photo from home—POST /api/patrols/scans requires an active patrol_shifts session with at least two checked-in patrollers (complying with Rukun Tetangga Act 2012 Section 18(2)) and browser geolocation coordinates whose Haversine distance to the lamp post is 
+≤
+50
+ m
+≤50 m (with reported GPS accuracy 
+≤
+35
+ m
+≤35 m). If a patroller encounters a mobile dead-zone, the PWA caches the signed scan payload, GPS fix, and device timestamp in IndexedDB (flagged synced_from_offline = true) for upload within 30 minutes.   
+
+For Zero-Courier Pickup and Home-Cooked Food Pre-Orders (ST10, ST11), marketplace listings are strictly isolated to tenant_id. Sellers publishing in the FOOD category must input their Ministry of Health (MOH) Kursus Pengendali Makanan certificate number and anti-typhoid vaccination expiry date (Food Hygiene Regulations 2009 Regulations 30 and 31), alongside full name, phone, and address disclosures required by CPETTR 2024. To protect seller privacy during casual browsing, listing cards display only the street name (such as Jalan Melawati 5), revealing the exact house number for SELLER_PORCH pickup only after the seller confirms an order; in guardless communities (has_guardhouse = false), the UI hides GUARD_POST pickup and offers SELLER_PORCH or designated COMMUNITY_HUB locations (C16). Pre-order windows enforce order_cutoff_at timestamps and atomic SQL inventory decrement (UPDATE preorder_windows SET reserved_qty = reserved_qty + :qty WHERE id = :id AND reserved_qty + :qty <= max_qty) so concurrent neighbor orders never oversell home-cooked stock.   
+
+For Neighbor Vouching (ST14) and the Local Service Directory (ST12), open-text 1-to-5 star public reviews between next-door neighbors are rejected because they catalyze neighborhood feuds, committee mediation burnout, and defamation claims under the Defamation Act 1957. Instead, ST14 is implemented as structured positive endorsement badges (HIGH_QUALITY, ON_TIME_PICKUP, CLEAN_PACKAGING, HELPFUL_SERVICE), restricted to one vouch per (voucher_unit_id, target_listing_id) from a Verified Resident in a different unit (voucher_unit_id <> seller_unit_id) who holds a completed order, while negative issues route privately to the seller and AJK via a dispute ticket. Similarly, for the School Carpool Introduction Bulletin (ST13), because matching children or charging fares triggers licensing under the Land Public Transport Act 2010 (Act 715) and severe child-safeguarding risks, the schema (carpool_interest_posts) physically prohibits storing child names, ages, genders, photos, or school class numbers, allowing Verified Resident parents to post only their own contact link, target school name, and morning/afternoon commute session under a mandatory non-commercial mutual-assistance declaration.   
+
+6.5 Forward-Compatible Schema Additions (V29+ Concept) and API Examples
+
+To preserve applied Flyway history (CON-5, RR-10), V1–V28 (including the working-tree fix to V18__complaint_updates.sql) are never destructively altered. All bug fixes (C04–C14, C23) and new RA and Marketplace capabilities are introduced via forward migrations starting at V29.   
+
+SQL
+-- Conceptual Forward Migration V29: Reconcile RLS/Schema Defects & Add Dual-Profile RA Capabilities
+-- 1. Fix C05: Allow owner (baiti_migrator) on privileged admin datasource to manage global tables
+-- while keeping non-owner baiti_app (NOBYPASSRLS) strictly bound by ENABLE ROW LEVEL SECURITY.
+ALTER TABLE tenants NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE super_admins NO FORCE ROW LEVEL SECURITY;
+
+-- 2. Fix C06: Safe UUID helper that handles both NULL and empty string '' after connection RESET
+CREATE OR REPLACE FUNCTION app_current_tenant_id() RETURNS UUID
+LANGUAGE sql STABLE AS $$
+    SELECT NULLIF(current_setting('app.current_tenant', true), '')::uuid;
+$$;
+
+-- 3. Fix C23: Global audit log for SuperAdmin & unscoped authentication events
+CREATE TABLE platform_activity_logs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    super_admin_id UUID NULL REFERENCES super_admins(id) ON DELETE SET NULL,
+    target_tenant_id UUID NULL REFERENCES tenants(id) ON DELETE SET NULL,
+    action TEXT NOT NULL,
+    detail JSONB NULL,
+    ip_address TEXT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE platform_activity_logs ENABLE ROW LEVEL SECURITY;
+-- No policy for baiti_app (deny-all default); baiti_migrator (owner) writes/reads via privileged datasource.
+
+-- 4. Extend tenants & property for Dual-Profile (RA Landed vs Strata) (C15, C16, ST01, ST15)
+ALTER TABLE tenants
+    ADD COLUMN community_type TEXT NOT NULL DEFAULT 'STRATA_JMB_MC'
+        CHECK (community_type IN ('RA_LANDED', 'GUARDED_LANDED', 'STRATA_JMB_MC')),
+    ADD COLUMN has_guardhouse BOOLEAN NOT NULL DEFAULT true,
+    ADD COLUMN enabled_modules JSONB NOT NULL DEFAULT '{"billing":true,"complaints":true,"marketplace":false,"sos":false,"patrol":false}'::jsonb,
+    ADD COLUMN subscription_plan TEXT NOT NULL DEFAULT 'PILOT_RA',
+    ADD COLUMN subscription_status TEXT NOT NULL DEFAULT 'ACTIVE'
+        CHECK (subscription_status IN ('TRIAL', 'ACTIVE', 'PAST_DUE', 'SUSPENDED'));
+
+ALTER TABLE blocks
+    ADD COLUMN block_kind TEXT NOT NULL DEFAULT 'BUILDING_BLOCK'
+        CHECK (block_kind IN ('BUILDING_BLOCK', 'STREET_LORONG', 'PHASE_ZONE'));
+
+ALTER TABLE units
+    ADD COLUMN street_address TEXT NULL,
+    ADD COLUMN postcode TEXT NULL,
+    ADD COLUMN latitude NUMERIC(9,6) NULL CHECK (latitude BETWEEN -90 AND 90),
+    ADD COLUMN longitude NUMERIC(9,6) NULL CHECK (longitude BETWEEN -180 AND 180);
+
+-- 5. Fix C14, ST02, ST03, ST05: Residency Verification & Voluntary RA Fee Enrollment
+ALTER TABLE residents
+    ADD COLUMN verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED'
+        CHECK (verification_status IN ('UNVERIFIED', 'PENDING_REVIEW', 'VERIFIED', 'REJECTED', 'REVOKED')),
+    ADD COLUMN verified_by UUID NULL REFERENCES users(id) ON DELETE SET NULL,
+    ADD COLUMN verified_at TIMESTAMPTZ NULL,
+    ADD COLUMN fee_enrollment_status TEXT NOT NULL DEFAULT 'OPTED_OUT_NON_MEMBER'
+        CHECK (fee_enrollment_status IN ('MANDATORY_STATUTORY', 'ACTIVE_MEMBER', 'VOLUNTARY_CONTRIBUTOR', 'OPTED_OUT_NON_MEMBER', 'EXEMPT')),
+    ADD COLUMN sos_responder_opt_in BOOLEAN NOT NULL DEFAULT false,
+    ADD COLUMN whatsapp_opt_in BOOLEAN NOT NULL DEFAULT false;
+
+-- 6. Fix C13 & ST04: Add PUBLIC_UNVERIFIED audience to announcements
+ALTER TABLE announcements DROP CONSTRAINT IF EXISTS announcements_target_audience_check;
+ALTER TABLE announcements ADD CONSTRAINT announcements_target_audience_check
+    CHECK (target_audience IN ('PUBLIC_UNVERIFIED', 'ALL', 'OWNERS', 'TENANTS'));
+
+-- 7. Fix C12 & ST05/ST16: Payment Adjustments (Reversals/Refunds) & Gateway Payment Intents
+CREATE TABLE payment_adjustments (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE RESTRICT,
+    bill_id UUID NOT NULL REFERENCES bills(id) ON DELETE RESTRICT,
+    payment_id UUID NOT NULL REFERENCES payments(id) ON DELETE RESTRICT,
+    adjustment_type TEXT NOT NULL CHECK (adjustment_type IN ('REVERSAL', 'REFUND', 'CREDIT_NOTE')),
+    amount NUMERIC(12,2) NOT NULL CHECK (amount > 0),
+    reason TEXT NOT NULL,
+    approved_by UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    created_by UUID NULL,
+    updated_by UUID NULL
+);
+ALTER TABLE payment_adjustments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payment_adjustments FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON payment_adjustments
+    USING (tenant_id = app_current_tenant_id())
+    WITH CHECK (tenant_id = app_current_tenant_id());
+REVOKE UPDATE, DELETE ON payment_adjustments FROM baiti_app;
+
+-- 8. Fix C18 & ST07: Transparency Ledger (Community Funds & Approved Redacted Expenses)
+CREATE TABLE community_funds (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE RESTRICT,
+    name TEXT NOT NULL,
+    opening_balance NUMERIC(12,2) NOT NULL DEFAULT 0.00,
+    opening_balance_date DATE NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT uq_community_funds_name UNIQUE (tenant_id, name)
+);
+ALTER TABLE community_funds ENABLE ROW LEVEL SECURITY;
+ALTER TABLE community_funds FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON community_funds
+    USING (tenant_id = app_current_tenant_id())
+    WITH CHECK (tenant_id = app_current_tenant_id());
+
+CREATE TABLE fund_expenses (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE RESTRICT,
+    fund_id UUID NOT NULL REFERENCES community_funds(id) ON DELETE RESTRICT,
+    category TEXT NOT NULL,
+    vendor_display_name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    amount NUMERIC(12,2) NOT NULL CHECK (amount > 0),
+    expense_date DATE NOT NULL,
+    redacted_receipt_key TEXT NOT NULL,
+    recorded_by UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    approved_by UUID NULL REFERENCES users(id) ON DELETE RESTRICT,
+    status TEXT NOT NULL DEFAULT 'PENDING_APPROVAL'
+        CHECK (status IN ('PENDING_APPROVAL', 'APPROVED', 'VOIDED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT chk_dual_control_expense CHECK (approved_by IS NULL OR approved_by <> recorded_by)
+);
+ALTER TABLE fund_expenses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE fund_expenses FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON fund_expenses
+    USING (tenant_id = app_current_tenant_id())
+    WITH CHECK (tenant_id = app_current_tenant_id());
+
+Concrete API Contract Example (Exact-Money Strings & Redacted Projections)
+
+The following JSON payload illustrates the GET /api/finance/transparency-summary response returned to a Verified Resident (ST07), demonstrating exact-money string serialization (D-F2), aggregate collection reporting, and dual-approved redacted expense records:   
+
+JSON
+{
+  "communityName": "Persatuan Penduduk Taman Melawati Fasa 3",
+  "asOfTimestamp": "2026-10-22T08:30:00Z",
+  "currency": "MYR",
+  "funds": [
+    {
+      "fundId": "7f9c2a10-4b22-41e8-9a11-0242ac120002",
+      "name": "Tabung Keselamatan & Kebajikan RA",
+      "openingBalance": "12500.00",
+      "openingBalanceDate": "2026-01-01",
+      "totalCollectedYtd": "48250.00",
+      "totalApprovedExpensesYtd": "41800.00",
+      "currentAvailableBalance": "18950.00"
+    }
+  ],
+  "currentMonthCollection": {
+    "billingMonth": "2026-10-01",
+    "enrolledHouseholds": 180,
+    "paidHouseholds": 142,
+    "collectionRatePercent": "78.89"
+  },
+  "recentApprovedExpenses": [
+    {
+      "expenseId": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+      "expenseDate": "2026-10-05",
+      "category": "LANDSCAPING_AND_CLEANING",
+      "vendorDisplayName": "Syarikat Pembersihan Hijau Sdn Bhd",
+      "description": "Potong rumput padang permainan & penyelenggaraan lampu solar lorong",
+      "amount": "1200.00",
+      "redactedReceiptDownloadUrl": "/api/finance/expenses/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d/receipt",
+      "recordedByRole": "Bendahari (Treasurer)",
+      "approvedByRole": "Pengerusi (Chairman)"
+    }
+  ]
+}
+

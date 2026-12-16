@@ -1,15 +1,18 @@
-# AI Context Archive — MyComunity
+# BAiTI — current context and session history
 
 > **Created**: 2026-05-10
-> **Project**: MyComunity (condominium/community management SaaS)
-> **Working Directory**: `C:\Users\User1\Desktop\Career\Development\Anep's Project` (rename pending)
-> **Archive Version**: 1.0.0
+> **Project**: BAiTI — first pilot is a landed RA
+> **Working Directory**: `projects/baiti` in the Development workspace
+> **Navigation Updated**: 22 October 2026
 
 ---
 
 ## Purpose
 
-This archive is the AI-readable memory system for the MyComunity project. It enables any AI coding agent — Claude Code, Codex, OpenCode, or generic — to resume development from a verified, evidence-based state without relying on stale assumptions from previous sessions.
+This folder holds current navigation and dated session evidence. Superseded
+pre-code snapshots live under [archive](../../archive/README.md). Use the
+[documentation index](../README.md) to find current authorities; historical
+files do not override the blueprint or actual execution evidence.
 
 ---
 
@@ -23,9 +26,9 @@ Read in this order:
 2. `docs/ai-context/README.md` (this file)
 3. `docs/ai-context/00_PROJECT_SOURCE_OF_TRUTH.md`
 4. `docs/ai-context/01_CURRENT_STATUS.md`
-5. `docs/ai-context/08_DOC_ALIGNMENT/deviation_register.md`
-6. `docs/ai-context/03_BUG_HISTORY/unresolved_bugs.md`
-7. `docs/ai-context/03_BUG_HISTORY/failed_attempts.md`
+5. `docs/blueprint/04_DATABASE_DESIGN.md` section 9 (schema deviation register), then `docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md` (current alignment)
+6. `docs/ai-context/03_BUG_HISTORY/README.md`
+7. `docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md` (current F0 work order)
 8. Latest file under `docs/ai-context/02_SESSION_HISTORY/`
 9. Then: `git status`, `git branch`, modified/untracked files
 10. Then: verify against current repository evidence

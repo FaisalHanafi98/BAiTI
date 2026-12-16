@@ -1,0 +1,233 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Actor register covers required fields and has valid requirement links",
+      "passed": true,
+      "details": {
+        "actors": 26,
+        "fields": 16
+      }
+    },
+    {
+      "name": "Functional requirements are complete and traced to actors/objectives",
+      "passed": true,
+      "details": {
+        "requirements": 26,
+        "fields": 19
+      }
+    },
+    {
+      "name": "NFRs trace acceptance to actors, components and work",
+      "passed": true,
+      "details": {
+        "qualities": 12
+      }
+    },
+    {
+      "name": "All work package references appear in the owning plan",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Every original stakeholder requirement and Anep diagram is accounted for",
+      "passed": true,
+      "details": {
+        "stakeholderRequirements": 19,
+        "anepSources": 4
+      }
+    },
+    {
+      "name": "Master prompt preserved exactly with incomplete-tail limit recorded",
+      "passed": true,
+      "details": {
+        "bytes": 20489,
+        "sha256": "a1eb8bb134949d0488414110b12d1fc0bd8e3b2e9945328bf04003b5d05cae4d"
+      }
+    },
+    {
+      "name": "Anep/application/SQL/infra/blueprint originals unchanged",
+      "passed": true,
+      "details": {
+        "protectedFiles": 132,
+        "changed": []
+      }
+    },
+    {
+      "name": "Model has PKs, tenant scope and valid declared FK targets",
+      "passed": true,
+      "details": {
+        "tables": 67,
+        "invalid": []
+      }
+    },
+    {
+      "name": "All 26 authored relations are covered without making later tables mandatory",
+      "passed": true,
+      "details": {
+        "authored": 26,
+        "proposedLogicalEntities": 41,
+        "views": 8
+      }
+    },
+    {
+      "name": "Every detailed sheet has rendered and editable assets",
+      "passed": true,
+      "details": {
+        "missingAssets": []
+      }
+    },
+    {
+      "name": "Active plan/diagram local links resolve",
+      "passed": true,
+      "details": {
+        "links": 115,
+        "broken": []
+      }
+    },
+    {
+      "name": "HEAD unchanged; no commit generated",
+      "passed": true,
+      "details": {
+        "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+      }
+    },
+    {
+      "name": "Offline viewer switches sheets, zooms and exposes correct downloads",
+      "passed": true,
+      "details": {
+        "executed": true,
+        "browser": "chrome.exe",
+        "offline": true,
+        "pageErrors": [],
+        "remoteRequests": [],
+        "selectedSheet": "02-billing-collections",
+        "expectedNodes": 12,
+        "actualNodes": 12,
+        "zoomIncreased": true,
+        "download": "02-billing-collections.svg",
+        "allSheets": [
+          {
+            "id": "01-identity-property",
+            "expected": 13,
+            "actual": 13
+          },
+          {
+            "id": "02-billing-collections",
+            "expected": 12,
+            "actual": 12
+          },
+          {
+            "id": "03-funds-corrections",
+            "expected": 13,
+            "actual": 13
+          },
+          {
+            "id": "04-community-operations",
+            "expected": 11,
+            "actual": 11
+          },
+          {
+            "id": "05-comms-audit",
+            "expected": 12,
+            "actual": 12
+          },
+          {
+            "id": "06-marketplace",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "id": "07-safety-patrol",
+            "expected": 10,
+            "actual": 10
+          },
+          {
+            "id": "08-platform-commercial",
+            "expected": 11,
+            "actual": 11
+          }
+        ],
+        "mobile": {
+          "scroll": 390,
+          "viewport": 390
+        }
+      }
+    },
+    {
+      "name": "Mobile viewer contains overflow in scrollable diagram canvas",
+      "passed": true,
+      "details": {
+        "scroll": 390,
+        "viewport": 390
+      }
+    }
+  ],
+  "browser": {
+    "executed": true,
+    "browser": "chrome.exe",
+    "offline": true,
+    "pageErrors": [],
+    "remoteRequests": [],
+    "selectedSheet": "02-billing-collections",
+    "expectedNodes": 12,
+    "actualNodes": 12,
+    "zoomIncreased": true,
+    "download": "02-billing-collections.svg",
+    "allSheets": [
+      {
+        "id": "01-identity-property",
+        "expected": 13,
+        "actual": 13
+      },
+      {
+        "id": "02-billing-collections",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "id": "03-funds-corrections",
+        "expected": 13,
+        "actual": 13
+      },
+      {
+        "id": "04-community-operations",
+        "expected": 11,
+        "actual": 11
+      },
+      {
+        "id": "05-comms-audit",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "id": "06-marketplace",
+        "expected": 8,
+        "actual": 8
+      },
+      {
+        "id": "07-safety-patrol",
+        "expected": 10,
+        "actual": 10
+      },
+      {
+        "id": "08-platform-commercial",
+        "expected": 11,
+        "actual": 11
+      }
+    ],
+    "mobile": {
+      "scroll": 390,
+      "viewport": 390
+    }
+  },
+  "limits": {
+    "applicationTestsRun": false,
+    "compileOnlyCheck": "Fresh mvn -o test-compile succeeded; no tests executed.",
+    "docker": "Fresh query failed: dockerDesktopLinuxEngine unavailable.",
+    "databaseOperations": false,
+    "implementationOrDeployment": false
+  },
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+}

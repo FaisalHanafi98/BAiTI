@@ -1,0 +1,97 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% tenants: REFERENCE to EXTEND, PLATFORM, FOUNDATION
+    tenants {
+        uuid id PK
+        text name
+    }
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% super_admins: REFERENCE to EXISTING, PLATFORM, FOUNDATION
+    super_admins {
+        uuid id PK
+        citext email
+    }
+    %% document_objects: REFERENCE to NEW, TENANT, CORE
+    document_objects {
+        uuid id PK "proposed"
+        uuid uploaded_by_user_id FK "proposed"
+        text purpose "proposed"
+        text storage_key "proposed"
+    }
+    %% announcements: EXTEND, TENANT, FOUNDATION
+    announcements {
+        uuid id PK
+        uuid posted_by FK
+        text title
+        text target_audience
+    }
+    %% events: EXISTING, TENANT, FOUNDATION
+    events {
+        uuid id PK
+        uuid created_by FK
+        text title
+        timestamptz start_date
+        timestamptz end_date
+    }
+    %% notifications: EXISTING, TENANT, FOUNDATION
+    notifications {
+        uuid id PK
+        uuid user_id FK
+        text title
+        boolean is_read
+    }
+    %% notification_preferences: NEW, TENANT, COMMS
+    notification_preferences {
+        uuid id PK "proposed"
+        uuid user_id FK "proposed"
+        text channel "proposed"
+        text purpose "proposed"
+        boolean enabled "proposed"
+    }
+    %% transactional_outbox: NEW, TENANT, COMMS
+    transactional_outbox {
+        uuid id PK "proposed"
+        text event_type "proposed"
+        uuid aggregate_id "proposed"
+        text idempotency_key "proposed"
+        text status "proposed"
+    }
+    %% notification_deliveries: NEW, TENANT, COMMS
+    notification_deliveries {
+        uuid id PK "proposed"
+        uuid outbox_id FK "proposed"
+        uuid recipient_user_id FK "proposed"
+        text channel "proposed"
+        text status "proposed"
+        integer attempt_count "proposed"
+    }
+    %% activity_logs: EXISTING, TENANT, FOUNDATION
+    activity_logs {
+        uuid id PK
+        uuid user_id "nullable"
+        text action
+        timestamptz created_at
+    }
+    %% platform_activity_logs: NEW, PLATFORM, COMMS
+    platform_activity_logs {
+        uuid id PK "proposed"
+        uuid super_admin_id FK "proposed; nullable"
+        uuid target_tenant_id FK "proposed; nullable"
+        text action "proposed"
+        timestamptz occurred_at "proposed"
+    }
+    users ||..o{ document_objects : "uploaded_by_user_id"
+    users ||..o{ announcements : "posted_by"
+    users ||..o{ events : "created_by"
+    users ||..o{ notifications : "user_id"
+    users ||..o{ notification_preferences : "user_id"
+    transactional_outbox ||..o{ notification_deliveries : "outbox_id"
+    users ||..o{ notification_deliveries : "recipient_user_id"
+    super_admins |o..o{ platform_activity_logs : "super_admin_id"
+    tenants |o..o{ platform_activity_logs : "target_tenant_id"

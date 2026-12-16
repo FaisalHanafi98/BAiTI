@@ -1,0 +1,330 @@
+7. Third-Party Integrations, Malaysian Legal, Regulatory, and Privacy Research
+7.1 Official WhatsApp Business Platform vs. Unofficial Automation (ST06)
+
+The stakeholder draft proposes periodic friendly WhatsApp reminders (ST06) to reduce fee arrears. In Malaysia, software teams frequently attempt to avoid per-message fees by using unofficial open-source libraries (such as Baileys or whatsapp-web.js) or grey-market wrapper services that automate a personal WhatsApp Web session over a consumer SIM card. Using unofficial WhatsApp automation is strictly rejected for BAiTI for three operational, legal, and financial reasons. First, Meta's anti-spam enforcement detects bulk programmatic outbound messages sent to recipients who have not recently messaged the sender, resulting in permanent WhatsApp number bans without appeal and halting community communications. Second, under Section 2 and the amended Security Principle of the Personal Data Protection (Amendment) Act 2024 (in force 1 April 2025), routing resident phone numbers, names, and financial arrears balances through an unvetted third-party scraper server without a formal Data Processing Agreement exposes both BAiTI and the RA committee to direct statutory liability, carrying fines up to RM1,000,000 and/or three years' imprisonment.   
+
+Third, the official Meta WhatsApp Business Platform (Cloud API) is highly affordable when architected around Utility templates without a Business Solution Provider (BSP) middleman subscription. Under Meta's official Malaysia rate card (reflecting the 1 April 2026 MYR pricing and the 1 October 2026 service/utility update), Meta charges only when a message is delivered. Delivered Utility templates (such as monthly bill notices, friendly payment reminders, and payment receipt confirmations) cost US
+0.0140
+𝑡
+𝑜
+𝑈
+𝑆
+0.0140toUS0.0161 (~RM0.0564) per message in Malaysia (noting that as of 1 October 2026, Utility templates sent inside a 24-hour window are no longer free and always incur the RM0.0564 fee). Domestic Authentication templates (OTP codes) likewise cost US$0.0140 (~RM0.0564), whereas Marketing templates (promotions, marketplace broadcasts, and external business ads) cost US
+0.0860
+𝑡
+𝑜
+𝑈
+𝑆
+0.0860toUS0.0989 (~RM0.3467) per delivered message—more than six times the cost of Utility templates. Meanwhile, Service messages (free-form replies within 24 hours of a resident messaging the number) include 1,000 free delivered replies per month per phone number, after which the 1,001st reply is billed at the Utility rate of US$0.0140 (~RM0.0564) starting 1 October 2026.   
+
+Consequently, BAiTI must enforce strict template hygiene: monthly invoice notifications and arrears reminders must be registered solely as Utility templates containing unit, invoice, amount, and due-date variables with zero promotional or marketplace copy, preventing Meta from reclassifying them as RM0.3467 Marketing messages. For a 200-house RA where 180 houses are enrolled in billing, sending one monthly invoice notification (180 messages), two arrears reminders to the ~30% unpaid on Day 7 and Day 14 (108 messages), and 150 payment receipts totals 438 Utility messages per month. Calling Meta's Graph API directly from Spring Boot costs just 
+438
+×
+RM0.0564
+=
+RM24.70/month
+438×RM0.0564=RM24.70/month per community, whereas subscribing to commercial BSP platforms such as ForwardChat (RM299–RM499/mo), WATI (~RM138–RM470/mo plus ~20% message markup), or SleekFlow (RM469/mo) would inflate monthly messaging costs by more than tenfold. Finally, residents must explicitly opt in (whatsapp_opt_in = true) during verification, and the scheduled reminder job must re-query bills.status immediately before dispatch so any bill marked PAID, CANCELLED, or DISPUTED (or holding an active gateway payment intent) suppresses the reminder completely.   
+
+7.2 Payment Gateway Comparison and Onboarding for Malaysian RAs (ST05, ST16)
+
+To support automated invoicing (ST05) and transaction fee pass-through (ST16), BAiTI requires a Malaysian payment gateway that supports FPX (Online Banking) and DuitNow QR and permits onboarding a Society registered under the Registrar of Societies (ROS / JPPM), rather than restricting merchant accounts to SSM-registered companies.   
+
+As the unit-economics comparison demonstrates, Billplz (primary recommendation) and toyyibPay (secondary alternative) are structurally superior for Malaysian associations. Billplz explicitly supports registering organizations using an SSM or ROS Registration Number (Pertubuhan registered via eROSES), requiring the society's ROS Certificate, committee resolution minutes, and official bank account statement header, with merchant approval completed in one to three business days. On Billplz's free Basic Plan (RM0/year), FPX B2C transactions cost a flat RM1.25 per successful payment (plus 8% SST, totaling ~RM1.35), FPX B2B costs RM3.00, and DuitNow QR or e-wallets cost 1.5%, with Next Business Day (T+1) settlement directly into the RA's bank account. If a large community processes more than 185 FPX payments per month, upgrading to Billplz Standard (RM999/year + 8% SST) lowers the FPX B2C fee to RM0.75 per transaction. Similarly, toyyibPay offers RM1.00 flat FPX and 1% or RM1.00 DuitNow QR fees. By contrast, Stripe Malaysia charges 3% + RM1.00 (costing RM4.00 on a typical RM100 monthly bill) and lacks standard DuitNow QR support, while Razorpay Curlec charges 1.5% (minimum RM1.00) on its Basic plan with slower T+2 settlement.   
+
+7.3 Verification of Malaysian Primary Legal and Regulatory Authorities
+
+To satisfy Section 15 item 9, the table below synthesizes the verified Malaysian statutory framework governing BAiTI's features, strictly distinguishing primary legislation and appellate court precedent from regulator guidelines and architectural inference.   
+
+Legal Domain & Authority	Verified Statutory Provision / Precedent	Source Classification	Direct Legal & Architectural Implication for BAiTI
+
+
+Landed RAs & Guarded Schemes
+
+
+
+
+Societies Act 1966 (Act 335); Street, Drainage and Building Act 1974 (Act 133) s.46(1)(a)
+
+	
+
+1. Any association of 
+≥
+7
+≥7 persons must register with ROS (s.2); operating an unregistered society collecting security fees is an offence under s.41.
+
+
+
+
+2. Annual returns (Penyata Tahunan) + audited accounts must be filed via eROSES within 60 days of AGM under s.14(1).
+
+
+
+
+3. Au Kean Hoe v Persatuan Penduduk D'Villa Equestrian [2015] 4 MLJ 204 (Federal Court) & Lim Keng Jit / Chow Hau Mun v MBPJ [2023] (Court of Appeal) & Persatuan Penduduk Taman Bangsar [2023] 2 MLRA 425: Local council-approved guardhouses/boom gates are lawful; requiring non-paying residents to open boom gates themselves without guard assistance is not an actionable nuisance, provided they are never denied entry to public roads.
+
+	Primary Legislation & Binding Appellate Case Law	
+
+1. During tenant onboarding (ST01), BAiTI must record the RA's ROS Registration Number (PPM-...) before enabling billing (ST05).
+
+
+
+
+2. Unlike strata properties, an RA has no statutory power to sue a non-member homeowner for monthly fees unless bound by contract. BAiTI must track fee_enrollment_status per unit (Plane 5) and never auto-invoice opted-out non-members.
+
+
+
+
+3. If an RA uses gate/visitor features (P16), BAiTI may restrict convenience features (e.g., visitor pre-registration fast-pass) for non-participating units per Au Kean Hoe / Lim Keng Jit, but must never block resident access.
+
+
+
+
+Strata Properties (JMB / MC)
+
+
+
+
+Strata Management Act 2013 (Act 757) & 2015 Regulations (P.U.(A) 107/2015)
+
+	
+
+1. Parcel owners must pay Charges and Sinking Fund (s.25(1), s.52, s.59) in proportion to allocated share units (s.8(1)); differential rates are lawful only for parcels used for "significantly different purposes" under s.60(3)(b) (Muhamad Nazri; Perbadanan Pengurusan PD1 v SCP Assets 2025 MLJU 2051).
+
+
+
+
+2. Arrears recovery requires a 14-day written demand notice (s.34(1), Form 11/20) before filing at the Strata Management Tribunal (cap RM250,000, s.105(1)); ignoring a demand is a criminal offence up to RM5,000 fine / 3 yrs jail (s.34(3)).
+
+
+
+
+3. Reg. 6 permits deactivating electromagnetic access cards and barring common facilities for defaulters (including their tenants), but forbids locking residents out of their parcel or cutting water/electricity.
+
+	Primary Legislation & Binding Appellate Case Law	
+
+In STRATA_JMB_MC tenants, bills must support separating MAINTENANCE_FEE and SINKING_FUND (V14 bill_type already supports this!), link fee liability to the OWNER resident record while allowing the TENANT to view/pay if authorized, and enforce the 14-day notice period before flagging statutory defaulter restrictions.
+
+
+
+
+Data Privacy & Processor Liability
+
+
+
+
+Personal Data Protection Act 2010 (Act 709) & Personal Data Protection (Amendment) Act 2024
+
+	
+
+Phased into force on 1 Jan 2025, 1 Apr 2025, and 1 Jun 2025:
+
+
+
+
+1. "Data user" renamed "Data Controller" (s.2).
+
+
+
+
+2. Data Processors (e.g., SaaS platforms like BAiTI) are now directly liable for complying with the Security Principle, facing fines up to RM1,000,000 and/or 3 years imprisonment (effective 1 Apr 2025).
+
+
+
+
+3. Biometric data added to Sensitive Personal Data (s.3).
+
+
+
+
+4. Mandatory Data Protection Officer (DPO) appointment (s.12A, Circular No. 2/2025: 
+≥
+20
+,
+000
+≥20,000 data subjects, or 
+>
+10
+,
+000
+>10,000 sensitive data subjects, or regular/systematic monitoring) and mandatory 72-hour Data Breach Notification to the Commissioner (s.12B, effective 1 Jun 2025).
+
+
+
+
+5. Data portability right and revised cross-border transfer rules (s.12, effective 1 Apr/1 Jun 2025).
+
+	Primary Legislation & Commissioner Guidelines	
+
+1. BAiTI acts as a Data Processor for community-scoped resident/financial data (where the registered RA or JMB/MC is the Data Controller) and as a Data Controller for platform-wide commerce/ad accounts.
+
+
+
+
+2. BAiTI must never collect biometric data, must purge verification utility bills after review, and must never store walk-in visitor MyKad images (following Teras AKAR's instant-discard pattern).
+
+
+
+
+3. Reaching the blueprint's target of 50 tenants / 20,000 units (NFR-PERF-01) or enabling continuous GPS patrol/SOS monitoring will legally trigger mandatory DPO registration under Circular No. 2/2025.
+
+
+
+
+4. Hosting in Singapore (Fly.io sin / AWS ap-southeast-1) is a cross-border transfer from Malaysia requiring explicit PDPA Notice & Choice consent and equivalent-protection documentation under amended Section 12.
+
+
+
+
+Neighborhood Patrols
+
+
+
+
+Rukun Tetangga Act 2012 (Act 741) & Rukun Tetangga (Amendment) Act 2026 (Act A1789)
+
+	
+
+1. Part III (s.15–s.21) governs the Skim Rondaan Sukarela (SRS): requires application by 
+≥
+20
+≥20 residents aged 
+≥
+18
+≥18 and formal approval by the Director General of JPNIN (s.15–16).
+
+
+
+
+2. s.18(2): SRS members on patrol or guard duty must carry out duties in groups of at least two members per group, and not more than twice a month unless volunteered with employer consent (s.18(3), s.20).
+
+
+
+
+3. s.19: Wilfully giving false information, acting negligently, or using abusive/insulting language on patrol is a criminal offence (fine 
+≤
+RM2,000
+≤RM2,000 / 1 yr jail).
+
+
+
+
+4. s.25 & s.26: Power to stop and inspect requires reasonable grounds and producing the official JPNIN ID card; falsely personating an SRS officer is a criminal offence (fine 
+≤
+RM2,000
+≤RM2,000 / 1 yr jail).
+
+
+
+
+5. Act A1789 (2026) formalizes committee tenure (3-year terms, max 2 consecutive terms) and local authority/police escalation pathways.
+
+	Primary Legislation	
+
+Critical Legal Distinction (ST09): An RA registered under ROS (Societies Act 1966) is not a Kawasan Rukun Tetangga (KRT) or SRS under JPNIN (Act 741). If an informal RA uses ST09 for volunteer neighborhood walks, the BAiTI UI must label it "Rondaan Komuniti Sukarela" and explicitly warn patrollers that they possess zero statutory stop-and-search powers under Section 25 of Act 741 (which would constitute criminal personation under Section 26) unless the community is an approved SRS scheme and patrollers carry official JPNIN ID cards. Furthermore, BAiTI's patrol shift check-in must require 
+≥
+2
+≥2 patrollers before activating a shift (s.18(2)).
+
+
+
+
+Home-Cooked Food Pre-Orders
+
+
+
+
+Food Act 1983 (Act 281) & Food Hygiene Regulations 2009 (P.U.(A) 95/2009)
+
+	
+
+1. Regulation 30: Every food handler must attend a Food Handler Training Course (Kursus Pengendali Makanan) at an MOH-recognized institution.
+
+
+
+
+2. Regulation 31(1): Every food handler must be medically examined and vaccinated against typhoid (suntikan anti-tifoid, valid 3 years) by a registered medical practitioner.
+
+
+
+
+3. Non-compliance is an offence punishable by a fine up to RM10,000 or imprisonment up to 2 years.
+
+	Primary Legislation & Subsidiary Regulations	
+
+While home-based food sellers operate from domestic kitchens (ST11), commercial sale of prepared food to the public/neighbors subjects handlers to Reg. 30 and Reg. 31. BAiTI must require sellers in the HOME_COOKED_FOOD category to input their MOH Food Handler Certificate date and Typhoid Vaccination expiry date (displaying a "Sijil Pengendali Makanan & Tifoid Diisytiharkan" badge to buyers) and accept a seller hygiene indemnity before publishing food slots.
+
+
+
+
+E-Commerce Marketplace Disclosures
+
+
+
+
+Consumer Protection Act 1999 (Act 599) & Consumer Protection (Electronic Trade Transactions) Regulations 2024 (CPETTR 2024)
+
+	
+
+Enforced by KPDN (commenced 2024 / enforced June 2025):
+
+
+
+
+1. Online marketplace sellers must disclose: Name/Business Name, NRIC/SSM Registration No., Email, Phone Number, and Business Address.
+
+
+
+
+2. All product titles and descriptions must be provided in Bahasa Malaysia (other languages permitted alongside BM).
+
+
+
+
+3. Applicable health/safety product certifications must be uploaded.
+
+
+
+
+4. Penalties: Individual sellers face up to RM50,000 fine / 3 years jail (1st offence); Corporate entities face up to RM100,000 fine.
+
+	Primary Legislation & Subsidiary Regulations	
+
+Directly resolves C20: BAiTI's Marketplace (ST10, ST11) must require Bahasa Malaysia titles/descriptions and maintain seller disclosure records (showing verified seller identity to confirmed neighborhood buyers while protecting full NRIC numbers from public scraping).
+
+
+
+
+Payment Aggregation & Float
+
+
+
+
+Financial Services Act 2013 (Act 758) & BNM Merchant Acquiring Services Policy Document
+
+	
+
+Entities that onboard merchants, process payment instruments, and handle/execute fund settlement between buyers and merchants must be registered with Bank Negara Malaysia (BNM) as a Merchant Acquirer, subject to fit-and-proper assessments, minimum capital adequacy, PCI DSS, and AML/CFT transaction monitoring.
+
+	Primary Legislation & Regulator Policy Document	
+
+Strictly Prohibits Unlicensed Platform Escrow (ST05, ST10, ST16): BAiTI must never receive RA maintenance fees or marketplace buyer payments into BAiTI's own bank account for later payout. Every RA must connect its own Billplz/toyyibPay merchant account (where Billplz/Curlec is the BNM-regulated acquirer settling directly to the RA), and marketplace buyers must pay sellers directly.
+
+
+
+
+School Carpool Transport
+
+
+
+
+Land Public Transport Act 2010 (Act 715)
+
+	
+
+Operating or arranging a public service vehicle or school van/bus for hire or reward without an operator's license issued by APAD (Agensi Pengangkutan Awam Darat) is an offence under Act 715, and invalidates standard private motor insurance policies (Comprehensive Private Car Policy excludes carriage of passengers for hire/reward).
+
+	Primary Legislation	
+
+Justifies rejecting paid/commercial carpool matching (ST13) and restricting the feature to a non-commercial, zero-child-PII parent introduction noticeboard.
+
+  

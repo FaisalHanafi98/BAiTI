@@ -1,0 +1,244 @@
+{
+  "date": "2026-10-22",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "Only expected existing project documentation changed",
+      "pass": true,
+      "detail": {
+        "changed": [
+          "CLAUDE.md",
+          "CURRENT_MODULE_STATE.md",
+          "README.md",
+          "docs/ai-context/01_CURRENT_STATUS.md",
+          "docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md",
+          "docs/ai-context/README.md"
+        ],
+        "missing": [],
+        "allowedChanges": [
+          "CLAUDE.md",
+          "CURRENT_MODULE_STATE.md",
+          "README.md",
+          "docs/ai-context/01_CURRENT_STATUS.md",
+          "docs/ai-context/README.md",
+          "docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md"
+        ]
+      }
+    },
+    {
+      "name": "Every backend and infra file in intake preserved",
+      "pass": true,
+      "detail": {
+        "files": 95
+      }
+    },
+    {
+      "name": "Four independent input artifacts preserved",
+      "pass": true,
+      "detail": [
+        {
+          "path": "BAITI_CONTEXT_FOR_GEMINI.md",
+          "sha256": "94e5cd4c23894cc16f7fa592aaf901d2c40919418c067c32be762ea8b583cb6f",
+          "currentSha256": "94e5cd4c23894cc16f7fa592aaf901d2c40919418c067c32be762ea8b583cb6f"
+        },
+        {
+          "path": "BAITI_SOURCE_APPENDIX.md",
+          "sha256": "92b843b0bc8f09ca7ae970f05df7d2dfe81614ab4134cfb230016426fe443097",
+          "currentSha256": "92b843b0bc8f09ca7ae970f05df7d2dfe81614ab4134cfb230016426fe443097"
+        },
+        {
+          "path": "CODEX_INDEPENDENT_RESEARCH.md",
+          "sha256": "949eb3b3247516dfab3e074893d0e9b40a8513e94ff71072c058d4140a0aae52",
+          "currentSha256": "949eb3b3247516dfab3e074893d0e9b40a8513e94ff71072c058d4140a0aae52"
+        },
+        {
+          "path": "STAKEHOLDER_DRAFT_AS_RECEIVED.txt",
+          "sha256": "531bc631e0dc14a64b20a9bf36fa7544c2eb0cff30a757b983e25f239bfbe74a",
+          "currentSha256": "531bc631e0dc14a64b20a9bf36fa7544c2eb0cff30a757b983e25f239bfbe74a"
+        }
+      ]
+    },
+    {
+      "name": "Gemini rendered capture preserved",
+      "pass": true,
+      "detail": {
+        "sha256": "39b901fd49b2cdc6d8a000979b615af75ccd94757e81c9d3223c7a2e76bab5be",
+        "characters": 127089
+      }
+    },
+    {
+      "name": "All 164 Gemini units mapped without losing source text",
+      "pass": true,
+      "detail": {
+        "count": 164
+      }
+    },
+    {
+      "name": "Sixty unique decisions, all evidence and source mappings valid",
+      "pass": true,
+      "detail": {
+        "count": 60
+      }
+    },
+    {
+      "name": "Complete requirements coverage",
+      "pass": true,
+      "detail": {
+        "count": 19,
+        "expected": [
+          "ST01",
+          "ST02",
+          "ST03",
+          "ST04",
+          "ST05",
+          "ST06",
+          "ST07",
+          "ST08",
+          "ST09",
+          "ST10",
+          "ST11",
+          "ST12",
+          "ST13",
+          "ST14",
+          "ST15",
+          "ST16",
+          "ST17",
+          "ST18",
+          "ST19"
+        ]
+      }
+    },
+    {
+      "name": "Complete findings coverage",
+      "pass": true,
+      "detail": {
+        "count": 30,
+        "expected": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C24"
+        ]
+      }
+    },
+    {
+      "name": "Complete questions coverage",
+      "pass": true,
+      "detail": {
+        "count": 12,
+        "expected": [
+          "Q01",
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q11",
+          "Q12"
+        ]
+      }
+    },
+    {
+      "name": "All six Gemini-added findings covered",
+      "pass": true,
+      "detail": {
+        "count": 30
+      }
+    },
+    {
+      "name": "All citation cards and external URLs accounted for",
+      "pass": true,
+      "detail": {
+        "groups": 70,
+        "urls": 44
+      }
+    },
+    {
+      "name": "Owner answers applied without silently resolving remaining questions",
+      "pass": true,
+      "detail": [
+        {
+          "id": "OD01",
+          "date": "2026-10-22",
+          "question": "First pilot community type",
+          "answer": "Landed residents’ association (RA)",
+          "effect": "RA-first scope confirmed; legal identity and governing rules still open."
+        },
+        {
+          "id": "OD02",
+          "date": "2026-10-22",
+          "question": "Meaning of hybrid",
+          "answer": "RA management plus neighborhood commerce",
+          "effect": "Does not require simultaneous landed and strata product delivery."
+        },
+        {
+          "id": "OD03",
+          "date": "2026-10-22",
+          "question": "Earlier RM30/month hosting ceiling",
+          "answer": "Budget has not been decided",
+          "effect": "No approved current BAiTI budget; neither historical cap nor proposed larger budget is adopted."
+        }
+      ]
+    },
+    {
+      "name": "All local links in deliverables resolve",
+      "pass": true,
+      "detail": {
+        "checked": 48,
+        "broken": []
+      }
+    },
+    {
+      "name": "HEAD unchanged and no commit created",
+      "pass": true,
+      "detail": {
+        "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+        "branch": "main"
+      }
+    },
+    {
+      "name": "Pre-existing deleted .gitmessage remains deleted",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "repo": {
+    "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+    "branch": "main",
+    "status": "D .gitmessage\n M CLAUDE.md\n M CURRENT_MODULE_STATE.md\n M README.md\n M backend/src/main/resources/db/migration/V18__complaint_updates.sql\n M docs/ai-context/01_CURRENT_STATUS.md\n M docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md\n M docs/ai-context/ENGINEERING_HANDOVER_2026-07-08.md\n M docs/ai-context/README.md\n M docs/plans/EXECUTION_PLAN_v1.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-16_workspace_reorganization.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_gemini_reconciliation.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_stakeholder_research_pack.md\n?? docs/plans/FRONTEND_FOUNDATION_v1.md\n?? docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md"
+  },
+  "executionLimits": {
+    "applicationTestsRun": false,
+    "applicationCompileRerun": false,
+    "databaseContacted": false,
+    "applicationOrSchemaChanged": false,
+    "deployOrPurchaseOrCommit": false,
+    "docker": "Fresh read-only check failed: dockerDesktopLinuxEngine pipe unavailable. See DOCKER_VERSION_RECHECK.log.",
+    "earlierCompile": "Earlier same-day offline test-compile succeeded; test execution was not performed."
+  }
+}

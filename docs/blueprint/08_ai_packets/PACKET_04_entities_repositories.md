@@ -44,7 +44,7 @@ test: my/baiti/arch/ArchitectureTest.java · per-aggregate *RepositoryIT.java
 
 **Expected architecture**
 - `TenantScopedBaseEntity` (`@MappedSuperclass`): `@TenantId UUID tenantId` (Hibernate discriminator), created/modified timestamps and actor UUIDs with auditing listener. `TenantAwareBaseEntity` extends it and adds generated UUID `@Id`. `RolePermission` extends the scoped base directly with existing `(role_id, permission_id)` `@EmbeddedId`/`@MapsId`, so tenant/audit columns are inserted without inventing a UUID id column. `Tenant` and `SuperAdmin` remain global. Accepted implementation refinement, 29 October; DDL is unchanged.
-- Entity idiom: `meeting/03_SPRINGBOOT_REFRESHER.md §3.1` — Lombok getters/setters, `@ManyToOne(fetch = LAZY)` everywhere, `@Enumerated(STRING)` enums matching the CHECK lists in 04 §4 exactly, `columnDefinition` only where needed (citext, numeric(12,2), jsonb via `JdbcTypeCode`).
+- Entity idiom: `docs/collaboration/03_SPRINGBOOT_REFRESHER.md §3.1` — Lombok getters/setters, `@ManyToOne(fetch = LAZY)` everywhere, `@Enumerated(STRING)` enums matching the CHECK lists in 04 §4 exactly, `columnDefinition` only where needed (citext, numeric(12,2), jsonb via `JdbcTypeCode`).
 - Repositories extend `JpaRepository<T, UUID>`; only aggregate roots get repositories exposed beyond the package (e.g. `ComplaintUpdate` is reached via `Complaint`); derived-query methods only for what smoke tests need now — module packets add theirs.
 - ArchUnit rules (03 §3, all five): tenant-scoped inheritance, controller/repository layering (vacuous until controllers exist), cross-package repository boundaries, JWT-import restriction, UTC timestamps while retaining legitimate `LocalDate` calendar fields.
 

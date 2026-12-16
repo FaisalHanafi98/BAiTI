@@ -42,7 +42,7 @@ backend/src/test/java/my/baiti/db/MigrationIT.java
 - Every FK gets an explicit index unless it's the leading column of an existing unique (04 §1.10).
 - One table per file; header comment links the 04 §4 subsection; PDF-typo spellings anywhere = defect (04 §9).
 
-**Testing requirements** — `MigrationIT` (06_TESTING §3.1), Testcontainers PG16 **with the two roles created in test setup** (mirror P01's bootstrap SQL in the container init):
+**Testing requirements** — `MigrationIT` (06_TESTING §3.1/§3.6), owned native PG16 **with the separate migrator/app roles verified before Flyway**. Accepted 27 October 2026: Docker/Testcontainers execution is deferred. Fresh, synthetic upgrade and recovery fixtures must not reset a normal development DB:
 1. Flyway (as `baiti_migrator`) applies V1–V28 cleanly on an empty DB.
 2. Assert 26 relations exist; spot-check 5 representative column definitions (types + NOT NULL) against 04 §4.
 3. Assert from `pg_tables`/`pg_policies`: `rowsecurity=true` AND `forcerowsecurity=true` and a `tenant_isolation` policy for all 24 tenant tables.

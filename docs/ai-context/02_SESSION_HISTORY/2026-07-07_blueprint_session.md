@@ -27,7 +27,7 @@ D4 MYR-only + currency column · D5 EN-only but i18n-scaffolded · D6 separate `
 ## Open items for the user
 
 - G-NAME: confirm folder rename to `baiti`.
-- G-ANEP: record meeting outcome (`meeting/05_OUTCOME.md`) — blocks frontend packets only.
+- G-ANEP: record meeting outcome (`docs/collaboration/05_OUTCOME.md`) — blocks frontend packets only.
 - G-PUSH: GitHub location/visibility — blocks first push only.
 - D3: deployment target — needed at M5 exit; matrix in blueprint 03 §12.
 

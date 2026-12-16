@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-27",
+  "scope": "Planning baseline; no application/database runtime checks",
+  "commands": [
+    {
+      "command": "mvn -o test-compile",
+      "workingDirectory": "projects/baiti/backend",
+      "exitCode": 0,
+      "observed": "BUILD SUCCESS; Total time 4.737 s; Spotless: 56 files clean/cached; compile and testCompile: Nothing to compile - all classes are up to date.",
+      "testsExecuted": false,
+      "evidenceLocation": "Captured tool output in this conversation; this JSON is a summary, not a verbatim log."
+    },
+    {
+      "command": "docker version --format '{{.Client.Version}} | {{.Server.Version}}'",
+      "exitCode": 1,
+      "clientVersion": "29.5.3",
+      "observed": "Failed to connect to dockerDesktopLinuxEngine named pipe; system cannot find the file specified.",
+      "serverAvailable": false,
+      "containersOrDatabasesStarted": false,
+      "evidenceLocation": "Captured tool output in this conversation; this JSON is a summary, not a verbatim log."
+    }
+  ],
+  "limits": [
+    "No application tests executed.",
+    "No application boot or database connection.",
+    "No G-RLS proof or migration-history observation.",
+    "No installation, production, paid provider call or external stakeholder contact."
+  ]
+}

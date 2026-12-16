@@ -14,7 +14,7 @@
 
 **Engineering objective**: portfolio-grade enterprise discipline — TDD everywhere, isolation proven by a permanent CI test suite before any feature work, evidence-before-claims, structured docs.
 
-**The whole engineering programme is written down**: `docs/blueprint/README.md` is the master index of 9 blueprint documents plus 19 executable work packets (`docs/blueprint/08_ai_packets/`). This blueprint was produced 2026-07-07 from a full audit of all prior planning material and **supersedes** the legacy plan (`MyComunity_PLAN.txt`) and the data-model PDF wherever they conflict — the corrections and the reasons are in `docs/blueprint/00_REPOSITORY_INVENTORY.md §3` (notably: an RLS owner-bypass defect, a migration-ordering defect, and eleven schema deviations registered in `04_DATABASE_DESIGN.md §9`). The 2026-05-19 audit that motivated all this is `docs/audits/PROJECT_STATE_AUDIT_2026-05-19.md`.
+**The whole engineering programme is written down**: `docs/blueprint/README.md` is the master index of 9 blueprint documents plus 19 executable work packets (`docs/blueprint/08_ai_packets/`). This blueprint was produced 2026-07-07 from a full audit of all prior planning material and **supersedes** the legacy plan (`archive/legacy-plans/MyComunity_PLAN.txt`) and the data-model PDF wherever they conflict — the corrections and the reasons are in `docs/blueprint/00_REPOSITORY_INVENTORY.md §3` (notably: an RLS owner-bypass defect, a migration-ordering defect, and eleven schema deviations registered in `04_DATABASE_DESIGN.md §9`). The 2026-05-19 audit that motivated all this is `archive/audits/PROJECT_STATE_AUDIT_2026-05-19.md`.
 
 ## Section 2 — Current Execution Status
 
@@ -34,9 +34,9 @@ Per-activity status for the completed span: planning ✓ · implementation ✓ (
 
 **P00 environment (2026-07-08)** — evidence in `docs/audits/PHASE0_VERIFICATION.md`. Java 21 Temurin, Node 24, git 2.54, gh authenticated (`FaisalHanafi98`). **Maven 3.9.16 installed manually** to `C:\Users\asbou\tools\apache-maven-3.9.16` (user PATH updated) because `winget install Apache.Maven` does not exist — the legacy plan was wrong about that. **Docker deferred**: Docker Desktop 4.78 is installed but the daemon would not start and launch attempts spawned no process; user said to skip it for now.
 
-**P01 bootstrap (2026-07-08, commit `467d574`, 72 files)** — `.gitignore`/`.gitattributes` (LF forced on `*.sh` — the db-init script would otherwise break in the Linux container), `.env.example` (full env-var contract per architecture §8), `README.md`, `CLAUDE.md` + `AGENTS.md` (project agent rules), `.gitmessage` (commit template), `infra/docker-compose.yml` + `infra/db-init/01_roles.sh` (creates `baiti_migrator` owner + `baiti_app` NOBYPASSRLS — the two-role split RLS depends on), ADR-0001 (naming) and ADR-0002 (monolith/monorepo), full `docs/` tree, and decision records. Known gap: the compose stack is **authored but unverified** (Docker). No regressions possible (no code).
+**P01 bootstrap (2026-07-08, commit `467d574`, 72 files)** — `.gitignore`/`.gitattributes` (LF forced on `*.sh` — the db-init script would otherwise break in the Linux container), `.env.example` (full env-var contract per architecture §8), `README.md`, `CLAUDE.md` + `AGENTS.md` (project agent rules), `../../standards/commit-template.txt` (commit template), `infra/docker-compose.yml` + `infra/db-init/01_roles.sh` (creates `baiti_migrator` owner + `baiti_app` NOBYPASSRLS — the two-role split RLS depends on), ADR-0001 (naming) and ADR-0002 (monolith/monorepo), full `docs/` tree, and decision records. Known gap: the compose stack is **authored but unverified** (Docker). No regressions possible (no code).
 
-**Decisions cleared (user, 2026-07-08)** — G-ANEP cleared (`meeting/05_OUTCOME.md`); D2 = `github.com/FaisalHanafi98/baiti`, private (repo NOT yet created — pushing requires a fresh explicit instruction); D3 = Fly.io Singapore; G-NAME approved (rename pending, see Section 7); commit-message SOP adopted from CREAMS (see Section 9, rule 6).
+**Decisions cleared (user, 2026-07-08)** — G-ANEP cleared (`docs/collaboration/05_OUTCOME.md`); D2 = `github.com/FaisalHanafi98/baiti`, private (repo NOT yet created — pushing requires a fresh explicit instruction); D3 = Fly.io Singapore; G-NAME approved (rename pending, see Section 7); commit-message SOP adopted from CREAMS (see Section 9, rule 6).
 
 ## Section 4 — Current Module State
 
@@ -62,14 +62,14 @@ No partial refactors, no incomplete files, working tree clean.
 | Compilation / build | N/A (first build arrives with P02) |
 | Unit / integration testing | N/A |
 | Manual verification | ✓ toolchain versions (P00 evidence file); ✓ git staging hygiene (no secrets, `.memsearch/` ignored, 72-file set reviewed); ✓ commit landed and tree clean (`git status` empty, `git log` = `467d574`) |
-| **Unverified** | docker-compose stack + role bootstrap script (never executed); `.gitmessage` template not yet set in local git config; everything downstream of P02 |
+| **Unverified** | docker-compose stack + role bootstrap script (never executed); `../../standards/commit-template.txt` template not yet set in local git config; everything downstream of P02 |
 
 ## Section 7 — Known Issues
 
 1. **Docker Desktop 4.78 daemon does not start** (blocker for P02's Testcontainers). Diagnostics untried: WSL2 health, version update, reboot.
 2. **Folder rename pending** (session file lock) — command in Section 4.
 3. `.mvn` wrapper does not exist yet — P02 creates it; until then builds need the PATH-installed Maven.
-4. Legacy docs contain the old name/plan by design (traceability); a reader who starts from `MyComunity_PLAN.txt` instead of the blueprint will resurrect known defects — the guard rails are in `CLAUDE.md` and `00_REPOSITORY_INVENTORY.md §2`.
+4. Legacy docs contain the old name/plan by design (traceability); a reader who starts from `archive/legacy-plans/MyComunity_PLAN.txt` instead of the blueprint will resurrect known defects — the guard rails are in `CLAUDE.md` and `00_REPOSITORY_INVENTORY.md §2`.
 
 ## Section 8 — Backlog (discovered, intentionally deferred)
 
@@ -92,7 +92,7 @@ You are continuing BAiTI, not restarting it. In order:
 3. **Constraints**: TDD (failing test first, always); schema only from `04_DATABASE_DESIGN.md`, never the PDF; the two-DB-role model is untouchable; cross-tenant responses are 404; no secrets in the repo; never edit applied Flyway migrations; BAiTI naming only.
 4. **Scope discipline**: implement exactly the packet, nothing opportunistic. If a packet conflicts with reality, stop and record the deviation in the session log; do not improvise architecture.
 5. **Quality bars**: `./mvnw verify` green before any done-claim, with output captured; coverage gates 70 %/60 % once CI exists; the isolation suite (from P05 onward) may never be weakened to pass a build.
-6. **Git**: stage specific paths; draft the commit message in the CREAMS SOP format (template: `.gitmessage`; reference: `../CREAMS/docs/COMMIT_MESSAGE_SOP.md`) — structured body, real "Verified that" checks, UK English, footer `[Assisted by AI, reviewed manually by Faisal]`, **no Co-Authored-By AI trailers** — present it to Faisal, commit only after his approval. **Never push**; the GitHub repo does not exist yet and creating/pushing needs his explicit instruction.
+6. **Git**: stage specific paths; draft the commit message in the shared workspace SOP format (template: `../../standards/commit-template.txt`; reference: `../../standards/COMMIT_MESSAGES.md`) — structured body, real "Verified that" checks, UK English, truthful review status from the shared SOP, **no Co-Authored-By AI trailers** — present it to Faisal, commit only after his approval. **Never push**; the GitHub repo does not exist yet and creating/pushing needs his explicit instruction.
 7. **Session end duties**: update `docs/ai-context/01_CURRENT_STATUS.md`, add a `docs/ai-context/02_SESSION_HISTORY/` entry, refresh `CURRENT_MODULE_STATE.md`, file test evidence when tests ran.
 8. **Success criteria for your first session**: Docker verified, compose roles proven, P02 DoD checklist fully evidenced, tree clean, docs updated, commits approved.
 

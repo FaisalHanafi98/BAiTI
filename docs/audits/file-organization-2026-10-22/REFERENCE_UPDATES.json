@@ -1,0 +1,127 @@
+[
+  {
+    "path": "projects/baiti/CLAUDE.md",
+    "beforeSha256": "f8bab318fe5f483eb872b67d6125f5d01498db9bbd7dc9731802c0ec6fc1092a",
+    "afterSha256": "67452fbd4ea21ee8d3fca7bdc616310729bc811aaf7fabd423400d148b08feaa"
+  },
+  {
+    "path": "projects/baiti/docs/adr/0001-project-naming.md",
+    "beforeSha256": "e40bfcb133958e0e488d801e6c47c91e53ed9a7d46bf1f25485ad99c6c7688c5",
+    "afterSha256": "2b52805272e0e7a7888f6a2fa6d8b39c6f2ef1e32c5b631ff0ac207d0846db8c"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/01_CURRENT_STATUS.md",
+    "beforeSha256": "6897674fe6f97ec0f3227699e9aeaef4421b57f9fe6ac5e98cbe7df7f9e3b309",
+    "afterSha256": "b9aeba7958e11a7a6ef5d05119fc0b502a88aa954e6f66070e1bf39d3c53db42"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/02_SESSION_HISTORY/2026-07-07_blueprint_session.md",
+    "beforeSha256": "1f21e1bc9b1ed5eea723cf827770bd0c869270463809ac0ed885b0837ddd1d3c",
+    "afterSha256": "40b49aa6415d82b5f8e788668a4622fcd022366f332eb9698003b7df026f5372"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/02_SESSION_HISTORY/2026-07-08_bootstrap_session.md",
+    "beforeSha256": "adfdae6b5a82246aabc224f4f9584da7509ef5019005040d0a141ac5cf02385c",
+    "afterSha256": "d1444c715724f0349f0e32d9644e58b16802f2ffb23aa15957067edf34b02f5f"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/02_SESSION_HISTORY/2026-07-25_frontend_foundation_strategy.md",
+    "beforeSha256": "59adc55676e645b72e31a4aa1cfb26636fcd551859faa628d722607f3f4a58e1",
+    "afterSha256": "0cf1c5004a45768213de52e1001185bb52ebed064781cf012f227008121eea6a"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/02_SESSION_HISTORY/2026-10-22_gemini_reconciliation.md",
+    "beforeSha256": "89df810c18396a9c40dccaa6eeff9dee454a7880071271f17d10cec793d9fde8",
+    "afterSha256": "44819508996530b653de49d638b2eb3b086f845a9182a2cef67e87134af5f58c"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/02_SESSION_HISTORY/2026-10-22_stakeholder_research_pack.md",
+    "beforeSha256": "180cd4ba723feb602897eeb4ff44ff6c6f36dc851dce6fcff3b76a9467d28c1e",
+    "afterSha256": "9e6c7018db1b9381b8f51219a2de7477fab9bcc18e87aa21ddff04b87cc68c98"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md",
+    "beforeSha256": "34b9f1b1f34910118c8bb075a26cb6d303cd4b95a1c7158f8d4b339b0a41629f",
+    "afterSha256": "eb9f67fd1a6b8af2c78e95acf111da2843c0682a2b02762f8e538ee0dab47154"
+  },
+  {
+    "path": "projects/baiti/docs/ai-context/ENGINEERING_HANDOVER_2026-07-08.md",
+    "beforeSha256": "43e26669d046f785dbd95aaf622917aedc5884fab8722303de73bf16f1996c6c",
+    "afterSha256": "57c530aaa257b3612fadf1badc775d62f583208e7483a7f78e25475524b37df0"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/00_REPOSITORY_INVENTORY.md",
+    "beforeSha256": "dcb60d5f61f634d6aa60490527b2603026a7a6a9ce9c435039503946dd9b9904",
+    "afterSha256": "2342b18859ec06aa83edc9be16086e911a0ad46f50ba63e43ffc496793574a63"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/01_SRS.md",
+    "beforeSha256": "a4042d7db7f260da8c0e8c9c54ce2cdb9df3908ebd99b30c8197fd31652062bf",
+    "afterSha256": "d8a2bafc6d4b7098889c859bdd352a711b5d6ef64dc6e85c4da94b67dfc113be"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/03_ARCHITECTURE.md",
+    "beforeSha256": "da09c1431cf3558b1e107bdcf1bc707486a5978db6cc1815ab9d508e17eece2a",
+    "afterSha256": "b2f3a9c2413c3b8cec9e61fcd37fe43a19f4f95d7415dd0f583163d74d260710"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/07_IMPLEMENTATION_ROADMAP.md",
+    "beforeSha256": "7ff26c07fae4b77e12fc09b927b344b7d5ccde58eeaf1223d2c846e663bed880",
+    "afterSha256": "5e2c81baae2552804edf45161b98fe740415f9141fc6edef201ddaa6ae6e7fb4"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/08_ai_packets/PACKET_01_repo_bootstrap.md",
+    "beforeSha256": "fd85dc221d54f3840f5bedd29be52477cf18e8c939faa552d9dd5a9d84db56f0",
+    "afterSha256": "0cb37c97d59247051b73118114f412660b99ddf0dcf07e2a8b49342ad3d001c8"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/08_ai_packets/PACKET_04_entities_repositories.md",
+    "beforeSha256": "dbbc6a37d8da57b4575468b9c4c34eb57b1217dda1f6a7b24e72cb52f304ec49",
+    "afterSha256": "a7a1af384239771b04d5092bbe0b9960f1adc0654c481160fd577d3574190193"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/08_ai_packets/PACKET_07_frontend_shell.md",
+    "beforeSha256": "457218b80eb4b910f19dee1cc700a87e73f9740f442959865b51006bb96c67af",
+    "afterSha256": "98a618fb721edce2d03bbe132f83b695cd8b022f5ffa02db715c88df0da319c4"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/08_ai_packets/README.md",
+    "beforeSha256": "46a3a4af278b45dac669a427674a3b87b314d7f3d74b4f9ded1b4fd1b4dc7097",
+    "afterSha256": "c1a8c6bb9f80e6ae546d06718a2b092a30fbdb576a2f1d607a1ed264fed71837"
+  },
+  {
+    "path": "projects/baiti/docs/blueprint/README.md",
+    "beforeSha256": "9abec3c8513970c7cdd4572da012d2d435db8781d27dc540e06eca168179b16c",
+    "afterSha256": "4467096e1e28f499d48474ecd14bbd03f0c12c4f4ae24cdbcbe34bc260eb86c9"
+  },
+  {
+    "path": "projects/baiti/docs/plans/EXECUTION_PLAN_v1.md",
+    "beforeSha256": "fc61a54072b6b451b5d82d0ab1dcc1391ad814baf6226995bf2040c1565fce7c",
+    "afterSha256": "6e07bed9b7ad5d7c570690d593b5b6a56c6af685f0f5dc1755e16a6229b5a20c"
+  },
+  {
+    "path": "projects/baiti/docs/plans/FRONTEND_FOUNDATION_v1.md",
+    "beforeSha256": "7cae8b5064fed17a3a5e579045fd3b800d689f7359faab7eb07609a68f56f731",
+    "afterSha256": "2a75fe8b759326fc5148e01b55bc17d607ff62b976a6d6d0556eb845aee93181"
+  },
+  {
+    "path": "projects/baiti/docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md",
+    "beforeSha256": "c0128c548f22b445a807a7c7eafd78cd9b8874ccf06383b1cd42e353cb75584a",
+    "afterSha256": "aeb629aa8f26ed3bee1f128a33589daab2817a3ed29fd8a4c5f794f0a74bc419"
+  },
+  {
+    "path": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/SOURCE_AUDIT.md",
+    "beforeSha256": "0a3b4ca1d67dac1921ac1a76af294bf88ef9c19d347f6ecf0871c5ede2f4f7dc",
+    "afterSha256": "3cec093b428a13b144509e74b8b0cbff5e87aada5a79df7a1f9b2b7e14bb4719"
+  },
+  {
+    "path": "projects/baiti/docs/research/stakeholder-review-2026-10-22/README.md",
+    "beforeSha256": "c9d0b08d1b2b3992d28e54d39727b019ddd990466cf68bc730afcfe15031973c",
+    "afterSha256": "893ed1c286437e3da5220a9233ced2aad8915814f702290289a0d82237a49326"
+  },
+  {
+    "path": "projects/baiti/README.md",
+    "beforeSha256": "a70bb1279dbf3a56616bbd7c827bb3014b81d8bc8a3ca1cafc14515f46fd17fe",
+    "afterSha256": "15ff6cd8376ed210d5420da2efaae14a615dcf96b6f8f7fdd17957fa5be22a59"
+  }
+]

@@ -1,0 +1,496 @@
+{
+  "date": "2026-10-27",
+  "task": "Defer Docker/hosting/VPS; plan native PostgreSQL development",
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+  "protectedFiles": [
+    {
+      "path": "anep/Class Diagram.pdf",
+      "sha256": "f8ac2da1218d9c0a9a03dacc9e9db9ccea9e184fec6a275e5181fbe23134aa4e"
+    },
+    {
+      "path": "anep/erdiagram.pdf",
+      "sha256": "312e296d813f3ca4ae53038a50c2b132d2da6b2679115009da60b00746a40cd5"
+    },
+    {
+      "path": "anep/flowchart.pdf",
+      "sha256": "d92a0e5e2aebf3c785fc95c2e1060d3fde0d8b4e6fb95e44efe26cec0bcf53a8"
+    },
+    {
+      "path": "anep/md file/classDiagram.md",
+      "sha256": "b001809685da63a0307c2494008d67743f22c7bebe9bb93b43a67216051197dc"
+    },
+    {
+      "path": "anep/md file/erDiagram.md",
+      "sha256": "dbce072138e886bb88ba6ea3410e461cc32bf5cef8eceea8c91f31a0ed90ed9f"
+    },
+    {
+      "path": "anep/md file/flowchart.md",
+      "sha256": "b57bd1bcbd6f3aeb13be6c74d2e259cb0ccc399e16f06b8e0fc51a9ce6a2abc5"
+    },
+    {
+      "path": "anep/md file/sequeence diagram.md",
+      "sha256": "96e10f8c54402ffe9218f3a3f840bf7ac54bbc4bd267ce1781ebc9ad02d05cc2"
+    },
+    {
+      "path": "anep/sequeece.png",
+      "sha256": "9d806493ba7b340231dab239d19c6b371a9ecf317374fd76432f86d3b896b505"
+    },
+    {
+      "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+      "sha256": "06176702d76897d7223cbf74e4e08dfff7215fefc91050c9c6d25b1460af7457"
+    },
+    {
+      "path": "backend/mvnw",
+      "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+    },
+    {
+      "path": "backend/mvnw.cmd",
+      "sha256": "e44dd0f7334bccc2aa5e76f2443744eb5a46bfb8559839f229837c839d23d22d"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "0fd6c104591b3ab27187d1027312ea9637a3be15907b10e1c94f5277801988bc"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/BaitiApplication.java",
+      "sha256": "5bb9778aaba65d3a77627877e077af84aeedfcd6e77dbb851aca5e3975b87b5f"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/common/TenantAwareBaseEntity.java",
+      "sha256": "158e15d95c175c884074b710d116a668df1862a4ae04b33d03a2c28dd48499fe"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/community/Announcement.java",
+      "sha256": "d920cea2c150146a1fb07d8cc0f6fd201a1ba4215a0e0b1bdaadbc9b421c469f"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/community/AnnouncementRepository.java",
+      "sha256": "a22942ae8330e64330dc01c892a5d0200aafe32023e79a6075e4c1a802616bba"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/community/Event.java",
+      "sha256": "d34846b932dcd32322323539da6ac7e219cfd4f5c384f8ac932d7dcf41a887a3"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/community/EventRepository.java",
+      "sha256": "7646f5526793b66482ff5e19a02a53e337e348a12e1acbbebbc31145aac999f6"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/complaints/Complaint.java",
+      "sha256": "fe514527c3a4cfd3acbe191cc2e06ee672f8fcf3f237b378e40cf1eb0a68405a"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/complaints/ComplaintCategory.java",
+      "sha256": "f198b92b2d0c8adebef46693c71f4dcda7ba92724d1e441dc5e8fad10bb18a04"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/complaints/ComplaintCategoryRepository.java",
+      "sha256": "efd834bfa5a9a783e5c26e63abf96c561cd895c16e17f9440f71b8ef6c9d8f39"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/complaints/ComplaintRepository.java",
+      "sha256": "4f12c70abb5dc32aa517ff98e77bc891014cd650a5fa6cfa480afe7451d83154"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/complaints/ComplaintUpdate.java",
+      "sha256": "021262010c01799b9d087ea21cfacafc919e7997777bdea2eb7e8f2be52f7c2f"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/config/DataSourceConfig.java",
+      "sha256": "65b8ca7e63ce7a0943d7ec9097828d291a68798265519b3c80111eeab94ab55a"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/config/JpaConfig.java",
+      "sha256": "7945f63a70154bea9dc7f64a230c5013aef7f6a6f6e8aaa223d353c6b11dfec4"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/config/SecurityConfig.java",
+      "sha256": "caf8aff3d31a7cdd1d6cd6bc3a7121d51c08f451a2435d7eab6d518064da05c4"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/config/StartupDiagnostics.java",
+      "sha256": "16140893e4e3f9078ca0707533014d1d4212ca3018279570009c8c5ab7e90c03"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/facilities/Facility.java",
+      "sha256": "dbcf2a47b14ef9579a02a7a54291aa86f2d82346bd9484e55a1e5ce0a673a8de"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/facilities/FacilityBooking.java",
+      "sha256": "da3533819016940b2bb9fd899d55687de219f2c9fd73e7940d156f03e94f3325"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/facilities/FacilityBookingRepository.java",
+      "sha256": "c49c5f13ce3b5c420808291255029c07bd5aff687714fd22ba4fb8d36ace5b94"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/facilities/FacilityRepository.java",
+      "sha256": "a966170d117aac2778c85a7e9a5425cb991e3958a32ea1e64d06853f65cd255d"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/Bill.java",
+      "sha256": "ce8b7fe79eceaaf62dcd1df74040d477b88160169adac8b80bf9d49284f4f762"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/BillRepository.java",
+      "sha256": "e7defbf230b1454cd9f37807372e129dfe0bc3778be3f0dbb848562c0422e9fa"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/Payment.java",
+      "sha256": "da003faf460a9c5136e54fc595c492b5c23813e78a0b1de8f2a5e8f73de69c5d"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/PaymentMethod.java",
+      "sha256": "02092d4e64ffc83d91504f0d40264a4e6e660ad1f5260ae4c5c71ba958549f39"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/PaymentMethodRepository.java",
+      "sha256": "a1a79e9a906b485c09abee150bf9fdab7d11d4330adfefa86dd32944f366875b"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/finance/PaymentRepository.java",
+      "sha256": "d155ec43f172f3795a7a0da99c75b0d3ea07244f29bf905d787c78cbf7997e19"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/maintenance/MaintenanceRequest.java",
+      "sha256": "a5602deae0a7e68ea86e590a8fd9bb375c3913800f78c3663b23f84f863c9835"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/maintenance/MaintenanceRequestRepository.java",
+      "sha256": "a004d4f9a3cad318833477768bedd416777c612af05f1ceb5d41aa75c8a8d3b4"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/FamilyMember.java",
+      "sha256": "d2a8e4fd61f7e88393187a4c9c90408ff8a46ebcafa38debf037e93cc942aeb1"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/FamilyMemberRepository.java",
+      "sha256": "5f155afcc63c815c87cbae484cf30935cddd8955428158ed89e6062fa8d64262"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/Permission.java",
+      "sha256": "df0552ce2847ed9e7a82ea7d6128762060c415ecf0c565953ddda3f4c5b606dd"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/PermissionRepository.java",
+      "sha256": "079dfa384e92050cf48ec0d79ade0c30df6b6c7aacf00065d4e2292fefd7cad9"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/Resident.java",
+      "sha256": "942488100b3dd7fa037098a04222b40387caedfd0df031b44a75a2bed05ad4f0"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/ResidentRepository.java",
+      "sha256": "1217ffdac4e00c965d51ba5de9deb0883f6a56aad438f3b7f6571db84aeb18f7"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/Role.java",
+      "sha256": "925722652d21a8f75dc0b73771412b1637a5cc35e50d46fffd9763eca4a1b103"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/RoleRepository.java",
+      "sha256": "73f8203941eda899db674b5a0c5f4ca91f549c12983e99d7f2d38c907ec96462"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/User.java",
+      "sha256": "a0c4d35e9e81c181e1b7bb55346e7ebdfbd73f66180793da88d758ce6c03de83"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/people/UserRepository.java",
+      "sha256": "e6d1bda8527181a8294aaa63468015a99623816d4727c9f443f275e1e91902e5"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/property/Block.java",
+      "sha256": "05bdbcc39648508443d71350675c7ce6cb2fc333d5cf80967f7220abfeb50f9f"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/property/BlockRepository.java",
+      "sha256": "7ba6a4d36036bcb9f8f60c3b36c8318ec0dda62942f977a27597a4d1f502943c"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/property/Unit.java",
+      "sha256": "521b3c0b0c8fd34246aa1d6dcdbc59bceb6e6ed5637a230185eb3b289569f86f"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/property/UnitRepository.java",
+      "sha256": "00846fc3e8e01b3e54f2233d50e45f8b5ae0acbce543785132917b4b90e0624e"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/security/RefreshToken.java",
+      "sha256": "17c3ff214cbdea52033e5f9e315c150f56dc237ab2ea79ea56d08b7a3423122a"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/security/RefreshTokenRepository.java",
+      "sha256": "690774ab35dfbb47008418f8b721c10a9eac47fdc56bb137f463471e1955baaa"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/security/SuperAdmin.java",
+      "sha256": "8e4fae15968de970995b856ab0d852338a3421d92a09119f3e8777a38d6477b3"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/security/SuperAdminRepository.java",
+      "sha256": "5aa6ed82a510351008a462be852144e4f4f6418c267a946ecd324616a31fef63"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/system/ActivityLog.java",
+      "sha256": "974897afd3953cd910249cdc5eb1ead9d8e8b37a198d54d2a511470609163806"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/system/ActivityLogRepository.java",
+      "sha256": "561f939bdc066cba26a332fed20653979bbf9771229d71cf8d5968ea6aacb746"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/system/Notification.java",
+      "sha256": "b3f18b737e35728f9045b771a6e0be0e7506b3e3672c8033f69e44a22f4ae047"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/system/NotificationRepository.java",
+      "sha256": "9942be712cf1e5627c889433e9cfda76cfc19f08ee0a75d25723f0f2cec9dd23"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/tenancy/Tenant.java",
+      "sha256": "11c9bba8a2423a1dbe63855951e873b782db0138cc906bcab80bfa1383d0f6ee"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/tenancy/TenantRepository.java",
+      "sha256": "1460ee3f18ced15535f3dd06a08c82c285d9e52f5068ae5b261d0501067e6c0d"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/visitors/Visitor.java",
+      "sha256": "2e55d0d1f00c095a51c43d801cdf673b8913c97c9e5a7e06c2cd62bc04307ab3"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/visitors/VisitorPreRegistration.java",
+      "sha256": "3e56af5db98a504dd86bc499cfd2a9652d6ce210f20d589a8d7a5ef1d834c6bb"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/visitors/VisitorPreRegistrationRepository.java",
+      "sha256": "7dce6dfa64ffbbc1fd63cdded99d80bd25d91123c639c73e20fed1731b211d60"
+    },
+    {
+      "path": "backend/src/main/java/my/baiti/visitors/VisitorRepository.java",
+      "sha256": "0cf0377790dd30c7c382ac77b374c6dd9ea92d23bb5eb90f50f8be60b784eaf4"
+    },
+    {
+      "path": "backend/src/main/resources/application-dev.yml",
+      "sha256": "ac419c76ff8f131e7224b651750ff93ed36d42c743d07a0f0388200c6ced768d"
+    },
+    {
+      "path": "backend/src/main/resources/application-prod.yml",
+      "sha256": "e33140505e13db206fb7a4fdf0eeb616d6371bbb66d102a0ef8140870ca23f38"
+    },
+    {
+      "path": "backend/src/main/resources/application-test.yml",
+      "sha256": "5db3d0c5c1baf3c804852b8b723f6f01d140de28605b23be21a2881728de9a4f"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "eea140588859214e80e2dee085e52142d0f04e1802413a77a16cdb6ab137bf44"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/.gitkeep",
+      "sha256": "acf096d7456a47da4d1950b5f5af85dd59da0fe49837d14e27100f71a0700f2b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__baseline_extensions_and_grants.sql",
+      "sha256": "5242b593a52d07485a8b376ec7b11580dc4aaa547ffa52b21b87738280e21e86"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__units.sql",
+      "sha256": "98a48b3fe1c13a92215bfe0f633071868f50777877492b3735f2fcb079bd2a16"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__residents.sql",
+      "sha256": "753f366f547b36b1f1ec72387af9bc5bdf46b8cfff9c73bf481cb7ff32b1fa40"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V12__family_members.sql",
+      "sha256": "02c5f67b6cf1a1040cb95d3815ccbb417d919c8b8c0ddf373ff7a4c096b163b2"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V13__payment_methods.sql",
+      "sha256": "402f0bb364ff1585bca7afc12f76752b287ee02d7d720e763868b824fa5ecf39"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V14__bills.sql",
+      "sha256": "50cccfbd0a1f7414afccb87401888e6544b5a4dcbd1a34da334a912fb75d5137"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V15__payments.sql",
+      "sha256": "e59e83bafa7e7116e87960857a49e59fe7298baee718d62250cf1e42e9bc7beb"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V16__complaint_categories.sql",
+      "sha256": "3e1a5910b820ba8bd5e2fa28027fcc39f09836303402cddbe219f0fc7bc1c3e9"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V17__complaints.sql",
+      "sha256": "53b7b1f905b6356d67f3208aa34aa7156af74b5d28338be6dc4e99e394ffdd03"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V18__complaint_updates.sql",
+      "sha256": "753ed2f8116550363489f8a901c7ae26713e3556e788b89daa909c535e1f3d6e"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V19__maintenance_requests.sql",
+      "sha256": "23bf1c10c62e737bb370e69f725a130c47f2d47f1218dfa251be278d45565e38"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__tenants.sql",
+      "sha256": "482a9ef78899674d52eae7ca5fc8a2396b52fe713a14f145afdad8a2396b47a1"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V20__facilities.sql",
+      "sha256": "8392d300db12bff8851b1ad9c7b0b5930649f8f8c2a60b1d18fe2f1b7ea77b66"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V21__facility_bookings.sql",
+      "sha256": "96ab4691d14a7452083b04674181220e3de4bab30fb3a7a0be118b46708864e5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V22__announcements.sql",
+      "sha256": "0c6741f8f81d64b8f936b0b0e8e2ef15d2885430730ccd07b0d0a5a43c940d53"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V23__events.sql",
+      "sha256": "a9a93a8baa833adf08b2e3e60242d17b7500891f7561970af94ed769e7df99e3"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V24__visitor_pre_registrations.sql",
+      "sha256": "b69f87501abebb6f6770839d7a949b84a1a40eb2763118dcf2a665c3ed36875b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V25__visitors.sql",
+      "sha256": "38e11be7789e6611ae7a827185a5e9209f8bb9a4cc851baeb59f1299fecbfb21"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V26__notifications.sql",
+      "sha256": "804329211af20a2486a6a629150dba4211c1c6e5fe2a3c0da71db53396c47a33"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V27__activity_logs.sql",
+      "sha256": "48df62df4c540122730af20ddf9e9e024aa679f4e7aea787f3c7be384d0681ab"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V28__enable_rls.sql",
+      "sha256": "a1a24fd2d2e843468bfb42a57298d6a434122f20717304d40a2a6d709a01a214"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__super_admins.sql",
+      "sha256": "6ca024729e6938439a5fd5ceecde910d7bd59387feb21a84d77520db7f1aa7fa"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__permissions.sql",
+      "sha256": "648763f74380dba84d00284bbf56dc09e94ba2c377760b2e9dcffa8c18074ded"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__roles.sql",
+      "sha256": "f113629f3ad8af23571418ddcd1b7f14810d1ea6cf03450e98955823f49df983"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__roles_permissions.sql",
+      "sha256": "79c86d04e5e4ee42ec4698d73e24da42dd1a67003841044c6e88dbc30c2e7063"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__users.sql",
+      "sha256": "6bc4a2319bc6e2775d7bb153161c90121898df52317bff650c4953a205aa974b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__refresh_tokens.sql",
+      "sha256": "a5b7c09300d3188724725337f1adeedcd3e4093cf7ff26fe6db288b23690a4a5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__blocks.sql",
+      "sha256": "acba49864b036d6830a9f6564414c601e3226b0e65963091b87eddd97a517a39"
+    },
+    {
+      "path": "backend/src/test/java/my/baiti/HealthIT.java",
+      "sha256": "0fbcf4595c58a6c6357f087d797bd0266ede116e4d21c7f8519255e46293e990"
+    },
+    {
+      "path": "docs/blueprint/04_DATABASE_DESIGN.md",
+      "sha256": "a6c8e06207b7e6bda59915f44512acc074f11521d238b754673d102fd2418864"
+    },
+    {
+      "path": "infra/db-init/01_roles.sh",
+      "sha256": "11f3a1f3ed4d0e4f26acad599f970b5db56fdb87608d50bfad4a12e8d6880c79"
+    },
+    {
+      "path": "infra/docker-compose.yml",
+      "sha256": "f564925075308f2cf3c730f634fae4c9d5d10b59dade52789ab856207a3b351a"
+    }
+  ],
+  "initialGitStatus": [
+    " M .gitignore",
+    " D .gitmessage",
+    " M CLAUDE.md",
+    " M CURRENT_MODULE_STATE.md",
+    " D \"MyComunity 1.0 data model.pdf\"",
+    " D MyComunity_PLAN.txt",
+    " M README.md",
+    " M backend/src/main/resources/db/migration/V18__complaint_updates.sql",
+    " M docs/adr/0001-project-naming.md",
+    " M docs/ai-context/00_PROJECT_SOURCE_OF_TRUTH.md",
+    " M docs/ai-context/01_CURRENT_STATUS.md",
+    " M docs/ai-context/02_SESSION_HISTORY/2026-07-07_blueprint_session.md",
+    " M docs/ai-context/02_SESSION_HISTORY/2026-07-08_bootstrap_session.md",
+    " M docs/ai-context/02_SESSION_HISTORY/2026-07-25_frontend_foundation_strategy.md",
+    " D docs/ai-context/03_BUG_HISTORY/failed_attempts.md",
+    " D docs/ai-context/03_BUG_HISTORY/resolved_bugs.md",
+    " D docs/ai-context/03_BUG_HISTORY/unresolved_bugs.md",
+    " D docs/ai-context/04_DATABASE_STATE/migration_status.md",
+    " D docs/ai-context/04_DATABASE_STATE/schema_assumptions.md",
+    " D docs/ai-context/04_DATABASE_STATE/seeders_status.md",
+    " D docs/ai-context/06_TESTING_EVIDENCE/browser_verification.md",
+    " D docs/ai-context/06_TESTING_EVIDENCE/playwright_results.md",
+    " D docs/ai-context/06_TESTING_EVIDENCE/test_commands.md",
+    " M docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md",
+    " M docs/ai-context/08_DOC_ALIGNMENT/documentation_inventory.md",
+    " M docs/ai-context/ENGINEERING_HANDOVER_2026-07-08.md",
+    " M docs/ai-context/README.md",
+    " D docs/audits/BAITI_LAUNCH_PROMPT.md",
+    " D docs/audits/PROJECT_STATE_AUDIT_2026-05-19.md",
+    " M docs/blueprint/00_REPOSITORY_INVENTORY.md",
+    " M docs/blueprint/01_SRS.md",
+    " M docs/blueprint/03_ARCHITECTURE.md",
+    " M docs/blueprint/07_IMPLEMENTATION_ROADMAP.md",
+    " M docs/blueprint/08_ai_packets/PACKET_01_repo_bootstrap.md",
+    " M docs/blueprint/08_ai_packets/PACKET_04_entities_repositories.md",
+    " M docs/blueprint/08_ai_packets/PACKET_07_frontend_shell.md",
+    " M docs/blueprint/08_ai_packets/README.md",
+    " M docs/blueprint/README.md",
+    " M docs/plans/EXECUTION_PLAN_v1.md",
+    " D meeting/01_MEETING_BRIEF.md",
+    " D meeting/02_STACK_RATIONALE.md",
+    " D meeting/03_SPRINGBOOT_REFRESHER.md",
+    " D meeting/04_REACT_REFRESHER.md",
+    " D meeting/05_OUTCOME.md",
+    "?? anep/",
+    "?? archive/",
+    "?? docs/README.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-16_workspace_reorganization.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_gemini_reconciliation.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_stakeholder_research_pack.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_workspace_file_organization.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-26_anep_diagram_review.md",
+    "?? docs/ai-context/02_SESSION_HISTORY/2026-10-27_planning_readiness_and_erds.md",
+    "?? docs/ai-context/03_BUG_HISTORY/README.md",
+    "?? docs/ai-context/04_DATABASE_STATE/README.md",
+    "?? docs/ai-context/06_TESTING_EVIDENCE/README.md",
+    "?? docs/audits/anep-review-2026-10-26/",
+    "?? docs/audits/consolidated-erd-2026-10-27/",
+    "?? docs/audits/file-organization-2026-10-22/",
+    "?? docs/audits/readiness-2026-10-27/",
+    "?? docs/collaboration/",
+    "?? docs/database/consolidated-erd/",
+    "?? docs/plans/ACTOR_REGISTER_2026-10-27.md",
+    "?? docs/plans/ANEP_ERD_CONSOLIDATION_2026-10-26.md",
+    "?? docs/plans/FRONTEND_FOUNDATION_v1.md",
+    "?? docs/plans/IMPLEMENTATION_READINESS_2026-10-27.md",
+    "?? docs/plans/READINESS_REGISTERS_2026-10-27.json",
+    "?? docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md",
+    "?? docs/references/",
+    "?? docs/research/",
+    "?? tools/"
+  ]
+}

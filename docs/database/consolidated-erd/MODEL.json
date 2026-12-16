@@ -1,0 +1,7477 @@
+{
+  "date": "2026-10-27",
+  "status": "Logical proposal only; not applied schema or runtime proof",
+  "tables": [
+    {
+      "name": "units",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V10__units.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "block_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "blocks",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "unit_no",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "floor_no",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "street_address",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "postcode",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ],
+      "note": "House/lot identity stays separate from portal account and occupancy."
+    },
+    {
+      "name": "residents",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V11__residents.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "email",
+          "type": "citext",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "resident_type",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "occupancy_started_on",
+          "type": "date",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "occupancy_ended_on",
+          "type": "date",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ],
+      "note": "Verification comes from the associated request/decision lifecycle, not the role name."
+    },
+    {
+      "name": "family_members",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V12__family_members.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "relationship",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "age",
+          "type": "smallint",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "contact_no",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "payment_methods",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V13__payment_methods.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "bills",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V14__bills.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "billing_month",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "bill_type",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "cancelled_reason",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "billing_enrollment_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "billing_enrollments",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        }
+      ],
+      "note": "Keep unit_id/month/type uniqueness. Historical bills retain their responsible enrollment; backfill/NOT NULL rules need migration design."
+    },
+    {
+      "name": "payments",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V15__payments.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "bill_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "bills",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing",
+          "proposedNullable": true
+        },
+        {
+          "name": "amount_paid",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "payment_method_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "payment_methods",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "receipt_no",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "proof_file",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "payer_party_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "billing_parties",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_intent_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "payment_intents",
+          "refField": "id",
+          "source": "proposed",
+          "note": "",
+          "unique": true
+        }
+      ],
+      "note": "Append-only receipt records. Existing resident_id is required; supporting nonresident payers needs an explicit future nullability/backfill change, not a dummy resident."
+    },
+    {
+      "name": "complaint_categories",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V16__complaint_categories.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "complaints",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V17__complaints.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "complaint_categories",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "submitted_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "complaint_updates",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V18__complaint_updates.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "complaint_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "complaints",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "maintenance_requests",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V19__maintenance_requests.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "requested_by",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "priority",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "facilities",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V20__facilities.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "rules",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "facility_bookings",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V21__facility_bookings.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "facility_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "facilities",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "booking_date",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "time_slot",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "approved_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "announcements",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V22__announcements.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "posted_by",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "attachment",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "target_audience",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "posted_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ],
+      "note": "Extend the existing target_audience contract with an explicit applicant/public audience through an approved constraint change. Never widen ALL silently."
+    },
+    {
+      "name": "events",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V23__events.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "start_date",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "end_date",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "visitor_pre_registrations",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V24__visitor_pre_registrations.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "visitor_name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "visit_date",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "approval_code",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "visitors",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V25__visitors.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "pre_registration_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "visitor_pre_registrations",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "vehicle_no",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "visit_reason",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "entry_time",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "exit_time",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V26__notifications.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "is_read",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "activity_logs",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V27__activity_logs.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "detail",
+          "type": "jsonb",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "ip_address",
+          "type": "inet",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "tenants",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "PLATFORM",
+      "source": "backend/src/main/resources/db/migration/V2__tenants.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "slug",
+          "type": "citext",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "postcode",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "has_guardhouse",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ],
+      "note": "TAMAN maps to tenants. Guardhouse capability is off unless a real facility/operator exists."
+    },
+    {
+      "name": "super_admins",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "PLATFORM",
+      "source": "backend/src/main/resources/db/migration/V3__super_admins.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "email",
+          "type": "citext",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "last_login_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "permissions",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V4__permissions.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "module",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V5__roles.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "is_system",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "roles_permissions",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V6__roles_permissions.sql",
+      "fields": [
+        {
+          "name": "role_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "ref": "roles",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "permission_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "ref": "permissions",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V7__users.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "email",
+          "type": "citext",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "role_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "roles",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "must_change_password",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "last_login_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "refresh_tokens",
+      "status": "EXISTING",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V8__refresh_tokens.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "token_hash",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "family_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "rotated_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        }
+      ]
+    },
+    {
+      "name": "blocks",
+      "status": "EXTEND",
+      "stage": "FOUNDATION",
+      "scope": "TENANT",
+      "source": "backend/src/main/resources/db/migration/V9__blocks.sql",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "existing"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "existing"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "existing"
+        },
+        {
+          "name": "group_kind",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ],
+      "note": "Keep IDs; label street/phase groups appropriately for the landed pilot."
+    },
+    {
+      "name": "document_objects",
+      "status": "NEW",
+      "stage": "CORE",
+      "scope": "TENANT",
+      "note": "Private object metadata. Purpose-specific access, redaction, deletion and retention policies remain to be finalized.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "uploaded_by_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "storage_key",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "retention_until",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "residency_verifications",
+      "status": "NEW",
+      "stage": "CORE",
+      "scope": "TENANT",
+      "note": "One row per application/review cycle. Rejected/revoked/moved-out states never imply fee liability.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "submitted_by_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reviewed_by_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "proof_document_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "document_objects",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "decided_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "billing_parties",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "The liable/paying party need not be a currently verified occupant or have a portal login.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "contact_ref",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "billing_accounts",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "House-linked account, not one account/invoice per login.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "account_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "billing_enrollments",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Effective-dated responsibility and fee terms. Overlap, proration and liability rules require owner decisions.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "billing_account_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "billing_accounts",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "liable_party_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "billing_parties",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "fee_amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "billing_basis",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "valid_from",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "valid_to",
+          "type": "date",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "gateway_accounts",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "RA-owned merchant relationship. credential_ref is an opaque configuration reference, never a credential value.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "merchant_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "credential_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "payment_intents",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "A checkout/payment attempt is not a confirmed receipt.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "bill_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "bills",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "gateway_account_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "gateway_accounts",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider_intent_ref",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "idempotency_key",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "gateway_events",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Deduplicate by actual provider/account/event contract. Unknown events can be quarantined before an intent is matched.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "gateway_account_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "gateway_accounts",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_intent_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "payment_intents",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider_event_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payload_fingerprint",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "received_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "processing_status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "bill_credits",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Credit reduces receivable principal. It does not require an existing payment.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "bill_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "bills",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "issued_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "payment_reversals",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Invalidates an erroneous receipt; do not also subtract the same value as a refund. Full/partial policy is unresolved.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "payments",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reversed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "refunds",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Actual returned cash; cumulative refundable amount and reversal overlap require transaction-level controls.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "payments",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider_ref",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "funds",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Ledger balance derived from dated, classified movements. No automatic claim of live bank balance.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "opening_balance",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "opening_as_of",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "payment_fund_allocations",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Allocation totals equal the accepted receipt under the agreed gross/net fee policy. Corrections follow original fund splits.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "payments",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "fund_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "funds",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "expenses",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Approval is not cash payment. Approval quorum and conflicts remain operating decisions.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "receipt_document_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "document_objects",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "approved_by_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "expense_payments",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "Only recorded paid outflows reduce cash. A bill/expense can be funded through multiple payment rows.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "expense_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "expenses",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "fund_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "funds",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "payment_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "fund_transfers",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "From and to differ; transfer changes fund positions, not aggregate cash.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "from_fund_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "funds",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "to_fund_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "funds",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "transferred_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "fund_reconciliations",
+      "status": "NEW",
+      "stage": "FINANCE",
+      "scope": "TENANT",
+      "note": "A dated reconciliation record, not a bank API or proof of every posted movement.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "fund_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "funds",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "as_of",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "recorded_balance",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "checked_balance",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reviewed_by_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "reconciled_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "notification_preferences",
+      "status": "NEW",
+      "stage": "COMMS",
+      "scope": "TENANT",
+      "note": "Preference/permission is scoped by purpose and channel; safety responder consent is separate.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "consent_recorded_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "transactional_outbox",
+      "status": "NEW",
+      "stage": "COMMS",
+      "scope": "TENANT",
+      "note": "aggregate_id is correlation metadata, NOT a polymorphic FK. Write the event atomically with its source transition.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "event_type",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "aggregate_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "idempotency_key",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "safe_payload",
+          "type": "jsonb",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "next_attempt_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "notification_deliveries",
+      "status": "NEW",
+      "stage": "COMMS",
+      "scope": "TENANT",
+      "note": "Provider delivery is distinct from a person acknowledging an incident. Retry and deduplication need explicit tests.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "outbox_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "transactional_outbox",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "recipient_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "attempt_count",
+          "type": "integer",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider_message_ref",
+          "type": "text",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "delivered_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "platform_activity_logs",
+      "status": "NEW",
+      "stage": "COMMS",
+      "scope": "PLATFORM",
+      "note": "Platform/unknown-tenant audit scope. Proposed access is narrow and privileged; it must not inherit broad app grants.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "super_admin_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "super_admins",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "target_tenant_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "safe_detail",
+          "type": "jsonb",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "pickup_points",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Porch or authorized hub. Guard post requires the actual capability and operator permission.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "instructions",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "marketplace_listings",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Food and service discovery share the listing model. Carpool is intentionally excluded. Private seller compliance records require a separate accepted evidence policy before launch.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "seller_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "pickup_point_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "pickup_points",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "listing_type",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "price",
+          "type": "numeric(12,2)",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "preorder_slots",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Reserved quantities must be checked atomically against capacity, including cancellation/retry.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "listing_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "marketplace_listings",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "cutoff_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "marketplace_orders",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Proposed first slice is single-seller reservation/direct settlement. Pending reservation is not a paid receipt.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "buyer_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "seller_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "pickup_point_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "pickup_points",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "request_key",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "total",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "marketplace_order_items",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Retain the agreed price/title. Enforce same seller, listing/slot match and quantity rules.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "marketplace_orders",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "listing_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "marketplace_listings",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "preorder_slot_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "preorder_slots",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "unit_price_snapshot",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "title_snapshot",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "neighbor_vouches",
+      "status": "NEW",
+      "stage": "COMMERCE",
+      "scope": "TENANT",
+      "note": "Starter design permits an eligible completed-order endorsement, not an unverified public rating. No self-vouch; moderation/revocation required. Non-order service vouching remains unresolved.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "marketplace_orders",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "from_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "to_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "endorsement_type",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "sos_responder_enrollments",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Opt-in eligibility is not proof of real-time physical presence or emergency duty.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "consented_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "available_until",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "sos_incidents",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Separate safety pilot. Resolve consent/location basis and operations before selecting nearest-neighbor thresholds.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "triggered_by_resident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "residents",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "units",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "latitude",
+          "type": "numeric(9,6)",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "longitude",
+          "type": "numeric(9,6)",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "triggered_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "resolved_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "sos_recipients",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Record the actual selection and human response. Delivery events correlate through outbox metadata; no fictional hard FK from aggregate_id.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "incident_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "sos_incidents",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "responder_enrollment_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "sos_responder_enrollments",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "selected_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "acknowledged_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "response_status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "patrol_checkpoints",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Authorized checkpoint location; static QR and GPS do not prove presence.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "qr_token_hash",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "latitude",
+          "type": "numeric(9,6)",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "longitude",
+          "type": "numeric(9,6)",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "patrol_sessions",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Actual SRS versus informal-watch operating rules are not selected by this ERD.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "led_by_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "patrol_members",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "patrol_sessions",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "patrol_scans",
+      "status": "NEW",
+      "stage": "SAFETY",
+      "scope": "TENANT",
+      "note": "Deduplicate offline uploads; device observation time and server receipt time remain distinct.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "patrol_sessions",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "checkpoint_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "patrol_checkpoints",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "scanned_by_user_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "client_event_id",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "observed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "received_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "subscription_plans",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "PLATFORM",
+      "note": "No price or hosting budget is selected. This is platform SaaS billing, separate from resident dues.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "period_amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "billing_interval",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "ra_subscriptions",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "PLATFORM",
+      "note": "Customer tenant reference is not a blanket exemption from tenant authorization. Requires its own privileged/self-service policy.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "customer_tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "plan_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "subscription_plans",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "starts_on",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "ends_on",
+          "type": "date",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "subscription_invoices",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "PLATFORM",
+      "note": "Never mix platform subscription revenue with RA resident funds.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "ra_subscriptions",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "period_start",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "period_end",
+          "type": "date",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "subscription_payments",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "PLATFORM",
+      "note": "Separate platform merchant reconciliation and correction contract required before implementation.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "invoice_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "subscription_invoices",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "provider_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "listing_promotions",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "TENANT",
+      "note": "Models placement/approval only; charging/refund links remain unresolved. Do not infer paid status from a pinned flag.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "listing_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "marketplace_listings",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "approved_by_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "local_advertisers",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "TENANT",
+      "note": "Business advertiser identity is separate from a resident seller.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "business_contact_ref",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "local_advertisements",
+      "status": "NEW",
+      "stage": "DEFERRED_COMMERCIAL",
+      "scope": "TENANT",
+      "note": "Placement/approval concept only; no resident tracking radius or campaign payment contract is approved.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "tenants",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "advertiser_id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": false,
+          "ref": "local_advertisers",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "approved_by_user_id",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "ref": "users",
+          "refField": "id",
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": "Audit stamp; not a foreign key"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "nullable": true,
+          "pk": false,
+          "source": "proposed",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "01-identity-property",
+      "title": "Community, identity and address verification",
+      "subtitle": "Core RA foundation - existing schema plus proposed extensions",
+      "names": [
+        "tenants",
+        "super_admins",
+        "roles",
+        "permissions",
+        "roles_permissions",
+        "users",
+        "refresh_tokens",
+        "blocks",
+        "units",
+        "residents",
+        "family_members",
+        "residency_verifications",
+        "document_objects"
+      ],
+      "selections": {
+        "tenants": [
+          "id",
+          "slug",
+          "name",
+          "status",
+          "postcode",
+          "has_guardhouse"
+        ],
+        "super_admins": [
+          "id",
+          "email",
+          "status"
+        ],
+        "roles": [
+          "id",
+          "tenant_id",
+          "name"
+        ],
+        "permissions": [
+          "id",
+          "code",
+          "module"
+        ],
+        "roles_permissions": [
+          "role_id",
+          "permission_id",
+          "tenant_id"
+        ],
+        "users": [
+          "id",
+          "tenant_id",
+          "role_id",
+          "name",
+          "email",
+          "status"
+        ],
+        "refresh_tokens": [
+          "id",
+          "user_id",
+          "family_id",
+          "expires_at",
+          "revoked_at"
+        ],
+        "blocks": [
+          "id",
+          "tenant_id",
+          "name",
+          "group_kind"
+        ],
+        "units": [
+          "id",
+          "block_id",
+          "unit_no",
+          "street_address",
+          "postcode"
+        ],
+        "residents": [
+          "id",
+          "user_id",
+          "unit_id",
+          "resident_type",
+          "status",
+          "occupancy_started_on",
+          "occupancy_ended_on"
+        ],
+        "family_members": [
+          "id",
+          "resident_id",
+          "name",
+          "relationship"
+        ],
+        "residency_verifications": [
+          "id",
+          "resident_id",
+          "submitted_by_user_id",
+          "reviewed_by_user_id",
+          "proof_document_id",
+          "status",
+          "decided_at"
+        ],
+        "document_objects": [
+          "id",
+          "uploaded_by_user_id",
+          "storage_key",
+          "purpose",
+          "status"
+        ]
+      },
+      "references": [],
+      "notes": [
+        "Committee and resident permissions can coexist in the existing composite-role model; a user-role pivot is not assumed.",
+        "Verification belongs to a residency record, not an RA membership or debt obligation.",
+        "Platform SuperAdmin stays separate; absence of a line does not imply unrestricted access."
+      ]
+    },
+    {
+      "id": "02-billing-collections",
+      "title": "Billing responsibility and confirmed collections",
+      "subtitle": "Proposed RA finance slice - account liability is separate from occupancy",
+      "names": [
+        "units",
+        "users",
+        "residents",
+        "billing_parties",
+        "billing_accounts",
+        "billing_enrollments",
+        "bills",
+        "payment_methods",
+        "payments",
+        "gateway_accounts",
+        "payment_intents",
+        "gateway_events"
+      ],
+      "selections": {
+        "units": [
+          "id",
+          "unit_no"
+        ],
+        "users": [
+          "id",
+          "name"
+        ],
+        "residents": [
+          "id",
+          "user_id",
+          "unit_id",
+          "status"
+        ],
+        "billing_parties": [
+          "id",
+          "user_id",
+          "name"
+        ],
+        "billing_accounts": [
+          "id",
+          "unit_id",
+          "account_ref",
+          "status"
+        ],
+        "billing_enrollments": [
+          "id",
+          "billing_account_id",
+          "liable_party_id",
+          "fee_amount",
+          "valid_from",
+          "valid_to",
+          "status"
+        ],
+        "bills": [
+          "id",
+          "unit_id",
+          "billing_enrollment_id",
+          "billing_month",
+          "bill_type",
+          "amount",
+          "due_date",
+          "status"
+        ],
+        "payment_methods": [
+          "id",
+          "name"
+        ],
+        "payments": [
+          "id",
+          "bill_id",
+          "resident_id",
+          "payer_party_id",
+          "payment_intent_id",
+          "amount_paid",
+          "paid_at"
+        ],
+        "gateway_accounts": [
+          "id",
+          "provider",
+          "merchant_ref",
+          "status"
+        ],
+        "payment_intents": [
+          "id",
+          "bill_id",
+          "gateway_account_id",
+          "idempotency_key",
+          "amount",
+          "status"
+        ],
+        "gateway_events": [
+          "id",
+          "gateway_account_id",
+          "payment_intent_id",
+          "provider_event_ref",
+          "processing_status"
+        ]
+      },
+      "references": [
+        "units",
+        "users",
+        "residents"
+      ],
+      "notes": [
+        "Keep existing unit/month/type bill uniqueness; do not invoice every household login.",
+        "A payment intent or webhook is not a confirmed payment. Validate provider account, amount, currency and event identity.",
+        "payments.resident_id is currently NOT NULL; allowing nonresident payers is a proposed future change, shown with a star."
+      ]
+    },
+    {
+      "id": "03-funds-corrections",
+      "title": "Funds, expenses and financial corrections",
+      "subtitle": "Proposed ledger relationships - balances require accepted posting rules",
+      "names": [
+        "users",
+        "document_objects",
+        "bills",
+        "payments",
+        "bill_credits",
+        "payment_reversals",
+        "refunds",
+        "funds",
+        "payment_fund_allocations",
+        "expenses",
+        "expense_payments",
+        "fund_transfers",
+        "fund_reconciliations"
+      ],
+      "selections": {
+        "users": [
+          "id",
+          "name"
+        ],
+        "document_objects": [
+          "id",
+          "storage_key",
+          "purpose"
+        ],
+        "bills": [
+          "id",
+          "amount",
+          "status"
+        ],
+        "payments": [
+          "id",
+          "bill_id",
+          "amount_paid",
+          "paid_at"
+        ],
+        "bill_credits": [
+          "id",
+          "bill_id",
+          "amount",
+          "reason"
+        ],
+        "payment_reversals": [
+          "id",
+          "payment_id",
+          "amount",
+          "reason"
+        ],
+        "refunds": [
+          "id",
+          "payment_id",
+          "amount",
+          "status",
+          "paid_at"
+        ],
+        "funds": [
+          "id",
+          "name",
+          "opening_balance",
+          "opening_as_of",
+          "currency"
+        ],
+        "payment_fund_allocations": [
+          "id",
+          "payment_id",
+          "fund_id",
+          "amount"
+        ],
+        "expenses": [
+          "id",
+          "receipt_document_id",
+          "approved_by_user_id",
+          "amount",
+          "status"
+        ],
+        "expense_payments": [
+          "id",
+          "expense_id",
+          "fund_id",
+          "amount",
+          "paid_at"
+        ],
+        "fund_transfers": [
+          "id",
+          "from_fund_id",
+          "to_fund_id",
+          "amount"
+        ],
+        "fund_reconciliations": [
+          "id",
+          "fund_id",
+          "reviewed_by_user_id",
+          "as_of",
+          "recorded_balance",
+          "checked_balance"
+        ]
+      },
+      "references": [
+        "users",
+        "document_objects",
+        "bills",
+        "payments"
+      ],
+      "notes": [
+        "Credit note reduces receivable; reversal invalidates a receipt; refund records cash returned. Never blindly subtract all three.",
+        "Expense approval is not expense payment. Transfers leave aggregate cash unchanged.",
+        "Refund/reversal overlap, fund splits, provider fees and correction posting must be specified and tested before DDL.",
+        "Transparency is a redacted projection with as-of/reconciliation dates, not an automatically verified live bank balance."
+      ]
+    },
+    {
+      "id": "04-community-operations",
+      "title": "Complaints, maintenance, facilities and visitors",
+      "subtitle": "Retained foundation modules - no deletion because the short stakeholder ERD omitted them",
+      "names": [
+        "users",
+        "units",
+        "residents",
+        "complaint_categories",
+        "complaints",
+        "complaint_updates",
+        "maintenance_requests",
+        "facilities",
+        "facility_bookings",
+        "visitor_pre_registrations",
+        "visitors"
+      ],
+      "selections": {
+        "users": [
+          "id",
+          "name"
+        ],
+        "units": [
+          "id",
+          "unit_no"
+        ],
+        "residents": [
+          "id",
+          "unit_id",
+          "name"
+        ],
+        "complaint_categories": [
+          "id",
+          "name"
+        ],
+        "complaints": [
+          "id",
+          "resident_id",
+          "unit_id",
+          "category_id",
+          "title",
+          "status"
+        ],
+        "complaint_updates": [
+          "id",
+          "complaint_id",
+          "user_id",
+          "message"
+        ],
+        "maintenance_requests": [
+          "id",
+          "unit_id",
+          "requested_by",
+          "description",
+          "status"
+        ],
+        "facilities": [
+          "id",
+          "name",
+          "status"
+        ],
+        "facility_bookings": [
+          "id",
+          "facility_id",
+          "resident_id",
+          "status",
+          "booking_date"
+        ],
+        "visitor_pre_registrations": [
+          "id",
+          "resident_id",
+          "visit_date",
+          "approval_code",
+          "status"
+        ],
+        "visitors": [
+          "id",
+          "resident_id",
+          "pre_registration_id",
+          "status",
+          "entry_time",
+          "exit_time"
+        ]
+      },
+      "references": [
+        "users",
+        "units",
+        "residents"
+      ],
+      "notes": [
+        "Retained source models are not implemented controller/service workflows.",
+        "Complaint update actor uses the preserved local V18 user_id correction, not the duplicate updated_by name.",
+        "Guard and facility workflows stay capability-gated for a landed guardless pilot."
+      ]
+    },
+    {
+      "id": "05-comms-audit",
+      "title": "Announcements, notifications and audit boundaries",
+      "subtitle": "Shared service foundations - durable delivery is a proposed addition",
+      "names": [
+        "tenants",
+        "users",
+        "super_admins",
+        "document_objects",
+        "announcements",
+        "events",
+        "notifications",
+        "notification_preferences",
+        "transactional_outbox",
+        "notification_deliveries",
+        "activity_logs",
+        "platform_activity_logs"
+      ],
+      "selections": {
+        "tenants": [
+          "id",
+          "name"
+        ],
+        "users": [
+          "id",
+          "name"
+        ],
+        "super_admins": [
+          "id",
+          "email"
+        ],
+        "document_objects": [
+          "id",
+          "uploaded_by_user_id",
+          "purpose",
+          "storage_key"
+        ],
+        "announcements": [
+          "id",
+          "posted_by",
+          "title",
+          "target_audience"
+        ],
+        "events": [
+          "id",
+          "created_by",
+          "title",
+          "start_date",
+          "end_date"
+        ],
+        "notifications": [
+          "id",
+          "user_id",
+          "title",
+          "is_read"
+        ],
+        "notification_preferences": [
+          "id",
+          "user_id",
+          "channel",
+          "purpose",
+          "enabled"
+        ],
+        "transactional_outbox": [
+          "id",
+          "event_type",
+          "aggregate_id",
+          "idempotency_key",
+          "status"
+        ],
+        "notification_deliveries": [
+          "id",
+          "outbox_id",
+          "recipient_user_id",
+          "channel",
+          "status",
+          "attempt_count"
+        ],
+        "activity_logs": [
+          "id",
+          "user_id",
+          "action",
+          "created_at"
+        ],
+        "platform_activity_logs": [
+          "id",
+          "super_admin_id",
+          "target_tenant_id",
+          "action",
+          "occurred_at"
+        ]
+      },
+      "references": [
+        "tenants",
+        "users",
+        "super_admins",
+        "document_objects"
+      ],
+      "notes": [
+        "Extend the existing target_audience contract for applicant/public content; never create two competing audience authorities.",
+        "Outbox aggregate_id and tenant audit user_id are correlations/audit stamps where no DB FK exists; no false relationship is drawn.",
+        "Event created_by is the current required domain/audit field. Actor semantics remain an open repair; no second actor column is invented here.",
+        "Platform logs and private object evidence require narrowly scoped authorization and retention."
+      ]
+    },
+    {
+      "id": "06-marketplace",
+      "title": "Neighborhood commerce and preorder reservations",
+      "subtitle": "Later commerce slice - direct buyer-to-seller settlement, no platform escrow",
+      "names": [
+        "users",
+        "units",
+        "pickup_points",
+        "marketplace_listings",
+        "preorder_slots",
+        "marketplace_orders",
+        "marketplace_order_items",
+        "neighbor_vouches"
+      ],
+      "selections": {
+        "users": [
+          "id",
+          "name"
+        ],
+        "units": [
+          "id",
+          "unit_no"
+        ],
+        "pickup_points": [
+          "id",
+          "unit_id",
+          "name",
+          "kind",
+          "status"
+        ],
+        "marketplace_listings": [
+          "id",
+          "seller_user_id",
+          "pickup_point_id",
+          "listing_type",
+          "title",
+          "price",
+          "status"
+        ],
+        "preorder_slots": [
+          "id",
+          "listing_id",
+          "starts_at",
+          "cutoff_at",
+          "capacity",
+          "status"
+        ],
+        "marketplace_orders": [
+          "id",
+          "buyer_user_id",
+          "seller_user_id",
+          "pickup_point_id",
+          "request_key",
+          "total",
+          "status"
+        ],
+        "marketplace_order_items": [
+          "id",
+          "order_id",
+          "listing_id",
+          "preorder_slot_id",
+          "quantity",
+          "unit_price_snapshot"
+        ],
+        "neighbor_vouches": [
+          "id",
+          "order_id",
+          "from_user_id",
+          "to_user_id",
+          "endorsement_type",
+          "status"
+        ]
+      },
+      "references": [
+        "users",
+        "units"
+      ],
+      "notes": [
+        "One order belongs to one seller; all lines/slots must match that seller and listing.",
+        "Capacity reservation, duplicate order requests and cancellation require atomic service/DB controls.",
+        "Order confirmation is a reservation acknowledgement, not gateway payment proof. No marketplace payment ledger is implied.",
+        "Seller disclosure/compliance records, food rules and private evidence policies must be finalized before launch.",
+        "Starter vouches are linked to eligible completed orders; non-order service endorsements need a separate interaction contract."
+      ]
+    },
+    {
+      "id": "07-safety-patrol",
+      "title": "SOS response and patrol evidence",
+      "subtitle": "Gated operational pilots - not part of initial billing go-live",
+      "names": [
+        "users",
+        "units",
+        "residents",
+        "sos_responder_enrollments",
+        "sos_incidents",
+        "sos_recipients",
+        "patrol_checkpoints",
+        "patrol_sessions",
+        "patrol_members",
+        "patrol_scans"
+      ],
+      "selections": {
+        "users": [
+          "id",
+          "name"
+        ],
+        "units": [
+          "id",
+          "unit_no"
+        ],
+        "residents": [
+          "id",
+          "user_id",
+          "unit_id",
+          "status"
+        ],
+        "sos_responder_enrollments": [
+          "id",
+          "user_id",
+          "unit_id",
+          "consented_at",
+          "status"
+        ],
+        "sos_incidents": [
+          "id",
+          "triggered_by_resident_id",
+          "unit_id",
+          "latitude",
+          "longitude",
+          "status",
+          "triggered_at"
+        ],
+        "sos_recipients": [
+          "id",
+          "incident_id",
+          "responder_enrollment_id",
+          "selected_at",
+          "acknowledged_at",
+          "response_status"
+        ],
+        "patrol_checkpoints": [
+          "id",
+          "name",
+          "qr_token_hash",
+          "status"
+        ],
+        "patrol_sessions": [
+          "id",
+          "led_by_user_id",
+          "starts_at",
+          "ends_at",
+          "status"
+        ],
+        "patrol_members": [
+          "id",
+          "session_id",
+          "user_id",
+          "joined_at"
+        ],
+        "patrol_scans": [
+          "id",
+          "session_id",
+          "checkpoint_id",
+          "scanned_by_user_id",
+          "client_event_id",
+          "observed_at",
+          "received_at"
+        ]
+      },
+      "references": [
+        "users",
+        "units",
+        "residents"
+      ],
+      "notes": [
+        "Delivery attempts use the shared outbox/delivery module; human acknowledgement remains in sos_recipients.",
+        "No fixed neighbor radius, responder count, delay, cooldown or patrol-size rule is approved by this ERD.",
+        "QR/GPS and uploaded device timestamps are evidence inputs, not proof of patrol presence.",
+        "No child/carpool or continuous neighbor-location tracking tables are introduced."
+      ]
+    },
+    {
+      "id": "08-platform-commercial",
+      "title": "Platform subscription and future promotions",
+      "subtitle": "Deferred business concepts - no selected price, provider or collection contract",
+      "names": [
+        "tenants",
+        "super_admins",
+        "subscription_plans",
+        "ra_subscriptions",
+        "subscription_invoices",
+        "subscription_payments",
+        "users",
+        "marketplace_listings",
+        "listing_promotions",
+        "local_advertisers",
+        "local_advertisements"
+      ],
+      "selections": {
+        "tenants": [
+          "id",
+          "name"
+        ],
+        "super_admins": [
+          "id",
+          "email"
+        ],
+        "subscription_plans": [
+          "id",
+          "name",
+          "period_amount",
+          "currency",
+          "billing_interval",
+          "status"
+        ],
+        "ra_subscriptions": [
+          "id",
+          "customer_tenant_id",
+          "plan_id",
+          "starts_on",
+          "status"
+        ],
+        "subscription_invoices": [
+          "id",
+          "subscription_id",
+          "period_start",
+          "amount",
+          "status"
+        ],
+        "subscription_payments": [
+          "id",
+          "invoice_id",
+          "amount",
+          "provider_ref",
+          "paid_at"
+        ],
+        "users": [
+          "id",
+          "name"
+        ],
+        "marketplace_listings": [
+          "id",
+          "seller_user_id",
+          "title"
+        ],
+        "listing_promotions": [
+          "id",
+          "listing_id",
+          "approved_by_user_id",
+          "starts_at",
+          "ends_at",
+          "status"
+        ],
+        "local_advertisers": [
+          "id",
+          "name",
+          "business_contact_ref",
+          "status"
+        ],
+        "local_advertisements": [
+          "id",
+          "advertiser_id",
+          "approved_by_user_id",
+          "title",
+          "starts_at",
+          "ends_at",
+          "status"
+        ]
+      },
+      "references": [
+        "tenants",
+        "super_admins",
+        "users",
+        "marketplace_listings"
+      ],
+      "notes": [
+        "Subscription tables are proposed PLATFORM scope with customer references; RA dues/funds stay separate.",
+        "Platform self-service and privileged policies require their own reviewed design; no automatic cross-tenant bypass.",
+        "Promotion/advertising entities model placement only. Their charging, tax, refund and payment-reference contracts are intentionally unresolved.",
+        "Carpool remains excluded, including the previously suggested parent bulletin."
+      ]
+    }
+  ],
+  "legend": {
+    "EXISTING": {
+      "ink": "#11645f",
+      "fill": "#e9f5f2"
+    },
+    "EXTEND": {
+      "ink": "#2454a2",
+      "fill": "#eaf0fc"
+    },
+    "NEW": {
+      "ink": "#8c5718",
+      "fill": "#fff4df"
+    },
+    "REFERENCE": {
+      "ink": "#625b76",
+      "fill": "#f0eef6"
+    }
+  },
+  "commonRules": [
+    "Every TENANT record has tenant_id, UUID identity except existing composite pivots, and audit metadata.",
+    "Selected attributes are shown; full existing attributes remain in the normative schema/migrations.",
+    "All domain FKs must validate same-tenant integrity; current single-column FKs do not establish it.",
+    "No new SQL, API or business rule is approved by drawing it."
+  ]
+}

@@ -1,0 +1,282 @@
+9. Staged Implementation Plan, Dependency Gates, and Recovery
+
+To respect the two-person part-time capacity constraint (CON-3: ~12 hours/week combined between Faisal and Anep) and enforce the non-negotiable G-RLS isolation gate, the implementation roadmap is organized into five sequential stages. No stage may begin until its predecessor's Definition of Done (DoD) is evidenced by captured command output.   
+
+Stage & Packets	Scope & Key Deliverables	Dependency Gate	Observable Positive & Negative Acceptance Tests	Estimated Effort (Hours / Weeks @ 12h/wk)	Rollback & Recovery Protocol
+
+
+Stage 0: Baseline Reconciliation & Runtime Proof
+
+
+
+
+(Fixes C01–C10, CF-25–CF-29; closes P02–P04 DoD)
+
+	
+
+1. Fix local Docker Desktop daemon (WSL2 / engine pipe).
+
+
+
+
+2. Preserve local working-tree fix in V18__complaint_updates.sql (user_id).
+
+
+
+
+3. Author RolePermission.java (C04), add @Immutable to Payment/ActivityLog (CF-28), fix Complaint.updates (CF-29), and author V29__fix_platform_rls_and_actors.sql (C05, C06, C09, C10, C23).
+
+
+
+
+4. Author missing MigrationIT.java, ArchitectureTest.java, and *RepositoryIT.java; remove fail-on-missing-locations: false from application.yml (CF-25).
+
+	Local Docker daemon running (docker version exit 0).	
+
+Pos: ./mvnw verify passes HealthIT, MigrationIT (V1–V29 apply cleanly, 27+ tables exist), ArchitectureTest, and *RepositoryIT (including RolePermission insert under RLS).
+
+
+
+
+Neg: Raw JDBC query as baiti_app with app.current_tenant = '' (empty string) returns 0 rows without throwing a UUID syntax exception (C06).
+
+	
+
+18–24 hrs
+
+
+
+
+(~1.5–2 weeks)
+
+	
+
+Local Git working tree only; if V29 fails in Testcontainers, iterate V29 locally before committing. Never edit V1–V28 (except committing the pre-existing V18 working-tree fix after confirming no external DB has applied V18).
+
+
+
+
+Stage 1: Security, Tenancy Core & CI/FE Rails
+
+
+
+
+(P05 slices 5a–5e, P06, P07 with Bilingual ms+en)
+
+	
+
+1. Implement TenantContext, TenantAwareDataSource (with connection eviction on RESET failure), @TenantId resolver (5a).
+
+
+
+
+2. JWT auth (15m HS256) + rotating refresh cookie (5b).
+
+
+
+
+3. Multi-role RBAC (users_roles) + ResidentScopeGuard (5c).
+
+
+
+
+4. SuperAdmin plane (/api/admin/**) + atomic onboarding with community_type (5d).
+
+
+
+
+5. TenantIsolationIT (I-1–I-9 + pool bleed/reset-failure tests) (5e).
+
+
+
+
+6. GitHub Actions CI (P06) + React 18 SPA Shell (P07) with both ms.json (BM) and en.json (C20) and Jackson BigDecimal-as-string (D-F2).
+
+	
+
+Gate G-RLS: I-1 through I-9 100% green in ./mvnw verify.
+
+
+
+
+Gate G-ANEP: Anep ratifies D-A1–D-A7.
+
+	
+
+Pos: Tenant A user sees only A's rows (I-1); SuperAdmin onboards RA_LANDED tenant atomically (201); React shell switches between /home and /console for dual-role AJK (ST02) in Bahasa Malaysia.
+
+
+
+
+Neg: Tenant A requesting B's UUID -> 404 (I-2); JWT claim 
+≠
+
+= subdomain/header -> 401 (I-4); mid-onboarding failure rolls back 100% (I-9).
+
+	
+
+48–64 hrs
+
+
+
+
+(~4–5.5 weeks)
+
+	
+
+Pre-production stage; if refresh-token rotation causes multi-tab race lockouts (RR-8), toggle break-glass env flag AUTH_REFRESH_ROTATION_ENABLED=false.
+
+
+
+
+Stage 2: Dual-Profile Property, Address Verification & Public Comms
+
+
+
+
+(Adapted P08, P09, P15 for ST02, ST03, ST04)
+
+	
+
+1. Property CRUD (P08) supporting STREET_LORONG (Jalan/Fasa) + unit coordinates and fee_enrollment_status (Plane 5).
+
+
+
+
+2. Resident self-registration (UNVERIFIED), document upload to StorageService (Cloudflare R2 / local FS), and AJK Verification Queue (ST02, ST03) with 7-day auto-purge of proof files.
+
+
+
+
+3. Announcements (P15) with PUBLIC_UNVERIFIED projection (ST04, C13) vs verified ALL/OWNERS/TENANTS.
+
+	Stage 1 DoD + G-RLS green.	
+
+Pos: Unverified signup sees PUBLIC_UNVERIFIED announcements (200); uploads proof -> AJK approves -> status becomes VERIFIED -> unlocks full ALL announcements.
+
+
+
+
+Neg: Unverified user requesting ALL announcement -> 404; AJK attempting to approve own unit's residency -> 403; immediately after AJK revokes verification (REVOKED), user's existing 15-min JWT is blocked from verified endpoints (403, resolving C24).
+
+	
+
+42–56 hrs
+
+
+
+
+(~3.5–4.5 weeks)
+
+	Forward-only DB migrations; feature-flag address_verification per tenant so strata JMBs that pre-register owners by office staff can bypass self-signup review.
+
+
+Stage 3: Automated Billing, Direct Gateway, WhatsApp & Transparency
+
+
+
+
+(Adapted P10, P17, P11/P12, P18 for ST05, ST06, ST07, ST15, ST16)
+
+	
+
+1. Manual Finance (P10) + payment_adjustments (C12) + PaymentConcurrencyIT.
+
+
+
+
+2. MonthlyBillingJob (1st of month 00:05 MYT for enrolled units) + OverdueBillsJob (ST05).
+
+
+
+
+3. Direct-to-RA Billplz / toyyibPay FPX & DuitNow QR integration (payment_intents, signed webhook handler, gateway fee split ST16).
+
+
+
+
+4. transactional_outbox + Meta WhatsApp Cloud API Utility reminders (ST06) with opt-in & paid/disputed suppression.
+
+
+
+
+5. Transparency Ledger (ST07, C18: community_funds, fund_expenses with dual-AJK approval and redacted receipts).
+
+
+
+
+6. Complaints/Maintenance (P11/P12) + Production Go-Live (P18) with nightly R2 pg_dump restore drill.
+
+	Stage 2 DoD + Pilot RA ROS Certificate & Billplz API credentials verified.	
+
+Pos: PaymentConcurrencyIT (2 parallel payments/webhooks on same bill -> 1 succeeds, 1 rejects/idempotent, balance never negative). MonthlyBillingJob skips OPTED_OUT_NON_MEMBER units. Verified Resident views Redacted Transparency Summary (200).
+
+
+
+
+Neg: Tampered Billplz webhook signature -> 401; Treasurer attempting to approve own recorded expense (chk_dual_control_expense) -> 409; bill marked PAID or DISPUTED sends 0 WhatsApp reminders.
+
+	
+
+64–84 hrs
+
+
+
+
+(~5.5–7 weeks)
+
+	
+
+Webhook & Job Safety: Gateway disable switch reverts UI to manual bank-transfer proof upload (P10 baseline) instantly without downtime. Pre-deploy pg_dump backup + tested restore_drill.sh before DNS cutover.
+
+
+
+
+Stage 4: Guardless Marketplace, Vouching & Gated Safety Pilot
+
+
+
+
+(ST08–ST14, ST17)
+
+	
+
+1. Micro-Marketplace (ST10, ST11) with CPETTR 2024 seller disclosures, BM descriptions, MOH Reg. 30/31 food-handler attestation, atomic pre-order slot caps, and DITAJA pinned listings (ST17).
+
+
+
+
+2. Local Service Directory (ST12), Structured Positive Neighbor Vouching (ST14), and Non-Commercial Parent Carpool Bulletin (ST13).
+
+
+
+
+3. Gated Safety Pilot: Static-coordinate Opt-In SOS (ST08) with 5s hold & tel:999 banner + 2-person GPS-validated QR Patrols (ST09).
+
+	Stage 3 Live in Pilot RA + Safety Pilot Gate (≥15 opted-in responders, ≥80% unit coordinates, legal disclaimer signed).	
+
+Pos: Concurrent food pre-orders for last slot -> exactly 1 succeeds (201), 1 gets 409. SOS drill pages only opted-in responders within 500m and logs acknowledgements.
+
+
+
+
+Neg: Food listing without MOH Reg. 30/31 attestation -> 422; same-unit neighbor vouch -> 409; patrol QR scan from 300m away or with only 1 patroller -> 422; carpool post containing child age/name fields -> 400.
+
+	
+
+60–80 hrs
+
+
+
+
+(~5–6.5 weeks)
+
+	Each module (marketplace, sos, patrol, carpool_bulletin) is independently controlled by tenants.enabled_modules JSONB flag; any module can be disabled per community in 
+<
+5
+<5 seconds without redeploying code.
+  
+9.1 Explicit Non-Goals (Out of Scope to Protect Delivery Capacity)
+
+To prevent the two-developer team from stalling before the first pilot launch, four major boundaries are explicitly excluded from Stages 0 through 4. First, BAiTI will not perform platform escrow or multi-party marketplace split settlement; the platform will never hold, pool, or disburse resident or seller funds in BAiTI's own bank account, avoiding BNM Merchant Acquiring registration under the Financial Services Act 2013. Second, BAiTI will never perform continuous background GPS tracking of residents' personal devices for ST08 (SOS), relying strictly on static verified house coordinates and opted-in responders. Third, no native iOS or Android App Store build will be undertaken during Stages 0 through 3; the mobile-first React 18 PWA combined with Meta WhatsApp Cloud API Utility notifications serves residents without App Store installation friction (mirroring Teras's proven adoption model), while preserving the DOM-free hook guardrails in FRONTEND_FOUNDATION_v1.md §9.4 for a post-pilot React Native wrapper. Fourth, neither the external 3–5 km self-serve ad network (ST18) nor the cross-workspace procurement, policy LLM, and statutory reserve proposals (BT-M01, BT-A1, and BT-A2) will be built until at least five active communities are live in production.   
+

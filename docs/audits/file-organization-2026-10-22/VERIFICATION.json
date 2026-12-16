@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-22",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Every planned file has its final destination; only recorded active-link edits differ",
+      "pass": true,
+      "detail": {
+        "files": 82,
+        "changedMoveFiles": [
+          "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/SOURCE_AUDIT.md",
+          "projects/baiti/docs/research/stakeholder-review-2026-10-22/README.md"
+        ],
+        "moveFailures": []
+      }
+    },
+    {
+      "name": "Every archived original remains byte-identical",
+      "pass": true,
+      "detail": {
+        "files": 27
+      }
+    },
+    {
+      "name": "All four independent inputs preserved",
+      "pass": true,
+      "detail": {
+        "files": [
+          "BAITI_CONTEXT_FOR_GEMINI.md",
+          "BAITI_SOURCE_APPENDIX.md",
+          "CODEX_INDEPENDENT_RESEARCH.md",
+          "STAKEHOLDER_DRAFT_AS_RECEIVED.txt"
+        ]
+      }
+    },
+    {
+      "name": "Gemini capture preserved",
+      "pass": true,
+      "detail": {
+        "sha256": "39b901fd49b2cdc6d8a000979b615af75ccd94757e81c9d3223c7a2e76bab5be"
+      }
+    },
+    {
+      "name": "Decision coverage and owner answers retained",
+      "pass": true,
+      "detail": {
+        "decisions": 60,
+        "units": 164,
+        "requirements": 19,
+        "findings": 30,
+        "questions": 12
+      }
+    },
+    {
+      "name": "Every application/SQL/infra file preserved",
+      "pass": true,
+      "detail": {
+        "files": 95
+      }
+    },
+    {
+      "name": "All other pre-existing project files preserved or explicitly documented",
+      "pass": true,
+      "detail": {
+        "unexplained": []
+      }
+    },
+    {
+      "name": "All shared/multi-project sources remain unchanged",
+      "pass": true,
+      "detail": {
+        "files": 54,
+        "sharedChanged": []
+      }
+    },
+    {
+      "name": "Verified recovery ZIP still matches its checked hash",
+      "pass": true,
+      "detail": {
+        "files": 136,
+        "bytes": 3426899,
+        "sha256": "1ad17742420136ba9414e461c7f317b8488548f6bec2d2029b9831952f2682f9"
+      }
+    },
+    {
+      "name": "Old review pack and meeting directories removed after moves",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "Recovery and full workspace path inventory are gitignored",
+      "pass": true,
+      "detail": [
+        {
+          "path": "archive/recovery/before-file-organization-2026-10-22.zip",
+          "ignored": true
+        },
+        {
+          "path": "docs/research/stakeholder-review-2026-10-22/evidence/ROOT_FILE_INVENTORY.local.ndjson",
+          "ignored": true
+        }
+      ]
+    },
+    {
+      "name": "Active local Markdown links resolve",
+      "pass": true,
+      "detail": {
+        "documents": 71,
+        "links": 161,
+        "broken": []
+      }
+    },
+    {
+      "name": "Every retained shared reference is indexed",
+      "pass": true,
+      "detail": {
+        "files": 54
+      }
+    },
+    {
+      "name": "No commit created and core only lost the two moved project documents",
+      "pass": true,
+      "detail": {
+        "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+        "coreStatus": "D knowledge/imported/orchestrator/sessions/MYCOMUNITY_SESSION_2026-04-01.md\n D prompts/audits/baiti-frontend-foundation.md"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": {
+    "movedFiles": 82,
+    "archivedOriginals": 27,
+    "sharedReferencesRetained": 54,
+    "applicationTestsExecuted": false,
+    "databaseOperations": false,
+    "commitPushDeploy": false
+  },
+  "repo": {
+    "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df",
+    "status": "M .gitignore\n D .gitmessage\n M CLAUDE.md\n M CURRENT_MODULE_STATE.md\n D \"MyComunity 1.0 data model.pdf\"\n D MyComunity_PLAN.txt\n M README.md\n M backend/src/main/resources/db/migration/V18__complaint_updates.sql\n M docs/adr/0001-project-naming.md\n M docs/ai-context/00_PROJECT_SOURCE_OF_TRUTH.md\n M docs/ai-context/01_CURRENT_STATUS.md\n M docs/ai-context/02_SESSION_HISTORY/2026-07-07_blueprint_session.md\n M docs/ai-context/02_SESSION_HISTORY/2026-07-08_bootstrap_session.md\n M docs/ai-context/02_SESSION_HISTORY/2026-07-25_frontend_foundation_strategy.md\n D docs/ai-context/03_BUG_HISTORY/failed_attempts.md\n D docs/ai-context/03_BUG_HISTORY/resolved_bugs.md\n D docs/ai-context/03_BUG_HISTORY/unresolved_bugs.md\n D docs/ai-context/04_DATABASE_STATE/migration_status.md\n D docs/ai-context/04_DATABASE_STATE/schema_assumptions.md\n D docs/ai-context/04_DATABASE_STATE/seeders_status.md\n D docs/ai-context/06_TESTING_EVIDENCE/browser_verification.md\n D docs/ai-context/06_TESTING_EVIDENCE/playwright_results.md\n D docs/ai-context/06_TESTING_EVIDENCE/test_commands.md\n M docs/ai-context/08_DOC_ALIGNMENT/docs_vs_code_alignment.md\n M docs/ai-context/08_DOC_ALIGNMENT/documentation_inventory.md\n M docs/ai-context/ENGINEERING_HANDOVER_2026-07-08.md\n M docs/ai-context/README.md\n D docs/audits/BAITI_LAUNCH_PROMPT.md\n D docs/audits/PROJECT_STATE_AUDIT_2026-05-19.md\n M docs/blueprint/00_REPOSITORY_INVENTORY.md\n M docs/blueprint/01_SRS.md\n M docs/blueprint/03_ARCHITECTURE.md\n M docs/blueprint/07_IMPLEMENTATION_ROADMAP.md\n M docs/blueprint/08_ai_packets/PACKET_01_repo_bootstrap.md\n M docs/blueprint/08_ai_packets/PACKET_04_entities_repositories.md\n M docs/blueprint/08_ai_packets/PACKET_07_frontend_shell.md\n M docs/blueprint/08_ai_packets/README.md\n M docs/blueprint/README.md\n M docs/plans/EXECUTION_PLAN_v1.md\n D meeting/01_MEETING_BRIEF.md\n D meeting/02_STACK_RATIONALE.md\n D meeting/03_SPRINGBOOT_REFRESHER.md\n D meeting/04_REACT_REFRESHER.md\n D meeting/05_OUTCOME.md\n?? archive/\n?? docs/README.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-16_workspace_reorganization.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_gemini_reconciliation.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_stakeholder_research_pack.md\n?? docs/ai-context/02_SESSION_HISTORY/2026-10-22_workspace_file_organization.md\n?? docs/ai-context/03_BUG_HISTORY/README.md\n?? docs/ai-context/04_DATABASE_STATE/README.md\n?? docs/ai-context/06_TESTING_EVIDENCE/README.md\n?? docs/audits/file-organization-2026-10-22/\n?? docs/collaboration/\n?? docs/plans/FRONTEND_FOUNDATION_v1.md\n?? docs/plans/STAKEHOLDER_RECONCILIATION_2026-10-22.md\n?? docs/references/\n?? docs/research/\n?? tools/"
+  }
+}

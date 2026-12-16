@@ -1,0 +1,111 @@
+erDiagram
+    %% Logical proposal dated 2026-10-27. Selected attributes, not executable DDL.
+    %% Every TENANT table also has tenant_id -> tenants and audit metadata.
+    %% EXISTING means authored source only; EXTEND and NEW require future approved migrations.
+    %% users: REFERENCE to EXISTING, TENANT, FOUNDATION
+    users {
+        uuid id PK
+        text name
+    }
+    %% document_objects: REFERENCE to NEW, TENANT, CORE
+    document_objects {
+        uuid id PK "proposed"
+        text storage_key "proposed"
+        text purpose "proposed"
+    }
+    %% bills: REFERENCE to EXTEND, TENANT, FOUNDATION
+    bills {
+        uuid id PK
+        numeric(12_2) amount
+        text status
+    }
+    %% payments: REFERENCE to EXTEND, TENANT, FOUNDATION
+    payments {
+        uuid id PK
+        uuid bill_id FK
+        numeric(12_2) amount_paid
+        timestamptz paid_at
+    }
+    %% bill_credits: NEW, TENANT, FINANCE
+    bill_credits {
+        uuid id PK "proposed"
+        uuid bill_id FK "proposed"
+        numeric(12_2) amount "proposed"
+        text reason "proposed"
+    }
+    %% payment_reversals: NEW, TENANT, FINANCE
+    payment_reversals {
+        uuid id PK "proposed"
+        uuid payment_id FK "proposed"
+        numeric(12_2) amount "proposed"
+        text reason "proposed"
+    }
+    %% refunds: NEW, TENANT, FINANCE
+    refunds {
+        uuid id PK "proposed"
+        uuid payment_id FK "proposed"
+        numeric(12_2) amount "proposed"
+        text status "proposed"
+        timestamptz paid_at "proposed; nullable"
+    }
+    %% funds: NEW, TENANT, FINANCE
+    funds {
+        uuid id PK "proposed"
+        text name "proposed"
+        numeric(12_2) opening_balance "proposed"
+        date opening_as_of "proposed"
+        char(3) currency "proposed"
+    }
+    %% payment_fund_allocations: NEW, TENANT, FINANCE
+    payment_fund_allocations {
+        uuid id PK "proposed"
+        uuid payment_id FK "proposed"
+        uuid fund_id FK "proposed"
+        numeric(12_2) amount "proposed"
+    }
+    %% expenses: NEW, TENANT, FINANCE
+    expenses {
+        uuid id PK "proposed"
+        uuid receipt_document_id FK "proposed; nullable"
+        uuid approved_by_user_id FK "proposed; nullable"
+        numeric(12_2) amount "proposed"
+        text status "proposed"
+    }
+    %% expense_payments: NEW, TENANT, FINANCE
+    expense_payments {
+        uuid id PK "proposed"
+        uuid expense_id FK "proposed"
+        uuid fund_id FK "proposed"
+        numeric(12_2) amount "proposed"
+        timestamptz paid_at "proposed"
+    }
+    %% fund_transfers: NEW, TENANT, FINANCE
+    fund_transfers {
+        uuid id PK "proposed"
+        uuid from_fund_id FK "proposed"
+        uuid to_fund_id FK "proposed"
+        numeric(12_2) amount "proposed"
+    }
+    %% fund_reconciliations: NEW, TENANT, FINANCE
+    fund_reconciliations {
+        uuid id PK "proposed"
+        uuid fund_id FK "proposed"
+        uuid reviewed_by_user_id FK "proposed"
+        date as_of "proposed"
+        numeric(12_2) recorded_balance "proposed"
+        numeric(12_2) checked_balance "proposed"
+    }
+    bills ||..o{ payments : "bill_id"
+    bills ||..o{ bill_credits : "bill_id"
+    payments ||..o{ payment_reversals : "payment_id"
+    payments ||..o{ refunds : "payment_id"
+    payments ||..o{ payment_fund_allocations : "payment_id"
+    funds ||..o{ payment_fund_allocations : "fund_id"
+    document_objects |o..o{ expenses : "receipt_document_id"
+    users |o..o{ expenses : "approved_by_user_id"
+    expenses ||..o{ expense_payments : "expense_id"
+    funds ||..o{ expense_payments : "fund_id"
+    funds ||..o{ fund_transfers : "from_fund_id"
+    funds ||..o{ fund_transfers : "to_fund_id"
+    funds ||..o{ fund_reconciliations : "fund_id"
+    users ||..o{ fund_reconciliations : "reviewed_by_user_id"

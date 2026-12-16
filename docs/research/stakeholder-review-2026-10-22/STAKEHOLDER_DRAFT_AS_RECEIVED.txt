@@ -1,0 +1,36 @@
+Hybrid Neighborhood App - Business Logic
+
+1. Pengesahan Identiti & Tahap Akses (Trust & Geofencing)
+
+  - Super Admin: Urus tetapan sistem dan senarai taman berdaftar.
+  - RA Admin (AJK Persatuan Penduduk): Sahkan alamat rumah penduduk, urus kewangan, dan pantau isu keselamatan.
+  - Verified Resident: Penduduk yang disahkan alamatnya oleh RA. Layak bayar yuran, guna butang SOS, dan berniaga di Marketplace.
+  - Unverified Resident: Penduduk baru daftar. Hanya boleh lihat pengumuman umum taman.
+
+2. Modul Pengurusan RA (Guardless Focus)
+
+  - Kutipan Yuran Auto (Digital Billing): Invois dijana automatik setiap 1hb; sokongan bayaran melalui DuitNow QR dan FPX.
+  - Peringatan Automatik: Notifikasi mesra dihantar secara berkala melalui WhatsApp untuk kurangkan tunggakan yuran.
+  - Tabung & Rekod Telus (Transparency Ledger): Paparan baki akaun masa nyata (real-time) dan senarai resit perbelanjaan untuk tingkatkan kepercayaan penduduk.
+  - Butang SOS / Panik Kejiranan: Amaran kecemasan terus dipancarkan kepada 10 jiran terdekat dan AJK keselamatan taman.
+  - Laporan Rondaan Rukun Tetangga: Checkpoint digital menggunakan imbasan QR di tiang lampu terpilih.
+
+3. Modul Marketplace Mikro Komuniti
+
+  - Logistik Tanpa Orang Tengah (Zero-Courier): Urus niaga menggunakan konsep ambil sendiri di rumah penjual (porch pick-up) atau pos pengawal.
+  - Pre-Order Makanan Home-Cooked: Tetapan slot masa dan tempahan awal untuk elak pembaziran stok penjual makanan rumah.
+  - Direktori Servis Tempatan: Senarai tukang paip, tukang rumput, kelas tuisyen, dan pengasuh dalam kawasan taman.
+  - Sistem Matchmaker Carpool: Padanan ibu bapa untuk kongsi kenderaan hantar anak ke sekolah yang sama.
+  - Vouched by Neighbor: Sistem reputasi/ulasan berasaskan pengesahan jiran sekampung, bukan rating awam luar.
+
+4. Model Perniagaan & Monetisasi
+
+  - Langganan SaaS kepada RA: Caj bulanan berpatutan kepada Persatuan Penduduk untuk penyelenggaraan sistem.
+  - Gateway / Transaksi Fee: Caj perkhidmatan minimum untuk setiap transaksi bayaran yuran atau pesanan marketplace.
+  - Promosi / Pin Post Berbayar: Pilihan kepada penjual tempatan untuk iklankan produk di bahagian atas papan kenyataan.
+  - Iklan Perniagaan Luar: Ruang iklan untuk perniagaan sekitar 3km–5km dari taman (bengkel, klinik, kedai runcit).
+
+Seni Bina Sistem (System Architecture): Pilih timbunan teknologi (tech stack) yang sesuai (contoh: Node.js, Python, PostgreSQL, React). Tentukan sama ada sistem memerlukan integrasi pihak ketiga (seperti payment gateway Billplz/FPX atau sistem SMS).
+
+
+REMEMBER THESE ARE VERY INITIAL DRAFT, if we can improve we will improve but must make justification

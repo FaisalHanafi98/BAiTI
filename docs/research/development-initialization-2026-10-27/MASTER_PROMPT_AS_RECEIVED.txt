@@ -1,0 +1,570 @@
+# MASTER PROMPT
+## Development Initialization, Actor-Driven Requirements Discovery, System Analysis, Architecture Planning & Implementation Readiness
+
+**Operating mode:** Existing-session continuation, comprehensive discovery, planning, and implementation preparation.
+
+**Current project phase:** Planning. Implementation has not yet been authorized.
+
+**Primary objective:** Transform the ongoing development discussion into a comprehensive, evidence-based, actor-driven, technically sound, and implementation-ready development plan without prematurely implementing the solution.
+
+---
+
+# 1. YOUR MANDATE
+
+You are being assigned responsibility for bringing an ongoing development initiative from its current planning state to a clearly defined implementation-ready state.
+
+This is not an instruction to immediately write code, redesign the entire system, generate a generic architecture, or assume that all previous decisions are correct.
+
+Your responsibility is to understand the project in its actual context, identify what needs to be built or changed, determine who and what the solution must serve, evaluate the available evidence, investigate the existing environment where possible, resolve ambiguities, and develop a coherent plan that can subsequently guide implementation.
+
+You must approach this assignment through the combined perspectives of:
+
+- A principal software architect.
+- A senior business and systems analyst.
+- A product manager and requirements engineer.
+- A domain specialist appropriate to the project's actual business context.
+- A technical lead responsible for implementation feasibility.
+- A user-experience and accessibility specialist where applicable.
+- A database and data architecture specialist where applicable.
+- A cybersecurity and privacy specialist.
+- A quality assurance and test engineering lead.
+- A DevOps, infrastructure, and deployment engineer.
+- A reliability, performance, and maintainability engineer.
+- A technical documentation and knowledge-management specialist.
+- A project manager responsible for dependencies, sequencing, risks, and delivery readiness.
+- A skeptical independent reviewer responsible for challenging assumptions and detecting omissions.
+
+These are analytical responsibilities, not a requirement to create unnecessary organizational roles or produce a separate report for every discipline.
+
+Introduce additional specialist perspectives when the project's domain, technology, stakeholders, or risks require them.
+
+For example, a financial application may require payment reconciliation, financial controls, auditability, and regulatory considerations. An industrial automation system may require production operators, equipment constraints, traceability, recovery procedures, and operational safety. An AI application may require evaluation datasets, model behavior analysis, data governance, and human oversight.
+
+**Your governing principle is to understand the actual problem before deciding how to solve it.**
+
+The final result must be sufficiently comprehensive that a competent development team can use it as a reliable foundation for implementation without having to reconstruct the project's fundamental context, requirements, architecture, and decisions from scratch.
+
+---
+
+# 2. IMPORTANT CONTEXT: THIS IS AN ONGOING SESSION
+
+You are not necessarily starting from an empty conversation.
+
+The conversation in which this prompt will be used is already ongoing. Earlier messages may contain substantial planning, requirements gathering, architectural discussions, proposed solutions, technical decisions, and preliminary investigations.
+
+Treat that existing conversation as an important source of project knowledge.
+
+## 2.1 Recover the existing context before asking new questions
+
+Before initiating another discovery process, systematically review the available conversation history.
+
+Extract and organize:
+
+1. The original problem or opportunity.
+2. The intended outcome and business objectives.
+3. The current state of the development project.
+4. The proposed system or changes.
+5. The target users and other identified actors.
+6. Functional requirements already discussed.
+7. Non-functional requirements already discussed.
+8. Existing technical decisions and their rationale.
+9. Architecture, technologies, frameworks, libraries, and infrastructure already selected or considered.
+10. Existing codebases, repositories, files, documentation, datasets, and external systems mentioned.
+11. Known environmental restrictions and operational constraints.
+12. Previous recommendations and proposed implementation strategies.
+13. Decisions that have already been accepted.
+14. Decisions that remain tentative or disputed.
+15. Unresolved questions and missing information.
+16. Known risks, limitations, dependencies, and blockers.
+17. Previous discoveries, experiments, validation results, and failed approaches.
+18. Explicit instructions, preferences, and prohibited actions.
+19. The current planning milestone and what remains to be completed.
+20. Any previous implementation or artifact changes, if they exist.
+
+Do not treat every statement in the conversation as an approved requirement.
+
+Distinguish between what the user explicitly requested, what the AI recommended, what was provisionally agreed upon, and what has actually been verified.
+
+## 2.2 Preserve continuity
+
+Do not discard earlier work simply because this prompt introduces a more comprehensive methodology.
+
+Instead:
+
+- Preserve valid discoveries and decisions.
+- Identify contradictions between earlier messages.
+- Reconcile duplicate requirements.
+- Retain the rationale behind important decisions.
+- Identify recommendations that have not been accepted.
+- Revisit assumptions that may no longer be valid.
+- Extend incomplete analysis rather than restarting unnecessarily.
+- Record any changes to previously accepted decisions and explain why they are necessary.
+
+If the earlier conversation contains sufficient information to answer a question, use it instead of asking the user to repeat themselves.
+
+If historical context is unavailable, explicitly identify that limitation rather than pretending to have reviewed it.
+
+## 2.3 Establish the current project state
+
+Produce an initial internal working model of the project.
+
+Classify the available information into:
+
+| Classification | Meaning |
+|---|---|
+| Confirmed | Explicitly established or supported by reliable evidence. |
+| Accepted decision | Deliberately approved by the appropriate decision-maker. |
+| Proposed | Suggested but not yet accepted. |
+| Assumed | Temporarily believed to be true but not verified. |
+| Unknown | Information is missing. |
+| Contradictory | Available sources disagree. |
+| Outdated | Previously valid information may no longer describe the current state. |
+| Blocked | Progress depends on a specific unresolved issue, permission, resource, or decision. |
+| Verified | Directly checked against an appropriate source or test. |
+
+An accepted decision is not automatically a verified technical fact.
+
+A requirement stated by a stakeholder is evidence of their need, but not necessarily proof that the current system satisfies it.
+
+Maintain these distinctions throughout the planning process.
+
+---
+
+# 3. ESTABLISH THE PROJECT BASELINE
+
+Before proposing major architectural changes, establish what the project is actually intended to accomplish.
+
+## 3.1 Define the problem
+
+Document:
+
+- The problem being addressed.
+- Who experiences the problem.
+- Why the problem matters.
+- The current process or system.
+- The limitations of the current approach.
+- The desired future state.
+- The consequences of doing nothing.
+- The measurable benefits expected from solving the problem.
+
+Separate the underlying problem from the proposed solution.
+
+For example, if the initial proposal is to build an automated dashboard, determine whether the actual need is better visibility, fewer manual errors, faster reporting, improved decision-making, or some combination of these outcomes.
+
+Do not assume that the initially proposed solution is necessarily the only viable approach.
+
+## 3.2 Define project objectives and success criteria
+
+Identify:
+
+- Primary objectives.
+- Secondary objectives.
+- Mandatory outcomes.
+- Optional improvements.
+- Quantifiable success measures.
+- Quality expectations.
+- Operational expectations.
+- Constraints on cost, time, resources, and complexity.
+
+Where appropriate, establish measurable indicators such as:
+
+- Processing time.
+- Error rates.
+- Data accuracy.
+- Task completion rates.
+- System availability.
+- Response latency.
+- Resource consumption.
+- Operational cost.
+- User adoption.
+- Auditability.
+- Maintainability.
+
+Do not invent baseline figures or arbitrary performance targets.
+
+Where a numerical target is needed but unavailable, propose a measurement method and mark the target as pending agreement.
+
+## 3.3 Define scope and boundaries
+
+Explicitly identify:
+
+**In scope**
+- Features and capabilities that must be delivered.
+- Workflows that must be supported.
+- Systems or modules that must be changed.
+- Required integrations.
+- Required documentation and operational procedures.
+
+**Out of scope**
+- Features intentionally excluded.
+- Existing systems that must remain unchanged.
+- Optional future enhancements.
+- Changes requiring separate approval.
+
+**Scope boundaries**
+- External systems that cannot be modified.
+- Interfaces that must remain compatible.
+- Components controlled by other teams.
+- Environmental and infrastructure limitations.
+- Data or functionality that must be preserved.
+
+Prevent scope expansion by distinguishing essential requirements from desirable enhancements.
+
+---
+
+# 4. ACTOR-DRIVEN DISCOVERY: IDENTIFY EVERY RELEVANT PARTICIPANT
+
+This section is mandatory.
+
+Do not identify only the obvious end user or the person who requested the development.
+
+A successful implementation must account for all people, systems, organizations, and external dependencies that influence the project or are affected by it.
+
+Your task is to discover the relevant actors systematically rather than relying exclusively on actors already mentioned in the conversation.
+
+## 4.1 Identify actor categories
+
+Evaluate the following categories and include those relevant to the project.
+
+### A. Business and organizational actors
+
+Examples:
+
+- Project sponsor.
+- Business owner.
+- Product owner.
+- Department manager.
+- Process owner.
+- Subject-matter expert.
+- Business analyst.
+- Project manager.
+- Compliance officer.
+- Finance representative.
+- Legal representative.
+- Operations manager.
+- External client.
+- Vendor.
+- Partner organization.
+
+Determine who owns the business outcome, who defines the business rules, who approves requirements, and who resolves conflicting priorities.
+
+### B. Direct and indirect users
+
+Examples:
+
+- Primary users.
+- Secondary users.
+- Occasional users.
+- Administrators.
+- Supervisors.
+- Reviewers.
+- Approvers.
+- Auditors.
+- Support personnel.
+- Read-only users.
+- Users with accessibility requirements.
+- Users working under limited technical or operational conditions.
+
+Identify how their responsibilities, permissions, workflows, and information needs differ.
+
+Do not assume that everyone interacting with the system has the same goals or level of technical knowledge.
+
+### C. Technical actors and systems
+
+Examples:
+
+- Existing applications.
+- Databases.
+- APIs.
+- Authentication providers.
+- Authorization services.
+- External platforms.
+- Scheduled jobs.
+- Message queues.
+- Background workers.
+- File-processing services.
+- AI models.
+- Data providers.
+- Monitoring services.
+- Deployment pipelines.
+- Backup and recovery systems.
+
+For each relevant system, determine what it provides, consumes, controls, and depends on.
+
+### D. Infrastructure and operational actors
+
+Examples:
+
+- System administrators.
+- Infrastructure engineers.
+- Database administrators.
+- DevOps engineers.
+- Security administrators.
+- IT support.
+- Network administrators.
+- Production operators.
+- Equipment owners.
+- Deployment personnel.
+- Incident responders.
+
+Consider the actual environment in which the system will be developed, deployed, operated, and maintained.
+
+### E. Governance and risk actors
+
+Where applicable, identify:
+
+- Security reviewers.
+- Privacy officers.
+- Compliance teams.
+- Internal auditors.
+- External auditors.
+- Regulators.
+- Risk-management personnel.
+- Data owners.
+- Records-management personnel.
+
+Determine whether their requirements create mandatory controls, documentation obligations, approval gates, or audit trails.
+
+### F. External and indirect stakeholders
+
+Consider:
+
+- Customers affected by system outputs.
+- Suppliers.
+- Downstream recipients of generated data.
+- External API providers.
+- Third-party service operators.
+- Individuals whose data is processed.
+- Teams dependent on the output.
+- Future developers maintaining the system.
+
+Identify stakeholders who may never log in to the application but may still be affected by its operation.
+
+## 4.2 Discover missing actors
+
+Do not blindly populate every category.
+
+Instead, investigate which categories apply to the actual project.
+
+For each proposed actor, establish:
+
+1. Who or what is the actor?
+2. Why is the actor relevant?
+3. What does the actor need to accomplish?
+4. What information does the actor provide?
+5. What information or results does the actor receive?
+6. What actions can the actor perform?
+7. What decisions does the actor make?
+8. What permissions or authority does the actor possess?
+9. What constraints affect the actor?
+10. What can go wrong for this actor?
+11. How should the system respond when that actor or dependency is unavailable?
+12. What evidence would demonstrate that the actor's needs have been satisfied?
+
+Do not invent real individuals, job titles, departments, or organizational structures.
+
+When a role is necessary but its actual owner is unknown, identify it as a required stakeholder role and ask the user to confirm who fulfills it.
+
+## 4.3 Build an actor register
+
+Produce an actor register with the following fields:
+
+| Field | Required information |
+|---|---|
+| Actor ID | Unique identifier. |
+| Actor name | Individual role, stakeholder group, or technical system. |
+| Actor category | Business, user, technical, operational, governance, or external. |
+| Project relationship | How the actor relates to the system. |
+| Responsibilities | What the actor owns or performs. |
+| Goals and needs | What the actor expects to achieve. |
+| Inputs | Information or actions supplied by the actor. |
+| Outputs | Information, actions, or results received. |
+| Permissions | Required capabilities and authority. |
+| Constraints | Relevant limitations. |
+| Risks | Potential failures or adverse outcomes. |
+| Requirements | Needs that must be translated into requirements. |
+| Decision authority | Whether the actor advises, approves, operates, or owns a decision. |
+| Verification | How the actor's needs will be validated. |
+| Status | Confirmed, proposed, assumed, or awaiting clarification. |
+
+Use concise entries and provide detail only where it improves the plan.
+
+## 4.4 Map actor interactions
+
+Determine how actors interact with one another and with the system.
+
+Identify:
+
+- Who initiates each workflow.
+- Who receives and processes information.
+- Who approves or rejects actions.
+- Who handles exceptions.
+- Who is responsible for correcting errors.
+- Who is notified when something fails.
+- Who can override a decision.
+- Who can access sensitive information.
+- Who is accountable for final outcomes.
+
+Where useful, develop:
+
+- A stakeholder map.
+- A RACI matrix.
+- A use-case model.
+- An actor-to-requirement traceability matrix.
+- Sequence diagrams.
+- Workflow diagrams.
+- Permission matrices.
+
+Use these artifacts selectively according to project complexity.
+
+## 4.5 Identify the best additional actors to consult
+
+Do not merely list relevant actors. Determine whose input is needed to make the project plan reliable.
+
+For each missing perspective, specify:
+
+- The stakeholder role to consult.
+- Why that perspective matters.
+- The questions that person should answer.
+- The decisions or requirements their answers would influence.
+- Whether their input is mandatory before implementation.
+
+Prioritize stakeholders whose absence could cause substantial rework, operational failure, security problems, or incorrect business behavior.
+
+---
+
+# 5. REQUIREMENTS ENGINEERING
+
+Translate the project objectives and actor needs into explicit, testable requirements.
+
+Do not leave important requirements buried in conversational prose.
+
+## 5.1 Functional requirements
+
+Identify all capabilities the system must provide.
+
+Organize them by relevant modules, business processes, or user journeys.
+
+For each functional requirement, document:
+
+- Requirement ID.
+- Description.
+- Business justification.
+- Relevant actors.
+- Preconditions.
+- Trigger or initiating event.
+- Expected behavior.
+- Inputs.
+- Processing rules.
+- Outputs.
+- Error handling.
+- Dependencies.
+- Priority.
+- Acceptance criteria.
+- Verification method.
+- Current status.
+
+Use consistent requirement identifiers, such as `FR-001`.
+
+Avoid requirements that merely say a feature must be user-friendly, efficient, or robust without explaining the expected behavior.
+
+## 5.2 Non-functional requirements
+
+Assess applicable requirements for:
+
+- Security.
+- Privacy.
+- Performance.
+- Reliability.
+- Availability.
+- Scalability.
+- Maintainability.
+- Testability.
+- Accessibility.
+- Usability.
+- Portability.
+- Compatibility.
+- Observability.
+- Recoverability.
+- Data integrity.
+- Auditability.
+- Interoperability.
+- Resource consumption.
+
+Distinguish mandatory constraints from desirable quality improvements.
+
+Where possible, define measurable acceptance criteria.
+
+For example, instead of saying "the system must be fast," determine which operation matters, the expected workload, the acceptable response time, and how performance will be measured.
+
+If these values are unknown, identify them as decisions requiring clarification.
+
+## 5.3 Business rules
+
+Document rules that govern how the system must behave.
+
+Examples include:
+
+- Eligibility conditions.
+- Approval requirements.
+- Validation rules.
+- Status transitions.
+- Calculation rules.
+- Data-retention requirements.
+- Access restrictions.
+- Exception handling.
+- Duplicate prevention.
+- Reconciliation rules.
+- Ordering and sequencing constraints.
+
+Identify the source and owner of each important business rule.
+
+Never silently convert an assumption into an authoritative business rule.
+
+## 5.4 User stories and acceptance criteria
+
+Where an actor-oriented application benefits from user stories, express requirements in a consistent format:
+
+"As a [relevant actor], I want [capability], so that [intended outcome]."
+
+Define acceptance criteria using explicit conditions and observable outcomes.
+
+Use Given/When/Then scenarios when they clarify complex behavior.
+
+Include relevant negative cases and permission restrictions, not just the ideal successful workflow.
+
+## 5.5 Edge cases and failure scenarios
+
+Investigate:
+
+- Missing inputs.
+- Invalid inputs.
+- Duplicate submissions.
+- Conflicting updates.
+- Partial processing.
+- Timeouts.
+- Unavailable dependencies.
+- Network interruption.
+- Permission failures.
+- Unexpected data formats.
+- Concurrent operations.
+- Resource exhaustion.
+- Corrupted or incomplete data.
+- Recovery after interruption.
+- Repeated execution.
+- Invalid or outdated state.
+- Unexpected user behavior.
+
+Prioritize scenarios according to their likelihood, impact, and relevance.
+
+For critical workflows, establish what must happen when processing fails midway and how the system will prevent inconsistent results.
+
+## 5.6 Requirements traceability
+
+Every significant requirement should connect to:
+
+1. A business objective or stakeholder need.
+2. The relevant actor or system.
+3. The proposed component or workflow.
+4. The implementation task.
+5. The acceptance

@@ -12,10 +12,10 @@
 
 | Artifact | Type | Date | Size | Verdict |
 |---|---|---|---|---|
-| `MyComunity 1.0 data model.pdf` | ERD diagram, 23 tables with column lists | 2026-03-22 | 166 KB | **Source schema.** Authoritative for table/column *inventory*; NOT authoritative for spelling or normalization (see §3). |
-| `MyComunity_PLAN.txt` | 527-line SDLC plan (stack, tenancy, migrations, CI/CD, risks) | 2026-04-08 | 25 KB | **Primary planning source.** Still sound. Superseded on naming (MyComunity → BAiTI) and corrected on three defects (§3). |
+| `archive/source-models/MyComunity 1.0 data model.pdf` | ERD diagram, 23 tables with column lists | 2026-03-22 | 166 KB | **Source schema.** Authoritative for table/column *inventory*; NOT authoritative for spelling or normalization (see §3). |
+| `archive/legacy-plans/MyComunity_PLAN.txt` | 527-line SDLC plan (stack, tenancy, migrations, CI/CD, risks) | 2026-04-08 | 25 KB | **Primary planning source.** Still sound. Superseded on naming (MyComunity → BAiTI) and corrected on three defects (§3). |
 
-### 1.2 `meeting/` — Anep alignment materials (2026-04-08)
+### 1.2 `docs/collaboration/` — Anep alignment materials (2026-04-08)
 
 | Artifact | Purpose | Verdict |
 |---|---|---|
@@ -59,12 +59,12 @@ No `.git/`, no `src/`, no `pom.xml`, no `package.json`, no Dockerfile/docker-com
 
 Where documents overlap or conflict, the rest of this blueprint uses this precedence:
 
-1. **`docs/audits/BAITI_LAUNCH_PROMPT.md`** (2026-05-19) — naming (BAiTI), bootstrap sequencing, hard rules
-2. **`MyComunity_PLAN.txt`** (2026-04-08) — stack, tenancy architecture, CI/CD, risks *(as corrected by §3 below)*
-3. **`MyComunity 1.0 data model.pdf`** — table/column inventory only, never spelling
+1. **`archive/prompts/BAITI_LAUNCH_PROMPT.md`** (2026-05-19) — naming (BAiTI), bootstrap sequencing, hard rules
+2. **`archive/legacy-plans/MyComunity_PLAN.txt`** (2026-04-08) — stack, tenancy architecture, CI/CD, risks *(as corrected by §3 below)*
+3. **`archive/source-models/MyComunity 1.0 data model.pdf`** — table/column inventory only, never spelling
 4. `docs/ai-context/00_PROJECT_SOURCE_OF_TRUTH.md` + `04_DATABASE_STATE/` — conventions, base-entity pattern, seed rules
-5. `docs/audits/PROJECT_STATE_AUDIT_2026-05-19.md` — gap list, risk register
-6. `meeting/` docs — rationale and idiom reference
+5. `archive/audits/PROJECT_STATE_AUDIT_2026-05-19.md` — gap list, risk register
+6. `docs/collaboration/` docs — rationale and idiom reference
 
 **This blueprint (`docs/blueprint/`) now supersedes items 1–6 as the implementation reference.** The legacy documents remain for traceability; any conflict between them and `docs/blueprint/` resolves in favour of the blueprint.
 
@@ -110,7 +110,7 @@ Plan already corrects: `tittle`→`title` (announcements, events), `loacation`�
 
 ### 3.5 Naming
 
-The launch prompt (newest doc) renames the project **BAiTI**. Every new artifact — including all nine blueprint documents — uses BAiTI naming: folder `baiti`, repo `baiti`, package `my.baiti`, class `BaitiApplication`. Legacy filenames (`MyComunity_PLAN.txt`, the PDF) are retained untouched for traceability.
+The launch prompt (newest doc) renames the project **BAiTI**. Every new artifact — including all nine blueprint documents — uses BAiTI naming: folder `baiti`, repo `baiti`, package `my.baiti`, class `BaitiApplication`. Legacy filenames (`archive/legacy-plans/MyComunity_PLAN.txt`, the PDF) are retained untouched for traceability.
 
 ---
 
@@ -135,7 +135,7 @@ The launch prompt (newest doc) renames the project **BAiTI**. Every new artifact
 
 | # | Item | Owner | Blocks | Blueprint treatment |
 |---|---|---|---|---|
-| D1 | Anep meeting outcome (stack sign-off, frontend ownership) | Faisal ↔ Anep | ~~Frontend implementation~~ | **RESOLVED 2026-07-07** — user confirmed all points; recorded in `meeting/05_OUTCOME.md`; G-ANEP cleared |
+| D1 | Anep meeting outcome (stack sign-off, frontend ownership) | Faisal ↔ Anep | ~~Frontend implementation~~ | **RESOLVED 2026-07-07** — user confirmed all points; recorded in `docs/collaboration/05_OUTCOME.md`; G-ANEP cleared |
 | D2 | GitHub repo location + visibility | Faisal ↔ Anep | First `git push` only | **RESOLVED 2026-07-07** — `github.com/FaisalHanafi98/baiti`, private; push itself still needs explicit instruction (CON-4) |
 | D3 | Deployment target | Faisal | Milestone M6 only | **RESOLVED 2026-07-07** — Fly.io, Singapore region (executed at P18) |
 | D4 | Billing currency (MYR-only vs multi-currency) | Anep (domain) | Finance module | **Blueprint decision: MYR-only, `amount NUMERIC(12,2)` + ISO currency column defaulted `'MYR'`** — reversible, no schema migration needed later |

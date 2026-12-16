@@ -1,0 +1,586 @@
+[
+  {
+    "from": "workspace/baiti-review-2026-10-22/BAITI_CONTEXT_FOR_GEMINI.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/BAITI_CONTEXT_FOR_GEMINI.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 177385,
+    "sha256": "94e5cd4c23894cc16f7fa592aaf901d2c40919418c067c32be762ea8b583cb6f"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/BAITI_SOURCE_APPENDIX.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/BAITI_SOURCE_APPENDIX.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 620017,
+    "sha256": "92b843b0bc8f09ca7ae970f05df7d2dfe81614ab4134cfb230016426fe443097"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/BRIEFING_BASE.md",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/BRIEFING_BASE.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 48183,
+    "sha256": "1209f33bc0034e72cc778c805099f86eef85f29e3aa17e81245b666379bce4c5",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/BRIEFING_BASE.md"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/CODEX_INDEPENDENT_RESEARCH.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/CODEX_INDEPENDENT_RESEARCH.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 52379,
+    "sha256": "949eb3b3247516dfab3e074893d0e9b40a8513e94ff71072c058d4140a0aae52"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/DECISION_REGISTER.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/DECISION_REGISTER.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 450452,
+    "sha256": "b32a857c04844a1365280b5b016c2f08aceb80abca519d9b7fe38ab5c0a0c02b"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/DOCKER_VERSION_RECHECK.log",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/DOCKER_VERSION_RECHECK.log",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 236,
+    "sha256": "794bc07bb38d050f73edd08d52841d91a8e41295f02411b67d9dce4323aff195"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/GEMINI_REVIEW_UNITS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/GEMINI_REVIEW_UNITS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 256926,
+    "sha256": "7983ff131e551ab3aee4226cfae33c1b8e81ab88cd6566311aac3a59a7de1075"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/GEMINI_REVIEW_UNITS.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/GEMINI_REVIEW_UNITS.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 141640,
+    "sha256": "5bb5a11cc65492871652358373ad1c822cdbd61fec7931e66c61f89ec66d4338"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/INTAKE_BASELINE.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/INTAKE_BASELINE.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 32158,
+    "sha256": "e5ea24e094e4f39acb1315ef6895969fe95bff66f64826b4d8cb6a56b3f243f6"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/OWNER_DECISIONS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/OWNER_DECISIONS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 738,
+    "sha256": "aa61d2032540ac84aec416969275fb1b40a21de0f0d48c706ebdc2596bf6ac67"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/RECONCILIATION_LEDGER.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/RECONCILIATION_LEDGER.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 74900,
+    "sha256": "ee6bd7065566ef55526bf6c4abd05ac37631b2baf461300c10301290e6977605"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/01.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/01.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 4453,
+    "sha256": "fe132fa9238e923ade6a1356af272512651afc4771736a06ce69ca5d64f846bc"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/02.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/02.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 9003,
+    "sha256": "bf0b3bf0dc4d00b010eae71a28f16501a96a4a3a44b55a2536103cdd76eed852"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/03.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/03.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 23122,
+    "sha256": "e007bd5f0debf24bf0a510cd7dadff6413316d4cb48512812dd2497ac39e71dd"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/04.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/04.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 16179,
+    "sha256": "08b5f1fd90d35753206172f768abbfede939ca727b23d5245ef78402cb301e23"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/05.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/05.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 5591,
+    "sha256": "26c50f4b3a081c6307d92d97d8bca0f608f89a1052c812ea3b4b16e581928034"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/06.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/06.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 26459,
+    "sha256": "dcd43566adafb68484b4190bba4ed1c70c88fb9c379be93668ff926fb782b076"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/07.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/07.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 15847,
+    "sha256": "1d915c9b885f67a2ea703bbc45699ffcd1c257e4b694de19a95aeda3e75320e1"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/08.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/08.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 8277,
+    "sha256": "76a7cf20636fba55276f4322efc1fa1105f2e7f3bf3b4b443c267f88f5cede74"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/09.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/09.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 8548,
+    "sha256": "ca3b11fd62e0d537062a84aaea74541da3a906af642ee266e9ae4adaa07c3b07"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/10.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/10.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 5311,
+    "sha256": "ab97dd9b8a163a5d670fbc9e2ddc58ff4abef4d1b0a1e2921df4ca2050c748b7"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/11.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/11.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 3326,
+    "sha256": "5c73cc725bc3f04c649f8b7196e54b0993df0bd2cda4e35a7c6b9e120059407c"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/sections/12.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/sections/12.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 1406,
+    "sha256": "f2533767ee36b81c223ed9bfb9df4e7d64da0ce49200053fa4ec7c13652039a3"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/SOURCE_AUDIT.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/SOURCE_AUDIT.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 27837,
+    "sha256": "c324a72e2e9bac786551c9d3bbd72b8910aaf75feb504ee8872eb51bc5d91855"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/SOURCE_AUDIT.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/SOURCE_AUDIT.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 21965,
+    "sha256": "0a3b4ca1d67dac1921ac1a76af294bf88ef9c19d347f6ecf0871c5ede2f4f7dc"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/VERIFICATION.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/VERIFICATION.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 7053,
+    "sha256": "c6a9dbc415e78ed8c609c712aa7270632208e55aac77c6dd3cf9c56f68ad6820"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/consolidation/VERIFICATION.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/consolidation/VERIFICATION.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 1278,
+    "sha256": "6bd4dc67ef08ff562fb48b35fc38d6ed9c84040c0535e5aff5a7d5d4705f32c7"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/ARCHIVE_CANDIDATES.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/ARCHIVE_CANDIDATES.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 23935,
+    "sha256": "3552b13099ebdbcbac3ab348eb7af4840455205c463c246a3bd62a84039b07c4"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/DOCKER_VERSION.log",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/DOCKER_VERSION.log",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 236,
+    "sha256": "794bc07bb38d050f73edd08d52841d91a8e41295f02411b67d9dce4323aff195"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/EXTERNAL_REFERENCE_EXCERPTS.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/EXTERNAL_REFERENCE_EXCERPTS.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 27609,
+    "sha256": "100443b78c05baf9ab4fbe9780c063950ffc9db0a23914f71fa6a06c9958607c"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/EXTERNAL_REFERENCE_MANIFEST.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/EXTERNAL_REFERENCE_MANIFEST.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 53492,
+    "sha256": "bb491830a8d92a1692133814eb9707f81504d6cd355154bde28a610a74358585"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/GIT_HISTORICAL_PATHS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/GIT_HISTORICAL_PATHS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 10087,
+    "sha256": "bd046dd466169bb0fee08cf43477cb62d5d2a799045c86fbfd5a49731270d062"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/LEGACY_ERD_EXTRACT.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/LEGACY_ERD_EXTRACT.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 1849,
+    "sha256": "d4b3de63d5574dc69d5efb790dbe380bf52098519106f231f8e0bfa275e36f6d"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/LEGACY_ERD_PAGE1.png",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/LEGACY_ERD_PAGE1.png",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 197511,
+    "sha256": "8faf91ebfe3c597c67f70a2d975059324aaef4cf255b3039cb9aeb1b5587a58f"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/MAVEN_TEST_COMPILE.log",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/MAVEN_TEST_COMPILE.log",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 3271,
+    "sha256": "ab845370baf97aab604e67f5b6d89897ec8acff8c769d9d4c50632bf6810d698"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/PROJECT_BASELINE.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/PROJECT_BASELINE.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 54129,
+    "sha256": "4baa7debb4a861b768eaa5878fc38c3edade11ec517b0f7e66f91e823ffa64c8"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/PROJECT_FILE_MANIFEST.csv",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/PROJECT_FILE_MANIFEST.csv",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 30437,
+    "sha256": "6f8e2c13008798d8d2c1f7732a3465aa8b88f25c4a924c3134491d6d059c43be"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/PROJECT_FILE_REVIEW.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/PROJECT_FILE_REVIEW.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 125752,
+    "sha256": "b96f1eb681a1549682f3308e1432bb0f326a83a8330bd5b8afc922bf9286685f"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/ROOT_FILE_INVENTORY.local.ndjson",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/ROOT_FILE_INVENTORY.local.ndjson",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 21056160,
+    "sha256": "3c01c4cf61d4247316eebf14afb55a577a39c87f81fbabc946bccf40c86d74b5"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/ROOT_SCAN_SUMMARY.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/ROOT_SCAN_SUMMARY.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 1485,
+    "sha256": "a378d57f847aeef8442b4ed4911470062efcdc11cc3147c9d4d50bcd034444d0"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/SOURCE_REGISTER.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/SOURCE_REGISTER.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 5891,
+    "sha256": "056c33bee8cab8bfeaf8d139cf2c0bfc81a5cc51b9bce86a114df04ecc8c30fb"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/STATIC_CODE_FACTS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/STATIC_CODE_FACTS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 10501,
+    "sha256": "44dfa5c515f0cc82f616d99167d9e794aaf3d8a569f0bdaecb24307d333a4af8"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/evidence/VERIFICATION.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/evidence/VERIFICATION.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 3367,
+    "sha256": "1c975621db8a031133dfae694797dda9ecc3482a5b267b5cfd8749edaddc13b2"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_ACCESSIBILITY_SNAPSHOT.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_ACCESSIBILITY_SNAPSHOT.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 212390,
+    "sha256": "c8741e278c564fec95211dfc6f3d2e0fc3186b48153ba37d26de738944d0c546"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_CITATION_CAPTURE_COMPLETE.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_CITATION_CAPTURE_COMPLETE.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 54,
+    "sha256": "55251afaf98bdb11a5c5a83a75eafb7e4cd81b3c31fe984a720dcb2207825c1f"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_CITATION_CARDS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_CITATION_CARDS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 42626,
+    "sha256": "6483457a50e3f811cf3405c7ca3a88230f500c2a49c8872db3f2205ba9f51fd7"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_RENDERED_AS_RECEIVED.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_RENDERED_AS_RECEIVED.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 127647,
+    "sha256": "39b901fd49b2cdc6d8a000979b615af75ccd94757e81c9d3223c7a2e76bab5be"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_RENDERED_STRUCTURE.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_RENDERED_STRUCTURE.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 186870,
+    "sha256": "ba7572102cbcf73b98b317f980d8ff747db05d4aa1e32f75566a0c4e8d72aa51"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/gemini/GEMINI_REVIEW_BLOCKS.json",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/gemini/GEMINI_REVIEW_BLOCKS.json",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 216377,
+    "sha256": "fdcd37ea6ba42c6ed827bebf37ceb03926b1ecc43264bfdf5642d82ba3d1e60c"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/README.md",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/README.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 4865,
+    "sha256": "c9d0b08d1b2b3992d28e54d39727b019ddd990466cf68bc730afcfe15031973c"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/RESUME_REPORT.md",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/RESUME_REPORT.md",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 2614,
+    "sha256": "23f976ca2850edaad2c108e67bf1e5f8f7db35ccfb5a324c938b865c1c0d3447",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/RESUME_REPORT.md"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/assemble.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/assemble.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 11678,
+    "sha256": "475de8b28d5168c69d1cf955fd05d32e87f213db09f0adcc22608bd2110699a6",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/assemble.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/consolidate.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/consolidate.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 36728,
+    "sha256": "d1c327a777f18591531bcf32316d3501e441717a449563626b4e1bfac81e44f0",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/consolidate.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/discover.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/discover.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 4093,
+    "sha256": "cf648743fa3fe703946c997b23183a4c861446c2f46cdce4dc00db560ac9f3a7",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/discover.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/intake-gemini.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/intake-gemini.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 3667,
+    "sha256": "7a010faa5cbc8f9866ae2b0e74060fd27514c355ba5361c0e4ac0ca5b8af4e35",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/intake-gemini.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/inventory.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/inventory.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 4733,
+    "sha256": "ce461787057fe39139e44e36b28c484aa18db875a00959f7670fb936b94dcc25",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/inventory.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/source-audit.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/source-audit.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 14244,
+    "sha256": "d1fc520f264f0e292a2e17dda5d485a65551e82d4639fc97a4c80c3966466f99",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/source-audit.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/verify-consolidation.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/verify-consolidation.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 7191,
+    "sha256": "9db893e83db99d7e2052b67dbac1e0ad8765e9d69c9a1ee12b6a201e7a7365a9",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/verify-consolidation.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/scripts/verify.cjs",
+    "to": "projects/baiti/archive/research-tools/2026-10-22/scripts/verify.cjs",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure. Historical generation tool/intermediate snapshot retired after review; do not rerun against new layout.",
+    "bytes": 6520,
+    "sha256": "b0ddcc33e60309a51c6dd46b2031416f1982fe7d2ff7f3d3867e01425b2b4448",
+    "intermediate": "projects/baiti/docs/research/stakeholder-review-2026-10-22/scripts/verify.cjs"
+  },
+  {
+    "from": "workspace/baiti-review-2026-10-22/STAKEHOLDER_DRAFT_AS_RECEIVED.txt",
+    "to": "projects/baiti/docs/research/stakeholder-review-2026-10-22/STAKEHOLDER_DRAFT_AS_RECEIVED.txt",
+    "reason": "Project-owned review input, source capture, reconciliation or evidence; retain internal structure.",
+    "bytes": 2653,
+    "sha256": "531bc631e0dc14a64b20a9bf36fa7544c2eb0cff30a757b983e25f239bfbe74a"
+  },
+  {
+    "from": "projects/baiti/meeting/01_MEETING_BRIEF.md",
+    "to": "projects/baiti/docs/collaboration/01_MEETING_BRIEF.md",
+    "reason": "Still-referenced collaboration decision/rationale/idiom record; organized, not obsolete.",
+    "bytes": 6776,
+    "sha256": "74d4bc7adb3262d4d26a2f08ce5bc6d1d784285fd85abc4be3f8ddb89844d67d"
+  },
+  {
+    "from": "projects/baiti/meeting/02_STACK_RATIONALE.md",
+    "to": "projects/baiti/docs/collaboration/02_STACK_RATIONALE.md",
+    "reason": "Still-referenced collaboration decision/rationale/idiom record; organized, not obsolete.",
+    "bytes": 10527,
+    "sha256": "2a8dda3a18bec5afb2dd97fa0b184925f32ecede9a01a280f3af740b752c1db6"
+  },
+  {
+    "from": "projects/baiti/meeting/03_SPRINGBOOT_REFRESHER.md",
+    "to": "projects/baiti/docs/collaboration/03_SPRINGBOOT_REFRESHER.md",
+    "reason": "Still-referenced collaboration decision/rationale/idiom record; organized, not obsolete.",
+    "bytes": 16933,
+    "sha256": "4c8daba9a3a355861ff046c0cd06756c687f7c278eb48901816e4e75565ba474"
+  },
+  {
+    "from": "projects/baiti/meeting/04_REACT_REFRESHER.md",
+    "to": "projects/baiti/docs/collaboration/04_REACT_REFRESHER.md",
+    "reason": "Still-referenced collaboration decision/rationale/idiom record; organized, not obsolete.",
+    "bytes": 16931,
+    "sha256": "34fb1030f3077d1c022e21a6e56570da4d93dbad1769e5533438a0e9967b159d"
+  },
+  {
+    "from": "projects/baiti/meeting/05_OUTCOME.md",
+    "to": "projects/baiti/docs/collaboration/05_OUTCOME.md",
+    "reason": "Still-referenced collaboration decision/rationale/idiom record; organized, not obsolete.",
+    "bytes": 2042,
+    "sha256": "d2de8330a40f0b9aec6c241b8206f7cd8e4eba4afc870079bdc3a2349824436f"
+  },
+  {
+    "from": "projects/baiti/MyComunity_PLAN.txt",
+    "to": "projects/baiti/archive/legacy-plans/MyComunity_PLAN.txt",
+    "reason": "Explicitly superseded by docs/blueprint; retain original name and bytes.",
+    "bytes": 25339,
+    "sha256": "d5058edae1744b490bd8b35767d15d924c821c72bc8a0ba3d9df95cb009c1289"
+  },
+  {
+    "from": "projects/baiti/MyComunity 1.0 data model.pdf",
+    "to": "projects/baiti/archive/source-models/MyComunity 1.0 data model.pdf",
+    "reason": "Legacy inventory/source ERD; normative corrected schema is docs/blueprint/04_DATABASE_DESIGN.md.",
+    "bytes": 165715,
+    "sha256": "647b736d80eeb95301636ad2a8f04c805b1e6d330b1ca6e922a81721b47d241a"
+  },
+  {
+    "from": "projects/baiti/docs/audits/BAITI_LAUNCH_PROMPT.md",
+    "to": "projects/baiti/archive/prompts/BAITI_LAUNCH_PROMPT.md",
+    "reason": "Historical bootstrap prompt; replaced by blueprint packets and current F0 work order.",
+    "bytes": 10961,
+    "sha256": "92593c3e24b2d6951d92de77631f18d8aeb445c5ccddcb0a32de8a9ecb6305f6"
+  },
+  {
+    "from": "projects/baiti/docs/audits/PROJECT_STATE_AUDIT_2026-05-19.md",
+    "to": "projects/baiti/archive/audits/PROJECT_STATE_AUDIT_2026-05-19.md",
+    "reason": "Historical no-code baseline superseded by October source/reconciliation evidence.",
+    "bytes": 20519,
+    "sha256": "11e726707bb34dac7c59c82126b347ff5f26722e27630c6d1b08eb2f898532ad"
+  },
+  {
+    "from": "core/prompts/audits/baiti-frontend-foundation.md",
+    "to": "projects/baiti/archive/prompts/baiti-frontend-foundation.md",
+    "reason": "BAiTI-only historical request; output exists as FRONTEND_FOUNDATION_v1.md, updated direction in reconciliation.",
+    "bytes": 5795,
+    "sha256": "8e7873b07b234f284118ffe4e76094a517b446943f91718bba0d75e18a21b208"
+  },
+  {
+    "from": "core/knowledge/imported/orchestrator/sessions/MYCOMUNITY_SESSION_2026-04-01.md",
+    "to": "projects/baiti/archive/sessions/MYCOMUNITY_SESSION_2026-04-01.md",
+    "reason": "Superseded Laravel/Next/undecided-stack initialization snapshot; keep as evidence only.",
+    "bytes": 5380,
+    "sha256": "252f9c24f6e4cc27fd65ce2a995720feeac56abca0343dc62456731aae606b40"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/00_PROJECT_SOURCE_OF_TRUTH.md",
+    "to": "projects/baiti/archive/context-2026-05-10/00_PROJECT_SOURCE_OF_TRUTH.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 7903,
+    "sha256": "289bb02813dfbee3b836ba60cad1575c10558f0ea8bd34d1184e238df151339b"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/03_BUG_HISTORY/failed_attempts.md",
+    "to": "projects/baiti/archive/context-2026-05-10/03_BUG_HISTORY/failed_attempts.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 654,
+    "sha256": "5607d97d187f24fcc1dfad88fd513962d92fcd22e33a120139c3af8b6a0dd949"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/03_BUG_HISTORY/resolved_bugs.md",
+    "to": "projects/baiti/archive/context-2026-05-10/03_BUG_HISTORY/resolved_bugs.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 609,
+    "sha256": "446ca3c478c0698da917d2e280ad5b610516cec5c99deb3959bc3cacc20baccb"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/03_BUG_HISTORY/unresolved_bugs.md",
+    "to": "projects/baiti/archive/context-2026-05-10/03_BUG_HISTORY/unresolved_bugs.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 1628,
+    "sha256": "3bf88f3dc495d2bf60e78dd9c05096442e9e9d6fc9031a3b0bc4496c611b0e2e"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/04_DATABASE_STATE/migration_status.md",
+    "to": "projects/baiti/archive/context-2026-05-10/04_DATABASE_STATE/migration_status.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 3796,
+    "sha256": "b2a8c9c659c7bcc03ca9791663ab901aecc3aac7bb8a917baaf9e95f5930ebb0"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/04_DATABASE_STATE/schema_assumptions.md",
+    "to": "projects/baiti/archive/context-2026-05-10/04_DATABASE_STATE/schema_assumptions.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 2947,
+    "sha256": "bb6b1a0852fe46eb2ffcd7fcf242cd2de66645175252d40c509a724faa6112b3"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/04_DATABASE_STATE/seeders_status.md",
+    "to": "projects/baiti/archive/context-2026-05-10/04_DATABASE_STATE/seeders_status.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 2610,
+    "sha256": "79aaa3f8b8fbae7db12f0be57b894f4dbaa9557be1b4d06420ecd67b41488c0b"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/06_TESTING_EVIDENCE/browser_verification.md",
+    "to": "projects/baiti/archive/context-2026-05-10/06_TESTING_EVIDENCE/browser_verification.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 2128,
+    "sha256": "ba89f71de35d6c09992a0e9b7c04cdd9eb787b30e632791950311683fb7e0d2c"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/06_TESTING_EVIDENCE/playwright_results.md",
+    "to": "projects/baiti/archive/context-2026-05-10/06_TESTING_EVIDENCE/playwright_results.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 1282,
+    "sha256": "a305046022df2881b4b9aaa8f4e9e045d0dd2d18f94c4ec9ce4676eceeeab311"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/06_TESTING_EVIDENCE/test_commands.md",
+    "to": "projects/baiti/archive/context-2026-05-10/06_TESTING_EVIDENCE/test_commands.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 2400,
+    "sha256": "360493e149ea2305be91a1ee0799cce1c3d10ff8e762ad28bdd2202dcda3cc92"
+  },
+  {
+    "from": "projects/baiti/docs/ai-context/08_DOC_ALIGNMENT/documentation_inventory.md",
+    "to": "projects/baiti/archive/context-2026-05-10/08_DOC_ALIGNMENT/documentation_inventory.md",
+    "reason": "Superseded pre-code planning/template state; current evidence/blueprint replaces its current-authority claims.",
+    "bytes": 3544,
+    "sha256": "5fc8f132b7ad91295aa32b1cb7285fd1b02fcdf850e04e7fba8b1120a5d69818"
+  }
+]

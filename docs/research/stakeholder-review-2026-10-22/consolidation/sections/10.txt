@@ -1,0 +1,69 @@
+10. Unresolved Stakeholder Questions Requiring Consolidation Sign-Off
+
+While this report provides safe, reversible engineering defaults for every gap, the following 12 concrete business and legal questions must be answered by the stakeholder and collaborators (Faisal and Anep) during consolidation before locking the Stage 2–4 work orders:   
+
+#	Decision Area	Specific Question for Stakeholder / Collaborators	Recommended Default If Unanswered
+Q1	Pilot Customer Identity & Legal Form	
+
+Is the first pilot community a landed Residents' Association (RA) registered under ROS (Societies Act 1966), a gazetted KRT/SRS under JPNIN (Rukun Tetangga Act 2012), or a strata JMB/MC (Strata Management Act 2013)? How many houses/units does it have?
+
+	Configure Stage 2/3 for a 150–300 house ROS-registered Landed RA using the Dual-Profile schema (community_type = 'RA_LANDED').
+Q2	Definition of "Hybrid"	
+
+Does "Hybrid Neighborhood App" mean (a) serving both landed RAs and strata condos, (b) combining RA governance/security with hyper-local commerce, or (c) operating across both guarded and guardless phases?
+
+	Support all three via tenants.community_type, has_guardhouse, and enabled_modules JSONB flags.
+Q3	Address Verification Evidence & SLA (ST02/ST03)	
+
+What proof of residency will the AJK accept (e.g., utility bill header, tenancy agreement, or existing ROS member roster import), and can an existing AJK bulk-import pre-verified households at launch?
+
+	Support both CSV roster pre-seeding by AJK at onboarding (instant VERIFIED) and self-signup with 7-day auto-purged proof upload.
+Q4	Voluntary Fee Liability & Non-Members (ST05)	
+
+In the pilot RA, are monthly fees billed only to registered RA members, or to all consenting households in a guarded scheme? How should non-paying/non-member households be treated regarding SOS and Marketplace access?
+
+	Bill only units with fee_enrollment_status in ('ACTIVE_MEMBER', 'VOLUNTARY_CONTRIBUTOR'). Allow all VERIFIED residents to use SOS (safety is communal) while restricting free Marketplace selling or gate convenience to paying members if approved by the RA's AGM.
+Q5	Gateway Merchant Account & Fee Absorption (ST05/ST16)	
+
+Does the pilot RA already have an official ROS bank account to register directly with Billplz or toyyibPay, and will the RA absorb the RM1.00–RM1.35 FPX fee or pass it to the resident on the invoice?
+
+	Onboard the RA directly onto Billplz Basic (RM0/yr); make gateway_fee_mode (ABSORBED_BY_RA vs PASSED_TO_PAYER) a per-tenant setting.
+Q6	Transparency Redaction Depth (ST07)	
+
+Do residents expect to see uploaded PDF/image receipts for RA expenses, or only ledger line items? Who on the AJK is responsible for redacting personal bank account / IC numbers before upload?
+
+	Require dual-AJK approval (Bendahari records, Pengerusi approves) with an explicit checkbox confirming PII redaction on uploaded vendor receipts.
+Q7	WhatsApp Sender Ownership (ST06)	
+
+Should arrears reminders come from a single shared BAiTI Official WhatsApp Business Account (WABA) (simplest onboarding; RM0.0564/msg rebilled to RA) or individual WABA numbers per RA?
+
+	Use one shared BAiTI WABA number for v1.0 pilot (including the community name in the Utility template header), avoiding per-RA Meta Business Manager verification delays.
+Q8	SOS Responder Recruitment & Liability (ST08)	
+
+Who in the pilot taman will commit to acting as the Safety AJK and initial opted-in responders, and is the committee comfortable launching Billing/Comms first while running SOS as a Stage 4 opt-in pilot?
+
+	Gate SOS activation behind the Stage 4 readiness checklist (
+≥
+15
+≥15 opted-in responders + live drill + tel:999 mandatory banner).
+Q9	Patrol Statutory Authority (ST09)	
+
+Does the pilot neighborhood operate a gazetted JPNIN Skim Rondaan Sukarela (SRS) or an informal RA night watch, and who owns the lamp posts (TNB vs Majlis/PBT) where QR stickers will be placed?
+
+	Default to Informal RA Community Watch mode (no stop-and-inspect powers displayed; 2-person shift + 50m GPS check) unless JPNIN SRS approval reference is entered.
+Q10	Marketplace Payment & Food Hygiene Enforcement (ST10/ST11)	
+
+Are stakeholders aligned that Marketplace orders in v1.0 use direct buyer-to-seller payment (DuitNow QR / cash on pickup) and that home food sellers must attest to MOH Food Handler & Typhoid compliance?
+
+	Enforce direct buyer-to-seller settlement and mandatory Reg. 30/31 + CPETTR 2024 seller attestations.
+Q11	Carpool Scope (ST13)	
+
+Given APAD (Act 715) and child-safeguarding risks, does the stakeholder accept replacing automated child carpool matching with a non-commercial Parent Commute Introduction Bulletin?
+
+	Implement only the zero-child-PII Parent Bulletin (or omit ST13 entirely if the pilot RA does not prioritize it).
+Q12	SaaS Pricing, Hosting Budget & Anep Alignment (ST15)	
+
+Does the pilot RA accept a RM99–RM149/month subscription (plus WhatsApp Utility pass-through), does Faisal approve the ~US$16–$27/month (~RM72–RM119/mo) Singapore hosting budget (replacing the outdated RM30/mo assumption), and has Anep reviewed FRONTEND_FOUNDATION_v1.md?
+
+	Price Guardless RA tier at RM129/month; deploy pilot on AWS Lightsail SG ($27/mo) or Fly.io SG self-managed PG + R2 ($16.39/mo); record Anep's sign-off on D-A1–D-A7 before starting P07.
+  

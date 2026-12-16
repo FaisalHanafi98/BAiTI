@@ -31,8 +31,8 @@ strategy the eventual P07+ implementation should follow:
 ## Basis
 
 Read in full: blueprint 01–05, 07, P07 packet, 04_DATABASE_DESIGN,
-access-control matrix (02 §8), `meeting/04_REACT_REFRESHER.md` §11,
-`meeting/05_OUTCOME.md`, `docs/ai-context/01_CURRENT_STATUS.md`.
+access-control matrix (02 §8), `docs/collaboration/04_REACT_REFRESHER.md` §11,
+`docs/collaboration/05_OUTCOME.md`, `docs/ai-context/01_CURRENT_STATUS.md`.
 
 ## Open items created
 

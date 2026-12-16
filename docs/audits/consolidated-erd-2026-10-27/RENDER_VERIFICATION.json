@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-27",
+  "passed": true,
+  "renderer": "@viz-js/viz local Graphviz WASM + sharp; Mermaid source generated from the same model, not separately executed",
+  "diagrams": [
+    {
+      "id": "00-overview",
+      "pngWidth": 2600,
+      "pngHeight": 797,
+      "svgBytes": 11440,
+      "pngBytes": 150368
+    },
+    {
+      "id": "01-identity-property",
+      "pngWidth": 2600,
+      "pngHeight": 2007,
+      "svgBytes": 57621,
+      "pngBytes": 426349
+    },
+    {
+      "id": "02-billing-collections",
+      "pngWidth": 2600,
+      "pngHeight": 1371,
+      "svgBytes": 54426,
+      "pngBytes": 321054
+    },
+    {
+      "id": "03-funds-corrections",
+      "pngWidth": 2600,
+      "pngHeight": 3577,
+      "svgBytes": 53412,
+      "pngBytes": 545913
+    },
+    {
+      "id": "04-community-operations",
+      "pngWidth": 2600,
+      "pngHeight": 2630,
+      "svgBytes": 45290,
+      "pngBytes": 448730
+    },
+    {
+      "id": "05-comms-audit",
+      "pngWidth": 2600,
+      "pngHeight": 914,
+      "svgBytes": 44424,
+      "pngBytes": 261243
+    },
+    {
+      "id": "06-marketplace",
+      "pngWidth": 2600,
+      "pngHeight": 1741,
+      "svgBytes": 42478,
+      "pngBytes": 347748
+    },
+    {
+      "id": "07-safety-patrol",
+      "pngWidth": 2600,
+      "pngHeight": 2654,
+      "svgBytes": 47411,
+      "pngBytes": 457139
+    },
+    {
+      "id": "08-platform-commercial",
+      "pngWidth": 2600,
+      "pngHeight": 2543,
+      "svgBytes": 42888,
+      "pngBytes": 410082
+    }
+  ],
+  "existingRelationsCovered": 26,
+  "proposedRelations": 41,
+  "protectedFiles": 132,
+  "changed": [],
+  "applicationTestsRun": false,
+  "databaseOperations": false,
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+}

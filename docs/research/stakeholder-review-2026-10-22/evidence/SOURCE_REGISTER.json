@@ -1,0 +1,152 @@
+{
+  "date": "2026-10-22",
+  "sources": [
+    {
+      "id": "PG-RLS",
+      "url": "https://www.postgresql.org/docs/16/ddl-rowsecurity.html",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "FORCE owner behavior, deny default, referential integrity outside row policies"
+    },
+    {
+      "id": "GEO",
+      "url": "https://www.w3.org/TR/geolocation/",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Device location, permissions, privacy and error handling; not residency attestation"
+    },
+    {
+      "id": "WEBKIT-PUSH",
+      "url": "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Home Screen push prerequisites, user permission, Focus integration; device validation still required"
+    },
+    {
+      "id": "WA-POLICY",
+      "url": "https://business.whatsapp.com/policy",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Business opt-in/opt-out, templates, 24-hour service window; current retrieved policy dated 23 September 2026"
+    },
+    {
+      "id": "BILLPLZ-API",
+      "url": "https://support.billplz.com/api",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Sandbox separation, callback/redirect ordering, X Signature, payment contract"
+    },
+    {
+      "id": "BILLPLZ-PRICE",
+      "url": "https://www.billplz.com/pricing",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Published membership/FPX/QR fees; actual merchant quote and terms unverified"
+    },
+    {
+      "id": "PAYNET-QR",
+      "url": "https://docs.developer.paynet.my/docs/duitNow-QR/integration/merchant-presented-QR/domestic-QR",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Static/dynamic QR and issuer/acquirer flows"
+    },
+    {
+      "id": "PAYNET-DATA",
+      "url": "https://docs.paynet.my/docs/duitnow-qr/merchant-presented-qr/qr-data-object",
+      "consulted": "2026-10-22",
+      "access": "indexed",
+      "purpose": "QR initiation modes and merchant/acquirer identifier requirements"
+    },
+    {
+      "id": "ROS",
+      "url": "https://www.ros.gov.my/portal-main/faq?keyword=persatuan+pendudu&page=3&per-page=5",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Association constitution financial limits and membership conditions; specific RA constitution not supplied"
+    },
+    {
+      "id": "JPDP-FAQ",
+      "url": "https://www.pdp.gov.my/ppdpv1/en/faq/",
+      "consulted": "2026-10-22",
+      "access": "indexed; direct 404",
+      "purpose": "Primary indexed DPO/registration excerpts only; current instruments need retrieval"
+    },
+    {
+      "id": "JPDP-DBN",
+      "url": "https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+      "consulted": "2026-10-22",
+      "access": "indexed; direct 404",
+      "purpose": "Discovery lead; exact legal notification rules not adopted"
+    },
+    {
+      "id": "KPDN-2024",
+      "url": "https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf",
+      "consulted": "2026-10-22",
+      "access": "indexed; direct timeout",
+      "purpose": "Official electronic-trade regulation discovery; exact current obligations/enforcement unresolved"
+    },
+    {
+      "id": "MOH-FAQ",
+      "url": "https://hq.moh.gov.my/fsq/xs/faq.php",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Food premise and home-food operator requirements as primary research context"
+    },
+    {
+      "id": "MOH-PENANG",
+      "url": "https://jknpenang.moh.gov.my/jknpenang/index.php/bahagian-keselamatan-kualiti-makanan/1080-pendaftaran-premis-makanan",
+      "consulted": "2026-10-22",
+      "access": "indexed",
+      "purpose": "Home-based food businesses included in registration guidance; specific seller requirements unresolved"
+    },
+    {
+      "id": "JPNIN",
+      "url": "https://www.jpnin.gov.my/web/pekeliling-surat-pekeliling-arahan-pentadbiran",
+      "consulted": "2026-10-22",
+      "access": "indexed directory",
+      "purpose": "RT/SRS operating-source pointer; pilot authority/procedure not obtained"
+    },
+    {
+      "id": "COMPETITOR",
+      "url": "https://www.i-neighbour.com/features",
+      "consulted": "2026-10-22",
+      "access": "primary provider page indexed",
+      "purpose": "Feature overlap; marketing statements, not independent outcome measurement"
+    },
+    {
+      "id": "COMPETITOR-SOS",
+      "url": "https://www.i-neighbour.com/user_guide_panic_btn",
+      "consulted": "2026-10-22",
+      "access": "primary provider guide indexed",
+      "purpose": "Recipient acceptance/test/offline design comparisons; no measured benchmark"
+    },
+    {
+      "id": "SPRING-EOL",
+      "url": "https://spring.io/blog/2025/06/19/spring-boot-3-3-13-available-now/",
+      "consulted": "2026-10-22",
+      "access": "primary indexed release announcement",
+      "purpose": "3.3.x OSS support ended; specific migration target remains a reviewed decision"
+    },
+    {
+      "id": "SPRING-REQ",
+      "url": "https://docs.spring.io/spring-boot/system-requirements.html",
+      "consulted": "2026-10-22",
+      "access": "primary indexed official docs",
+      "purpose": "Current requirements must be matched to supported target and dependencies"
+    },
+    {
+      "id": "FLY-PRICE",
+      "url": "https://fly.io/docs/about/pricing/",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Current managed database and compute cost structure; not a BAiTI quote"
+    },
+    {
+      "id": "FLY-REGION",
+      "url": "https://fly.io/docs/reference/regions/",
+      "consulted": "2026-10-22",
+      "access": "direct",
+      "purpose": "Singapore listed; no latency measured"
+    }
+  ]
+}

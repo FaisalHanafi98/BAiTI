@@ -1,0 +1,2202 @@
+{
+  "date": "2026-10-27",
+  "status": "Native foundation implementation verified within linked evidence; P05/business/CI/release gates remain open",
+  "sourcePrompt": {
+    "path": "../research/development-initialization-2026-10-27/MASTER_PROMPT_AS_RECEIVED.txt",
+    "bytes": 20489,
+    "sha256": "a1eb8bb134949d0488414110b12d1fc0bd8e3b2e9945328bf04003b5d05cae4d",
+    "limit": "Supplied file ends mid-item in section 5.6 after the words The acceptance; no later sections were available."
+  },
+  "objectives": [
+    {
+      "id": "O01",
+      "outcome": "Correct community trust, scoped access and appropriate data exposure"
+    },
+    {
+      "id": "O02",
+      "outcome": "Accountable debt, payment, correction and fund records"
+    },
+    {
+      "id": "O03",
+      "outcome": "Accessible useful resident/committee workflows without misleading states"
+    },
+    {
+      "id": "O04",
+      "outcome": "Verifiable maintainable and recoverable operations"
+    },
+    {
+      "id": "O05",
+      "outcome": "Evidence-backed value and sustainable operating cost"
+    }
+  ],
+  "actors": [
+    {
+      "id": "A01",
+      "name": "Faisal / product and backend lead",
+      "category": "business",
+      "status": "Confirmed person; authority evidenced by current chat and prior decisions",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Consolidate scope, choose bounded work and preserve technical evidence",
+      "goalsAndNeeds": "A maintainable RA-first product and truthful implementation state",
+      "inputs": "Stakeholder choices, work orders and review direction",
+      "outputs": "Decision records, code/test evidence when implementation is authorized",
+      "permissions": "Planning authority; commit protocol still requires concrete message approval",
+      "constraints": "Budget and pilot identity remain undecided/unprovided",
+      "risks": "Scope creep, unsupported completion claims",
+      "requirements": [
+        "RD-F00",
+        "RD-F01",
+        "RD-F25"
+      ],
+      "decisionAuthority": "Owns current project direction; does not replace pilot legal/finance authority",
+      "verification": "Accepted scope linked to requirements and actual verification",
+      "unavailableResponse": "Planning proceeds with explicit provisional defaults; no invented owner sign-off"
+    },
+    {
+      "id": "A02",
+      "name": "Anep / stakeholder and recorded frontend lead",
+      "category": "business",
+      "status": "Confirmed stakeholder; frontend ownership recorded historically, current capacity unverified",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Supply community intent and review resident/committee journeys",
+      "goalsAndNeeds": "Diagrams and workflows preserve stakeholder purpose",
+      "inputs": "Eight files under anep; earlier Malay business draft",
+      "outputs": "Consolidated diagrams and reviewable journeys",
+      "permissions": "Advises product; frontend role is a recorded collaboration decision",
+      "constraints": "No new live approval/capacity claim inferred from file upload",
+      "risks": "Diagram treated as complete schema or universal permission model",
+      "requirements": [
+        "RD-F03",
+        "RD-F04",
+        "RD-F15",
+        "RD-F16"
+      ],
+      "decisionAuthority": "Product consultation; current user remains directing consolidator",
+      "verification": "Requirements trace back to the original diagrams and changes have reasons",
+      "unavailableResponse": "Keep supplied inputs intact; mark unconfirmed operating details rather than ask repeated questions"
+    },
+    {
+      "id": "A03",
+      "name": "Pilot RA representative / governing organization",
+      "category": "business",
+      "status": "Required role; actual organization and owner unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Own membership/charging basis, community participation and operating agreements",
+      "goalsAndNeeds": "Correct local rules and sustainable adoption",
+      "inputs": "Organization identity, governing rules, roster permissions, agreed fee terms",
+      "outputs": "Operational scope, account responsibilities and service agreement",
+      "permissions": "Approve RA rules only for its community",
+      "constraints": "No organization/registration/authority inferred from the generic landed-RA choice",
+      "risks": "Wrong debtor, unapproved collection or misleading service promises",
+      "requirements": [
+        "RD-F04",
+        "RD-F06",
+        "RD-F07",
+        "RD-F20"
+      ],
+      "decisionAuthority": "Required pilot business authority",
+      "verification": "Pilot contract examples approved by the actual authorized representative",
+      "unavailableResponse": "Keep financial/production rollout disabled; use synthetic terms for development"
+    },
+    {
+      "id": "A04",
+      "name": "Platform SuperAdmin",
+      "category": "user",
+      "status": "Confirmed logical role; real operator not identified",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Provision/suspend communities and administer platform settings",
+      "goalsAndNeeds": "Safe platform administration without tenant-role escalation",
+      "inputs": "Community settings and provisioning commands",
+      "outputs": "Provisioning result and platform audit",
+      "permissions": "Global principal through narrow privileged services; no blanket resident-finance access",
+      "constraints": "Current FORCE-RLS platform path requires repair/proof",
+      "risks": "Cross-tenant access or incomplete onboarding",
+      "requirements": [
+        "RD-F01",
+        "RD-F02",
+        "RD-F20"
+      ],
+      "decisionAuthority": "Operates approved platform actions, not arbitrary RA business rules",
+      "verification": "Positive provisioning plus tenant-role denial and rollback cases",
+      "unavailableResponse": "Deny administrative actions safely; retain audit/queued support case"
+    },
+    {
+      "id": "A05",
+      "name": "AJK residency reviewer",
+      "category": "user",
+      "status": "Required pilot capability; assignee unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Review evidence, reject/approve/revoke residency with reasons",
+      "goalsAndNeeds": "Trustworthy address access with manageable review effort",
+      "inputs": "Residency application, limited evidence, decision/reason",
+      "outputs": "Decision history and applicant status",
+      "permissions": "Tenant-specific verification capability, restricted evidence access",
+      "constraints": "Reviewer conflicts, appeal and proof retention policy not decided",
+      "risks": "Wrong household verified; personal documents exposed",
+      "requirements": [
+        "RD-F04",
+        "RD-F05"
+      ],
+      "decisionAuthority": "Operates agreed verification policy; does not create fee liability",
+      "verification": "Applicant/self/foreign-household denial, decision history and revocation tests",
+      "unavailableResponse": "Keep application pending; show status; do not grant access through timeout"
+    },
+    {
+      "id": "A06",
+      "name": "RA finance operator / treasurer",
+      "category": "user",
+      "status": "Required pilot capability; assignee unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Maintain liable accounts, invoices, valid receipts and reconciliation exceptions",
+      "goalsAndNeeds": "Accurate collections and accountable corrections",
+      "inputs": "Agreed fee terms, payments and supporting records",
+      "outputs": "Bills, balances, exception queues and financial reports",
+      "permissions": "Tenant finance permissions distinct from verification and platform admin",
+      "constraints": "No selected merchant, opening books or fee payer",
+      "risks": "Duplicate debt, false payment success, double correction",
+      "requirements": [
+        "RD-F06",
+        "RD-F07",
+        "RD-F08",
+        "RD-F09",
+        "RD-F10",
+        "RD-F11"
+      ],
+      "decisionAuthority": "Operates RA finance under governing authority",
+      "verification": "Worked balances, duplicate/concurrent events and out-of-scope denials",
+      "unavailableResponse": "Stop uncertain posting; preserve pending/reconcilable state and alerts"
+    },
+    {
+      "id": "A07",
+      "name": "Expense approver / independent reviewer",
+      "category": "user",
+      "status": "Required control role; quorum/owner unconfirmed",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Review expenses and disclosures under an accepted approval policy",
+      "goalsAndNeeds": "Traceable approvals and honest paid/unpaid distinction",
+      "inputs": "Expense evidence, conflicts and proposed payment",
+      "outputs": "Approval/rejection and reviewed evidence",
+      "permissions": "Narrow approval/document access; cannot silently rewrite receipts",
+      "constraints": "Two-person quorum is not assumed for every small RA",
+      "risks": "Self-approval, unredacted receipts, approved expense counted as cash paid",
+      "requirements": [
+        "RD-F10",
+        "RD-F11"
+      ],
+      "decisionAuthority": "Approve only according to actual policy",
+      "verification": "Approval unavailable/conflict cases; unchanged original history and paid-only outflow",
+      "unavailableResponse": "Keep expense pending/unpaid; do not autoapprove"
+    },
+    {
+      "id": "A08",
+      "name": "Unverified applicant",
+      "category": "user",
+      "status": "Confirmed user class",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Register and request address review",
+      "goalsAndNeeds": "Clear onboarding and general community information",
+      "inputs": "Account and minimum residency evidence",
+      "outputs": "Safe public/applicant announcements and decision status",
+      "permissions": "Own application and approved public projection only",
+      "constraints": "Low technical confidence, phone access and poor connectivity",
+      "risks": "Private notices leaked or unreviewed user gets full access",
+      "requirements": [
+        "RD-F02",
+        "RD-F04",
+        "RD-F05"
+      ],
+      "decisionAuthority": "No approval authority",
+      "verification": "Accessible pending/rejected/retry journey and denied private resources",
+      "unavailableResponse": "Show truthful pending/offline state with retry; no automatic trust escalation"
+    },
+    {
+      "id": "A09",
+      "name": "Verified household resident / owner or renter",
+      "category": "user",
+      "status": "Confirmed user class; actual participants not recruited",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Use permitted community functions and maintain relevant own-household data",
+      "goalsAndNeeds": "Useful information, correct household access and safe participation",
+      "inputs": "Own requests, reports and permitted orders",
+      "outputs": "Own records, announcements and permitted redacted reports",
+      "permissions": "Current active verified scope where required; no automatic committee/patrol permission",
+      "constraints": "Several occupants may share a house; status may be revoked/moved out",
+      "risks": "Another household data exposed; verification mistaken for debt",
+      "requirements": [
+        "RD-F03",
+        "RD-F05",
+        "RD-F08",
+        "RD-F13",
+        "RD-F15",
+        "RD-F16"
+      ],
+      "decisionAuthority": "Acts for self within accepted household rules",
+      "verification": "Own-versus-neighbor and revocation-with-old-token acceptance tests",
+      "unavailableResponse": "Graceful read/error state; prevent stale sensitive writes"
+    },
+    {
+      "id": "A10",
+      "name": "Liable payer / absentee owner / authorized account contact",
+      "category": "user",
+      "status": "Required domain distinction; actual enrollment rules unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Settle valid account obligations and review lawful historical statements",
+      "goalsAndNeeds": "Correct charges independent of current occupancy/login",
+      "inputs": "Accepted liability term and payment instruction",
+      "outputs": "Invoice, receipt and statement with basis",
+      "permissions": "Only explicitly authorized accounts; portal login may be absent",
+      "constraints": "Current payment resident_id requirement needs deliberate migration for nonresident payers",
+      "risks": "Duplicate bills per occupant, arrears transferred to wrong person",
+      "requirements": [
+        "RD-F06",
+        "RD-F08",
+        "RD-F09",
+        "RD-F10"
+      ],
+      "decisionAuthority": "Accepts/holds actual obligation; app verification does not establish it",
+      "verification": "Absentee payer, moved-out occupant and historical debtor scenarios",
+      "unavailableResponse": "Retain statements and unresolved balance; route to finance review"
+    },
+    {
+      "id": "A11",
+      "name": "Local seller / home-food or service provider",
+      "category": "user",
+      "status": "Confirmed later-commerce role; individual sellers unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Publish permitted offers, honor slots/pickup and manage disputes",
+      "goalsAndNeeds": "Predictable reservations and accountable local reputation",
+      "inputs": "Listing, availability, permitted seller disclosures and fulfillment updates",
+      "outputs": "Orders, pickup arrangements and moderated vouches",
+      "permissions": "Own listings/orders; seller verification and current community eligibility required",
+      "constraints": "Food/seller evidence and operator duties need activity-specific assessment",
+      "risks": "Overselling, misleading verification badge, exposed private evidence",
+      "requirements": [
+        "RD-F15",
+        "RD-F16",
+        "RD-F17"
+      ],
+      "decisionAuthority": "Owns offer/fulfillment within platform rules",
+      "verification": "Own seller scope, slots, price history and cancellation/moderation cases",
+      "unavailableResponse": "Pause listing/slot; retain affected orders and notify appropriately"
+    },
+    {
+      "id": "A12",
+      "name": "Local buyer / service customer",
+      "category": "user",
+      "status": "Confirmed later-commerce role",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Reserve offers, arrange pickup and report problems",
+      "goalsAndNeeds": "Accurate prices, capacity and order status",
+      "inputs": "Quantity, selected slot and permitted order details",
+      "outputs": "Reservation confirmation, fulfillment status and report channel",
+      "permissions": "Own orders and permitted seller information; no seller admin powers",
+      "constraints": "Direct seller settlement; no platform escrow assumed",
+      "risks": "Reservation falsely presented as paid; wrong seller/slot selected",
+      "requirements": [
+        "RD-F15",
+        "RD-F16",
+        "RD-F17"
+      ],
+      "decisionAuthority": "Chooses order; cannot set trusted price or paid state",
+      "verification": "Concurrent last-slot and duplicate submission tests; price determined server-side",
+      "unavailableResponse": "Preserve one order or clear failure; expose unsent/unknown state honestly"
+    },
+    {
+      "id": "A13",
+      "name": "Neighborhood safety coordinator / AJK keselamatan",
+      "category": "operational",
+      "status": "Required before safety pilot; owner unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Own incident procedures, responder roster, drills and exceptions",
+      "goalsAndNeeds": "Realistic emergency expectations and accountable escalation",
+      "inputs": "Approved operating rules and enrolled responders",
+      "outputs": "Incident/response evidence and failure notifications",
+      "permissions": "Restricted incident management; no default access for every resident",
+      "constraints": "Not an official emergency service; no 24/7 coverage assumed",
+      "risks": "Silent alert loss or unsafe guaranteed-response promise",
+      "requirements": [
+        "RD-F18"
+      ],
+      "decisionAuthority": "Safety pilot operating authority must be established",
+      "verification": "Actual drills, failure paths, permissions and documented readiness criteria",
+      "unavailableResponse": "Keep safety feature disabled until owner/capacity exists"
+    },
+    {
+      "id": "A14",
+      "name": "Opted-in responder",
+      "category": "user",
+      "status": "Proposed gated role; no recruited people confirmed",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Acknowledge an incident and communicate availability appropriately",
+      "goalsAndNeeds": "Relevant alerts with minimal unnecessary location exposure",
+      "inputs": "Purpose-specific consent and acknowledgement",
+      "outputs": "Authorized incident alert and acknowledgement status",
+      "permissions": "Only enrolled/eligible response scope; no continuous neighbor tracking",
+      "constraints": "House proximity is not physical availability",
+      "risks": "Wrong recipient, stale opt-in, delivery confused with human response",
+      "requirements": [
+        "RD-F18"
+      ],
+      "decisionAuthority": "Accepts individual response participation, not platform liability waiver",
+      "verification": "Opt-out/revoked enrollment and delivery-versus-acknowledgment tests",
+      "unavailableResponse": "Expose absence/unacknowledged state; follow actual operator policy"
+    },
+    {
+      "id": "A15",
+      "name": "Patrol lead and session members",
+      "category": "user",
+      "status": "Conditional pilot role; statutory/informal status unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Run authorized patrol sessions and record checkpoint observations",
+      "goalsAndNeeds": "Usable, attributable records with honest evidence limits",
+      "inputs": "Membership, checkpoint scan and device observation metadata",
+      "outputs": "Session reports and duplicate/offline flags",
+      "permissions": "Session/tenant-specific permissions; no automatic public patrol access",
+      "constraints": "Checkpoint-owner permission and actual watch rules not established",
+      "risks": "QR replay, fabricated GPS or late uploads treated as presence",
+      "requirements": [
+        "RD-F19"
+      ],
+      "decisionAuthority": "Operates accepted watch procedure, not legal classification",
+      "verification": "Session member/outsider, replay, invalid QR and offline upload scenarios",
+      "unavailableResponse": "Retain observation/server times and mark incomplete evidence; no false live status"
+    },
+    {
+      "id": "A16",
+      "name": "Pickup-point owner / guard / community-hub operator",
+      "category": "external",
+      "status": "Conditional actor; no facility or owner confirmed",
+      "projectRelationship": "Provider, affected party or advisory stakeholder",
+      "responsibilities": "Authorize and operate any shared pickup/guard workflow",
+      "goalsAndNeeds": "No unagreed workload or public exposure of home addresses",
+      "inputs": "Facility permission, operating constraints and pickup instructions",
+      "outputs": "Expected pickup/visitor details within approved scope",
+      "permissions": "Only assigned pickup or gate capabilities",
+      "constraints": "Guardless pilot does not imply a guard post exists",
+      "risks": "Unstaffed pickup promise, lost goods or unauthorized access",
+      "requirements": [
+        "RD-F14",
+        "RD-F15",
+        "RD-F16"
+      ],
+      "decisionAuthority": "Approves use of actual facility",
+      "verification": "Disabled nonexistent capability and authorized operator journey",
+      "unavailableResponse": "Offer only real porch/hub alternatives; stop accepting unavailable pickup mode"
+    },
+    {
+      "id": "A17",
+      "name": "Support and incident operator / maintainer",
+      "category": "operational",
+      "status": "Required operating role; owner/on-call commitment unknown",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Triage failures, reconcile escalations and maintain bounded support access",
+      "goalsAndNeeds": "Diagnosable errors without unrestricted private-data browsing",
+      "inputs": "Redacted logs, request IDs and user reports",
+      "outputs": "Support outcomes, incident record and recovery instructions",
+      "permissions": "Least-privilege support tooling, auditable access and no arbitrary tenant impersonation",
+      "constraints": "No SLA or staffing level inferred",
+      "risks": "Sensitive data in logs; unresolved failed jobs",
+      "requirements": [
+        "RD-F25"
+      ],
+      "decisionAuthority": "Operates agreed support/recovery procedure",
+      "verification": "Triage drill from request ID, safe logs and controlled retry/restore",
+      "unavailableResponse": "Fail visibly with queued actionable work; no false success or unsupported availability promise"
+    },
+    {
+      "id": "A18",
+      "name": "Privacy/records and compliance reviewer",
+      "category": "governance",
+      "status": "Necessary perspective; named owner/qualification unconfirmed",
+      "projectRelationship": "Human stakeholder or necessary operating role; not a new hiring commitment",
+      "responsibilities": "Assess data purposes, access, retention, notices and applicability gates",
+      "goalsAndNeeds": "Minimum justified data and defensible operational records",
+      "inputs": "Data inventory, activity scope, current primary authorities and contracts",
+      "outputs": "Decision record and release conditions",
+      "permissions": "Review authority; role is not an assertion a statutory DPO appointment is required",
+      "constraints": "Specific statutory applicability and current official texts need refresh at feature gate",
+      "risks": "Unlawful disclosure/retention or false compliance certification",
+      "requirements": [
+        "RD-F04",
+        "RD-F11",
+        "RD-F15",
+        "RD-F18",
+        "RD-F24"
+      ],
+      "decisionAuthority": "Advises/approves within actual delegated competence",
+      "verification": "Field/audience/retention mapping, denied access and incident tabletop",
+      "unavailableResponse": "Block real-data/affected-feature launch until applicability and owner obligations are settled"
+    },
+    {
+      "id": "A19",
+      "name": "Affected non-login people / family, visitors and vendors",
+      "category": "external",
+      "status": "Confirmed data-subject category in existing source; no individuals identified",
+      "projectRelationship": "Provider, affected party or advisory stakeholder",
+      "responsibilities": "Provide only justified records through authorized processes",
+      "goalsAndNeeds": "No unnecessary exposure, wrong attribution or lost history",
+      "inputs": "Minimal purpose-specific contact/visit/vendor data",
+      "outputs": "Appropriate notice/record handling through the actual controller process",
+      "permissions": "No automatic portal account or browsing entitlement",
+      "constraints": "Not every recorded person can consent through the app; children are not a new matching feature",
+      "risks": "Private records reused for marketing, public receipts or child-routing inference",
+      "requirements": [
+        "RD-F11",
+        "RD-F14",
+        "RD-F24",
+        "RD-F25"
+      ],
+      "decisionAuthority": "No invented representative authority; actual record owner governs",
+      "verification": "Synthetic non-user records, purpose/access separation and retention review",
+      "unavailableResponse": "Do not collect optional data without a defined process; preserve mandated history where applicable"
+    },
+    {
+      "id": "A20",
+      "name": "Payment gateway / acquiring bank / RA merchant account",
+      "category": "technical",
+      "status": "Required integration; provider/product/eligibility not selected",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Provide hosted checkout, authenticated events and settlement references",
+      "goalsAndNeeds": "Correct merchant settlement and reconcilable outcomes",
+      "inputs": "Server-created intent and approved merchant configuration",
+      "outputs": "Provider status, callback and reconciliation evidence",
+      "permissions": "Authenticated external interface; cannot set arbitrary tenant/amount/bill via untrusted event",
+      "constraints": "No account approval, rail, fee/tax or settlement guarantee confirmed",
+      "risks": "Duplicate/out-of-order/spoofed callbacks; mismatched merchant",
+      "requirements": [
+        "RD-F09",
+        "RD-F21"
+      ],
+      "decisionAuthority": "Provider contract controls its service; RA owns account arrangement",
+      "verification": "Sandbox fixtures for signature, merchant, amount, replay, timeout and reconciliation",
+      "unavailableResponse": "Remain pending/unknown; retry safely and raise reconciliation exception"
+    },
+    {
+      "id": "A21",
+      "name": "Official messaging provider / WhatsApp sender",
+      "category": "technical",
+      "status": "Candidate integration; sender and rate card not selected",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Deliver approved permitted notifications and delivery feedback",
+      "goalsAndNeeds": "Policy-compliant controlled reminders",
+      "inputs": "Minimal approved template variables and authorized recipients",
+      "outputs": "Provider acceptance/delivery status and failure codes",
+      "permissions": "Channel adapter with explicit recipient/purpose control",
+      "constraints": "Exact rates, template classification and sender ownership unresolved",
+      "risks": "Wrong-recipient reminder, opt-out ignored or delivery falsely guaranteed",
+      "requirements": [
+        "RD-F12"
+      ],
+      "decisionAuthority": "Provider controls delivery/platform rules; not RA finance decisions",
+      "verification": "Fake adapter contract plus later authorized provider test; dispatch-time suppression",
+      "unavailableResponse": "Retain outbox state, bounded retry and visible failure; use in-app state as canonical"
+    },
+    {
+      "id": "A22",
+      "name": "Scheduler / outbox worker",
+      "category": "technical",
+      "status": "Required planned component; not implemented",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Run tenant-local billing and durable delivery work",
+      "goalsAndNeeds": "Restartable jobs without duplicate debts/messages",
+      "inputs": "Due runs, eligibility snapshots and committed events",
+      "outputs": "Per-tenant run/delivery outcomes and retry/dead-letter work",
+      "permissions": "Explicit tenant context for each job; no ambient ThreadLocal assumptions",
+      "constraints": "Worker may crash between steps; multiple instances may run",
+      "risks": "Pool context bleed, duplicate bill or stale paid reminder",
+      "requirements": [
+        "RD-F07",
+        "RD-F12",
+        "RD-F25"
+      ],
+      "decisionAuthority": "Executes approved deterministic rules; cannot invent eligibility",
+      "verification": "Crash/restart, concurrent workers and cross-tenant exception cases",
+      "unavailableResponse": "Persist progress and retry/backoff safely; isolate one tenant failure"
+    },
+    {
+      "id": "A23",
+      "name": "PostgreSQL / role and tenant-isolation boundary",
+      "category": "technical",
+      "status": "Native PG16 schema, aggregate persistence and raw boundary checks verified; production P05/G-RLS remains open",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Enforce authorized relational state and transaction integrity",
+      "goalsAndNeeds": "Isolated data and trustworthy constraints",
+      "inputs": "Migrator/application connections and bound statements",
+      "outputs": "Rows, constraints and committed/rolled-back transactions",
+      "permissions": "Distinct baiti_migrator and non-owner NOBYPASSRLS baiti_app",
+      "constraints": "First 28 working-tree migration bytes preserved; new V29 context reader verified on fresh/upgrade targets; privileged onboarding, all tenant-qualified FKs and production context/pool behavior remain separate gates",
+      "risks": "Cross-tenant reference or dirty pooled connection",
+      "requirements": [
+        "RD-F00",
+        "RD-F01",
+        "RD-F02",
+        "RD-F25"
+      ],
+      "decisionAuthority": "No business decision authority",
+      "verification": "Real PG16 positive/negative controls and G-RLS I1-I9",
+      "unavailableResponse": "Fail closed; surface safe errors and preserve recovery evidence"
+    },
+    {
+      "id": "A24",
+      "name": "Private object-storage service",
+      "category": "technical",
+      "status": "Required abstraction; production backend not chosen",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Store/read/delete evidence under scoped policy",
+      "goalsAndNeeds": "Private controlled proofs and redacted receipts",
+      "inputs": "Validated upload, generated key and retention/purpose metadata",
+      "outputs": "Authorized object or deletion/expiry outcome",
+      "permissions": "Scoped object access; never trust user-supplied file paths",
+      "constraints": "Backups, versions and cached copies affect deletion promises",
+      "risks": "Public URL bypass, malicious upload or incomplete purge",
+      "requirements": [
+        "RD-F04",
+        "RD-F11",
+        "RD-F15"
+      ],
+      "decisionAuthority": "Executes approved storage/retention contract",
+      "verification": "File type/size/path, foreign object and retention-with-version tests",
+      "unavailableResponse": "Keep operation pending/failed honestly; never grant access from missing evidence"
+    },
+    {
+      "id": "A25",
+      "name": "CI, hosting, backup and monitoring systems",
+      "category": "technical",
+      "status": "GitHub verification now; Docker/hosting/VPS/CD/hosted operations deferred by owner on 27 October",
+      "projectRelationship": "Dependency or automated participant",
+      "responsibilities": "Build checks, deploy authorized releases and support observable recovery",
+      "goalsAndNeeds": "Repeatable verification and recoverable service",
+      "inputs": "Reviewed revision/configuration, synthetic test target and deployment decision",
+      "outputs": "Build evidence, alerts, backup/restore and release identity",
+      "permissions": "Scoped automation credentials; no production action from a planning document",
+      "constraints": "Native harness/targets verified; hosted CI and hosting budget/topology remain unverified or deferred",
+      "risks": "False green tests, failed restore, unsupported costs or unavailable service",
+      "requirements": [
+        "RD-F00",
+        "RD-F25"
+      ],
+      "decisionAuthority": "Execute authorized pipeline/runbook; cannot approve release/budget",
+      "verification": "Local real-PG16 gates first, same complete checks in activated GitHub CI before merge; target restore/load/cost evidence in later P18",
+      "unavailableResponse": "Continue independent local work after applicable local gates; missing safe PG target blocks DB execution, missing CI blocks merge, missing hosting readiness blocks release"
+    },
+    {
+      "id": "A26",
+      "name": "External advertiser / platform subscription customer",
+      "category": "external",
+      "status": "Deferred commercial perspective; no customer contract confirmed",
+      "projectRelationship": "Provider, affected party or advisory stakeholder",
+      "responsibilities": "Purchase agreed service/placement and obtain accurate records",
+      "goalsAndNeeds": "Transparent commercial terms separate from resident dues",
+      "inputs": "Actual plan/placement agreement and permitted business information",
+      "outputs": "Subscription/placement status and payment record",
+      "permissions": "Own contracted information only; no resident-data entitlement",
+      "constraints": "No price, billing/refund/tax contract or location targeting policy selected",
+      "risks": "Paid flag without valid payment, hidden advert or cross-purpose data use",
+      "requirements": [
+        "RD-F20",
+        "RD-F21",
+        "RD-F22",
+        "RD-F23"
+      ],
+      "decisionAuthority": "Approves its actual contract, not neighborhood governance",
+      "verification": "Future quote-to-invoice/expiry/refund and disclosure tests",
+      "unavailableResponse": "Leave feature inactive; no guessed charging or targeting"
+    }
+  ],
+  "functionalRequirements": [
+    {
+      "id": "RD-F00",
+      "description": "Establish P02-P04 runtime and mapping truth",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A01",
+        "A23",
+        "A25"
+      ],
+      "basis": [
+        "P02",
+        "P03",
+        "P04",
+        "26 October review",
+        "Direct owner native-database/deferred-DevOps revision, 27 October"
+      ],
+      "preconditions": "Explicit owned disposable native PG16 target, separate dev/test DBs and migrator/app roles; no real personal data",
+      "trigger": "Start the F0 work order",
+      "expectedBehavior": "Run role-aware fresh migration/schema/mapping tests; record reproducible failures before narrow repairs. Compilation alone does not close DoD.",
+      "inputs": "Local SQL, mappings and synthetic fixtures",
+      "processingRules": "Run role-aware fresh migration/schema/mapping tests; record reproducible failures before narrow repairs. Compilation alone does not close DoD.",
+      "outputs": "Actual command/assertion evidence and defect list",
+      "errorHandling": "Missing/unsafe native target or invalid roles fail visibly before migration; no dev-DB fallback or silent skips. Actual cleared/malformed setting errors were repaired through V29.",
+      "dependencies": [
+        "Verified owned native PG16 target and synthetic fixture setup; Docker/hosting not required"
+      ],
+      "priority": "FOUNDATION GATE",
+      "component": "Native test harness / HealthIT / MigrationIT / repository tests / ArchUnit",
+      "implementationTask": "W00",
+      "acceptanceCriteria": [
+        "Fresh schema and role assertions pass with intended roles, or precise red failure is recorded.",
+        "Unscoped/cross-tenant negative controls and legal in-scope positive controls distinguish isolation from broken fixtures.",
+        "Native selection cannot initialize Testcontainers; invalid/missing test configuration cannot reach the dev DB; existing integration assertions still execute."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "IMPLEMENTED native characterization and bounded repairs; actual results linked, formal P03/P04 closure and P05 still open",
+      "objectives": [
+        "O01",
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-F01",
+      "description": "Provision and suspend a community safely",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A01",
+        "A03",
+        "A04",
+        "A23"
+      ],
+      "basis": [
+        "ST01",
+        "FR-TEN-01..06"
+      ],
+      "preconditions": "Narrow privileged path designed and isolation gate green",
+      "trigger": "SuperAdmin provisions or changes a tenant",
+      "expectedBehavior": "Provision atomically and idempotently by slug; tenant users cannot call platform administration. Suspension blocks appropriate actions.",
+      "inputs": "Community configuration and authorized platform identity",
+      "processingRules": "Provision atomically and idempotently by slug; tenant users cannot call platform administration. Suspension blocks appropriate actions.",
+      "outputs": "One consistent tenant and auditable result",
+      "errorHandling": "Duplicate/partial onboarding or wrong principal -> no partial seed or privilege escalation",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Narrow privileged path designed and isolation gate green"
+      ],
+      "priority": "CORE",
+      "component": "tenancy/admin / tenants / platform audit",
+      "implementationTask": "W02",
+      "acceptanceCriteria": [
+        "Repeat same provisioning request yields one tenant with complete grants.",
+        "A resident or foreign tenant principal cannot provision/read another community."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F02",
+      "description": "Authenticate and authorize by tenant, capability and own-record scope",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A04",
+        "A05",
+        "A06",
+        "A08",
+        "A09",
+        "A23"
+      ],
+      "basis": [
+        "ST01..04",
+        "FR-AUTH",
+        "FR-RBAC"
+      ],
+      "preconditions": "F0 defects repaired; current role/verification semantics explicit",
+      "trigger": "Login, refresh, scoped read/write or role revocation",
+      "expectedBehavior": "Keep platform principals separate, rotate/revoke sessions, enforce current state on sensitive mutations and own-household predicates. Preserve ordinary cross-tenant invisibility.",
+      "inputs": "Tenant-resolved login/session and requested operation",
+      "processingRules": "Keep platform principals separate, rotate/revoke sessions, enforce current state on sensitive mutations and own-household predicates. Preserve ordinary cross-tenant invisibility.",
+      "outputs": "Authorized result or safe denial",
+      "errorHandling": "Mismatch/missing/malformed context, refresh reuse or reset failure -> fail closed and prevent dirty connection reuse",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "F0 defects repaired; current role/verification semantics explicit"
+      ],
+      "priority": "FOUNDATION GATE",
+      "component": "security / TenantContext / datasource wrapper",
+      "implementationTask": "W03",
+      "acceptanceCriteria": [
+        "Old token cannot perform a sensitive action after relevant account/grant/verification revocation.",
+        "Pool reuse after exception cannot expose tenant A data to B.",
+        "One valid tenant request still succeeds; security is not just deny-all."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F03",
+      "description": "Represent landed houses and temporal residents",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A02",
+        "A09",
+        "A10"
+      ],
+      "basis": [
+        "ST02..03",
+        "FR-PROP",
+        "FR-RES"
+      ],
+      "preconditions": "Accepted landed address normalization and account links",
+      "trigger": "Register house, add occupant or move out",
+      "expectedBehavior": "Reuse IDs and property/residency distinction; several adults may share a house; move-out retains historical records.",
+      "inputs": "Street/phase, house identity and minimal resident information",
+      "processingRules": "Reuse IDs and property/residency distinction; several adults may share a house; move-out retains historical records.",
+      "outputs": "Tenant-scoped property/occupancy history",
+      "errorHandling": "Duplicate address or conflicting active occupancy -> clear validation/conflict without rewriting old debt",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Accepted landed address normalization and account links"
+      ],
+      "priority": "CORE",
+      "component": "property / people / blocks / units / residents",
+      "implementationTask": "W05",
+      "acceptanceCriteria": [
+        "Two occupants do not create two house identities or duplicate invoice eligibility.",
+        "Move-out revokes relevant resident access while an authorized historical payer retains legitimate statement access."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F04",
+      "description": "Review residency without conflating it with debt",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A03",
+        "A05",
+        "A08",
+        "A09",
+        "A18",
+        "A24"
+      ],
+      "basis": [
+        "ST02..03",
+        "Anep flowchart"
+      ],
+      "preconditions": "Proof, reviewer conflict, appeal and retention policy accepted for real pilot; synthetic policy used in development",
+      "trigger": "Applicant submits; reviewer decides; status is revoked",
+      "expectedBehavior": "Track application/decision/reason/actor/time, deny self-escalation and apply current access state; never enroll fees automatically from verification.",
+      "inputs": "Own-household application and minimized evidence",
+      "processingRules": "Track application/decision/reason/actor/time, deny self-escalation and apply current access state; never enroll fees automatically from verification.",
+      "outputs": "Pending/rejected/verified/revoked status and controlled history",
+      "errorHandling": "Upload/reviewer unavailable -> pending; missing authorization -> denial; no silent verification",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Proof, reviewer conflict, appeal and retention policy accepted for real pilot; synthetic policy used in development"
+      ],
+      "priority": "CORE",
+      "component": "residency_verifications / private document service",
+      "implementationTask": "W05",
+      "acceptanceCriteria": [
+        "Unverified applicant cannot approve own or another household request.",
+        "Rejected/revoked/moved-out cases retain reasons and cannot enter resident-only mutations."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F05",
+      "description": "Publish safe announcements to explicit audiences",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A05",
+        "A08",
+        "A09"
+      ],
+      "basis": [
+        "ST04",
+        "FR-COM-01"
+      ],
+      "preconditions": "Define authenticated-applicant versus internet-public audience; preserve existing ALL semantics",
+      "trigger": "Authorized committee publishes; user views notices",
+      "expectedBehavior": "Use one audience authority and sanitized response/attachment projection for applicants, residents and committee.",
+      "inputs": "Notice content, audience and permitted attachment",
+      "processingRules": "Use one audience authority and sanitized response/attachment projection for applicants, residents and committee.",
+      "outputs": "Appropriate notice list/detail",
+      "errorHandling": "Wrong audience/foreign object -> invisible; unsafe attachment -> reject or restrict",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Define authenticated-applicant versus internet-public audience; preserve existing ALL semantics"
+      ],
+      "priority": "CORE",
+      "component": "announcements projection / attachment authorization",
+      "implementationTask": "W05",
+      "acceptanceCriteria": [
+        "Applicant sees approved general notice but no private author/contact/receipt attachment.",
+        "Resident and committee views enforce their explicit scope, not a universal full-access flag."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F06",
+      "description": "Record fee liability and effective enrollment",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A03",
+        "A06",
+        "A09",
+        "A10"
+      ],
+      "basis": [
+        "ST05",
+        "confirmed RA-first scope"
+      ],
+      "preconditions": "Actual RA fee basis and responsible parties settled before real billing",
+      "trigger": "Finance records an accepted charging term",
+      "expectedBehavior": "Separate house/account/enrollment/liable party; preserve effective dates and arrears responsibility independently of occupancy.",
+      "inputs": "Agreed fee term, property and responsible party",
+      "processingRules": "Separate house/account/enrollment/liable party; preserve effective dates and arrears responsibility independently of occupancy.",
+      "outputs": "Auditable eligible billing term",
+      "errorHandling": "Unknown basis, overlap or contradictory payer -> hold enrollment for review",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual RA fee basis and responsible parties settled before real billing"
+      ],
+      "priority": "CORE",
+      "component": "billing_parties / accounts / enrollments",
+      "implementationTask": "W06",
+      "acceptanceCriteria": [
+        "Multiple occupants and an absentee owner produce the correct single account obligation under the fixture contract.",
+        "Changing the current occupant does not reassign an old invoice debtor."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F07",
+      "description": "Generate monthly invoices restartably",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A06",
+        "A10",
+        "A22"
+      ],
+      "basis": [
+        "ST05",
+        "FR-FIN-01/07"
+      ],
+      "preconditions": "Proven account terms/manual finance; Asia/Kuala_Lumpur billing period contract",
+      "trigger": "Scheduled first-of-month run or controlled recovery",
+      "expectedBehavior": "Create each eligible account/period/type debt once with durable progress; recover missed/partial runs and isolate tenant failures.",
+      "inputs": "Run period and effective enrollment snapshot",
+      "processingRules": "Create each eligible account/period/type debt once with durable progress; recover missed/partial runs and isolate tenant failures.",
+      "outputs": "Invoices, run result and durable notification intents",
+      "errorHandling": "Crash/concurrency/one-tenant failure -> restartable state and no duplicate debt",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Proven account terms/manual finance; Asia/Kuala_Lumpur billing period contract"
+      ],
+      "priority": "CORE AFTER MANUAL FINANCE",
+      "component": "monthly run / bills / outbox",
+      "implementationTask": "W08",
+      "acceptanceCriteria": [
+        "Two workers and a rerun produce one accepted bill per agreed key.",
+        "Crash after some accounts resumes without losing remaining accounts or duplicating earlier bills."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F08",
+      "description": "Record valid payments and statements",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A06",
+        "A09",
+        "A10"
+      ],
+      "basis": [
+        "ST05",
+        "FR-FIN-02..06"
+      ],
+      "preconditions": "Accepted amount/overpayment and payer-access contract; actual append-only protections",
+      "trigger": "Authorized payer submits or finance records evidence",
+      "expectedBehavior": "Record exact money, lock the balance boundary, preserve valid receipts and expose only permitted statements; manual proof is not an automatically verified bank settlement.",
+      "inputs": "Bill, amount, method and justified proof",
+      "processingRules": "Record exact money, lock the balance boundary, preserve valid receipts and expose only permitted statements; manual proof is not an automatically verified bank settlement.",
+      "outputs": "Receipt, balance and scoped history",
+      "errorHandling": "Invalid precision, duplicate evidence, overpayment or foreign bill -> safe rejection/review",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Accepted amount/overpayment and payer-access contract; actual append-only protections"
+      ],
+      "priority": "CORE",
+      "component": "payments / bills / scoped statement API",
+      "implementationTask": "W07",
+      "acceptanceCriteria": [
+        "Two simultaneous writes cannot lose a payment or exceed the agreed bill limit.",
+        "Unauthorized house/user cannot read receipt/proof URLs or statements."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F09",
+      "description": "Confirm gateway outcomes with idempotent reconciliation",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A06",
+        "A10",
+        "A20",
+        "A22"
+      ],
+      "basis": [
+        "ST05",
+        "Anep sequence"
+      ],
+      "preconditions": "Actual eligible direct-to-RA merchant account and provider contract; no production credentials in tests",
+      "trigger": "Start checkout, receive callback or reconcile pending intent",
+      "expectedBehavior": "Backend establishes merchant/bill/amount/currency; authenticate and deduplicate events; post one accepted receipt per intent and reconcile timeouts/out-of-order events.",
+      "inputs": "Intent request and authenticated provider event/reference",
+      "processingRules": "Backend establishes merchant/bill/amount/currency; authenticate and deduplicate events; post one accepted receipt per intent and reconcile timeouts/out-of-order events.",
+      "outputs": "Pending/confirmed/failed state and attributable receipt",
+      "errorHandling": "Invalid signature, mismatched merchant/amount, redirect alone or unknown event -> no PAID transition",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual eligible direct-to-RA merchant account and provider contract; no production credentials in tests"
+      ],
+      "priority": "CORE GATED INTEGRATION",
+      "component": "payment intents / gateway accounts / events / adapter",
+      "implementationTask": "W09",
+      "acceptanceCriteria": [
+        "Duplicate success event creates one payment and one financial posting.",
+        "Spoofed callback/browser redirect cannot mark a bill paid.",
+        "Provider timeout remains reconcilable rather than becoming a false failure/success."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F10",
+      "description": "Correct finance without double counting",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A06",
+        "A07",
+        "A10"
+      ],
+      "basis": [
+        "ST07",
+        "C12",
+        "October worked examples"
+      ],
+      "preconditions": "Accepted worked correction examples and retained originals",
+      "trigger": "Authorized correction/refund request",
+      "expectedBehavior": "Keep credit-principal, invalid receipt and actual cash return separate; apply cumulative bounds and original fund splits transactionally.",
+      "inputs": "Original source, correction reason and amount",
+      "processingRules": "Keep credit-principal, invalid receipt and actual cash return separate; apply cumulative bounds and original fund splits transactionally.",
+      "outputs": "Auditable correction and consistent debt/cash views",
+      "errorHandling": "Overlap, excess or repeated correction -> reject/reconcile, never overwrite source",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Accepted worked correction examples and retained originals"
+      ],
+      "priority": "CORE",
+      "component": "bill_credits / payment_reversals / refunds / controlled services",
+      "implementationTask": "W06",
+      "acceptanceCriteria": [
+        "Unpaid bill can receive a credit without inventing a payment reference.",
+        "The same money is not subtracted once as reversal and again as refund."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F11",
+      "description": "Publish accountable redacted transparency",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A03",
+        "A06",
+        "A07",
+        "A09",
+        "A18",
+        "A19"
+      ],
+      "basis": [
+        "ST07",
+        "Anep ledger"
+      ],
+      "preconditions": "Opening balances, fund splits, approval and publication policy accepted",
+      "trigger": "Record collection/paid expense or request report",
+      "expectedBehavior": "Derive from accepted dated books, distinguish approved/paid expense, keep transfers neutral and expose redacted documents with reconciliation freshness.",
+      "inputs": "Financial sources, opening as-of and reviewed expense evidence",
+      "processingRules": "Derive from accepted dated books, distinguish approved/paid expense, keep transfers neutral and expose redacted documents with reconciliation freshness.",
+      "outputs": "Scoped ledger summary and reviewed receipts",
+      "errorHandling": "Unreconciled/missing evidence -> visible limitation; redaction/authorization failure -> withhold document",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Opening balances, fund splits, approval and publication policy accepted"
+      ],
+      "priority": "CORE",
+      "component": "funds / allocations / expenses / reconciliation / projection",
+      "implementationTask": "W11",
+      "acceptanceCriteria": [
+        "Approved-unpaid expense does not reduce cash; a transfer changes no aggregate cash.",
+        "Resident cannot retrieve original bank/identity details through exports or object URLs."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F12",
+      "description": "Deliver controlled reminders and notifications",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A06",
+        "A09",
+        "A21",
+        "A22"
+      ],
+      "basis": [
+        "ST06",
+        "FR-NOT",
+        "Anep BillingModule"
+      ],
+      "preconditions": "Canonical bill state, sender/recipient permission and actual current provider rules",
+      "trigger": "Invoice/arrears event is due for delivery",
+      "expectedBehavior": "Persist required notification intent with business state; recheck paid/disputed/opt-out/current-recipient status at send; use bounded retries and safe templates.",
+      "inputs": "Committed event, authorized recipient and approved variables",
+      "processingRules": "Persist required notification intent with business state; recheck paid/disputed/opt-out/current-recipient status at send; use bounded retries and safe templates.",
+      "outputs": "In-app record, provider delivery status and actionable failure",
+      "errorHandling": "Provider unavailable or recipient revoked -> defer/suppress with auditable state; no silent drop",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Canonical bill state, sender/recipient permission and actual current provider rules"
+      ],
+      "priority": "CORE GATED INTEGRATION",
+      "component": "transactional_outbox / deliveries / preferences / official channel",
+      "implementationTask": "W10",
+      "acceptanceCriteria": [
+        "Payment/opt-out just before dispatch suppresses an obsolete arrears message.",
+        "Crash after business commit does not lose required notification intent; duplicate dispatch is controlled."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F13",
+      "description": "Retain complaint and maintenance accountability",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A05",
+        "A09",
+        "A17"
+      ],
+      "basis": [
+        "FR-CMP",
+        "FR-MNT"
+      ],
+      "preconditions": "Security gate and scoped state-transition rules",
+      "trigger": "Resident submits; committee appends update or changes status",
+      "expectedBehavior": "Keep own-report access and append historical updates; preserve source modules omitted by the short ERD.",
+      "inputs": "Report, category/priority and permitted update",
+      "processingRules": "Keep own-report access and append historical updates; preserve source modules omitted by the short ERD.",
+      "outputs": "Scoped queue/history and notification",
+      "errorHandling": "Illegal transition or attempted trail removal -> rejection; foreign report -> invisible",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Security gate and scoped state-transition rules"
+      ],
+      "priority": "RETAIN BASELINE; release scope explicit",
+      "component": "complaints / updates / maintenance queues",
+      "implementationTask": "W05",
+      "acceptanceCriteria": [
+        "Resident sees own trail but no neighbor complaint.",
+        "Removing an ORM child or deleting parent cannot silently erase required history."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F14",
+      "description": "Enable facilities/visitor workflows only where real",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A09",
+        "A16",
+        "A19"
+      ],
+      "basis": [
+        "FR-FAC",
+        "FR-VIS"
+      ],
+      "preconditions": "Actual facility/guard operator exists and scope accepted",
+      "trigger": "Resident books/registers; assigned operator approves/checks in",
+      "expectedBehavior": "Preserve slot uniqueness, single-use valid-date codes and minimal access; hide/deny absent capabilities server-side too.",
+      "inputs": "Booking/visitor details and approval code",
+      "processingRules": "Preserve slot uniqueness, single-use valid-date codes and minimal access; hide/deny absent capabilities server-side too.",
+      "outputs": "Authorized booking/entry/exit state",
+      "errorHandling": "Duplicate slot, expired/used code or nonexistent guard capability -> deny clearly",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual facility/guard operator exists and scope accepted"
+      ],
+      "priority": "LATER/CAPABILITY-GATED",
+      "component": "facilities / bookings / visitor records",
+      "implementationTask": "W13",
+      "acceptanceCriteria": [
+        "Concurrent same-slot requests yield one eligible booking.",
+        "Guardless community cannot select a fictional guard-post journey."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F15",
+      "description": "Offer local discovery and permitted pickup",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A11",
+        "A12",
+        "A16",
+        "A18"
+      ],
+      "basis": [
+        "ST10",
+        "ST12"
+      ],
+      "preconditions": "Core pilot proof; actual seller/operator disclosure and moderation process accepted",
+      "trigger": "Seller publishes food/service offer; buyer browses",
+      "expectedBehavior": "Use tenant-scoped listing/contacts and real pickup modes; retain history on suspension; no implied external quality certification.",
+      "inputs": "Permitted listing, price/quote basis and pickup agreement",
+      "processingRules": "Use tenant-scoped listing/contacts and real pickup modes; retain history on suspension; no implied external quality certification.",
+      "outputs": "Scoped listing and safe contact/pickup information",
+      "errorHandling": "Seller revoked, forbidden content or unavailable pickup -> suspend/reject/pause",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Core pilot proof; actual seller/operator disclosure and moderation process accepted"
+      ],
+      "priority": "LATER COMMERCE",
+      "component": "marketplace listings / pickup points / moderation",
+      "implementationTask": "W13",
+      "acceptanceCriteria": [
+        "Seller cannot edit another seller or tenant listing.",
+        "Public/private fields and real pickup-capability controls match the accepted policy."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F16",
+      "description": "Reserve food preorders without overselling",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A11",
+        "A12",
+        "A16"
+      ],
+      "basis": [
+        "ST11",
+        "Anep preorder sequence"
+      ],
+      "preconditions": "Seller eligibility and cancellation/refund/pickup rules settled",
+      "trigger": "Buyer submits a quantity and time slot",
+      "expectedBehavior": "Validate current seller/listing/slot, atomically reserve capacity, snapshot agreed price/title and deduplicate request; return reservation acknowledgement, not paid proof.",
+      "inputs": "Own buyer identity, listing, slot, quantity and request key",
+      "processingRules": "Validate current seller/listing/slot, atomically reserve capacity, snapshot agreed price/title and deduplicate request; return reservation acknowledgement, not paid proof.",
+      "outputs": "One attributable order and capacity result",
+      "errorHandling": "Last-slot race, retry, cutoff or seller mismatch -> deterministic failure/recovery",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Seller eligibility and cancellation/refund/pickup rules settled"
+      ],
+      "priority": "LATER COMMERCE",
+      "component": "slots / single-seller orders / items",
+      "implementationTask": "W13",
+      "acceptanceCriteria": [
+        "Two buyers cannot both claim a final single slot unit.",
+        "Repeated request returns one order and does not reserve capacity twice.",
+        "Listing price changes do not alter old order snapshots."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F17",
+      "description": "Record accountable neighbor vouches",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A09",
+        "A11",
+        "A12",
+        "A17"
+      ],
+      "basis": [
+        "ST14"
+      ],
+      "preconditions": "Defined completed interaction and moderation/appeal policy",
+      "trigger": "Eligible participant submits or reports an endorsement",
+      "expectedBehavior": "Constrain participants and interaction, prevent self/duplicate vouching and support revocation/reporting without public private-data disclosure.",
+      "inputs": "Interaction reference and structured endorsement",
+      "processingRules": "Constrain participants and interaction, prevent self/duplicate vouching and support revocation/reporting without public private-data disclosure.",
+      "outputs": "Scoped vouch/moderation state",
+      "errorHandling": "Ineligible/self/foreign interaction -> deny; disputed content -> controlled moderation",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Defined completed interaction and moderation/appeal policy"
+      ],
+      "priority": "LATER COMMERCE",
+      "component": "neighbor_vouches / eligible interaction / moderation",
+      "implementationTask": "W13",
+      "acceptanceCriteria": [
+        "Nonparticipant cannot vouch using a guessed order UUID.",
+        "A revoked or moderated endorsement is not still counted as active reputation."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F18",
+      "description": "Run SOS only as an owned operational pilot",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A09",
+        "A13",
+        "A14",
+        "A22"
+      ],
+      "basis": [
+        "ST08"
+      ],
+      "preconditions": "Named operator, responders, consent, accessible UX and actual drills; thresholds derived from evidence",
+      "trigger": "Permitted resident deliberately triggers an incident",
+      "expectedBehavior": "Record incident and actual recipients, separate delivery from human acknowledgement, expose failure honestly and minimize location.",
+      "inputs": "Current eligible trigger and approved location/response basis",
+      "processingRules": "Record incident and actual recipients, separate delivery from human acknowledgement, expose failure honestly and minimize location.",
+      "outputs": "Incident status, notifications and attributable acknowledgements",
+      "errorHandling": "Offline/provider failure/no responder -> explicit unsent/unacknowledged state and actual operator escalation; no automatic dial/SMS promise",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Named operator, responders, consent, accessible UX and actual drills; thresholds derived from evidence"
+      ],
+      "priority": "DEFERRED SAFETY PILOT",
+      "component": "sos incidents / enrollments / recipients / deliveries",
+      "implementationTask": "W14",
+      "acceptanceCriteria": [
+        "Revoked resident/responder cannot trigger/receive out-of-scope sensitive alerts.",
+        "Delivery receipt does not equal human acknowledgement; duplicate/offline actions do not claim a live response."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F19",
+      "description": "Record authorized patrol evidence",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A13",
+        "A15",
+        "A16"
+      ],
+      "basis": [
+        "ST09"
+      ],
+      "preconditions": "Actual watch/SRS classification, checkpoint permission and evidence standard settled",
+      "trigger": "Session member scans an authorized checkpoint",
+      "expectedBehavior": "Store member/checkpoint/session and observed/received timestamps; deduplicate and flag incomplete/offline/replayed observations.",
+      "inputs": "QR token, session membership and minimal observation metadata",
+      "processingRules": "Store member/checkpoint/session and observed/received timestamps; deduplicate and flag incomplete/offline/replayed observations.",
+      "outputs": "Attributable patrol report with evidence limitations",
+      "errorHandling": "Invalid token/nonmember/replay/late event -> rejection or clear flagged evidence, not presence proof",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual watch/SRS classification, checkpoint permission and evidence standard settled"
+      ],
+      "priority": "DEFERRED SAFETY PILOT",
+      "component": "patrol checkpoints / sessions / members / scans",
+      "implementationTask": "W14",
+      "acceptanceCriteria": [
+        "A copied QR or fabricated coordinate is not certified patrol presence.",
+        "Foreign-session member or checkpoint cannot be joined by UUID guessing."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F20",
+      "description": "Keep platform SaaS billing distinct from RA dues",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A01",
+        "A03",
+        "A04",
+        "A26"
+      ],
+      "basis": [
+        "ST15"
+      ],
+      "preconditions": "Actual price, service agreement, payer/tax/refund rules and budget settled",
+      "trigger": "Authorized subscription agreement lifecycle",
+      "expectedBehavior": "Separate subscription revenue/merchant flows from resident funds and enforce customer-specific access.",
+      "inputs": "Accepted plan/period and customer agreement",
+      "processingRules": "Separate subscription revenue/merchant flows from resident funds and enforce customer-specific access.",
+      "outputs": "Contracted subscription/invoice/payment state",
+      "errorHandling": "No contract/approval or unknown money flow -> inactive, not automatic charging",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual price, service agreement, payer/tax/refund rules and budget settled"
+      ],
+      "priority": "DEFERRED COMMERCIAL",
+      "component": "platform subscription concepts / separate authorization",
+      "implementationTask": "W15",
+      "acceptanceCriteria": [
+        "Resident dues cannot be posted as platform subscription revenue.",
+        "One RA cannot read another RA contract/charges."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O05"
+      ]
+    },
+    {
+      "id": "RD-F21",
+      "description": "Disclose and allocate actual service/provider fees",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A03",
+        "A06",
+        "A20",
+        "A26"
+      ],
+      "basis": [
+        "ST16"
+      ],
+      "preconditions": "Actual merchant quote, fee payer and tax/refund allocation known",
+      "trigger": "Checkout or fee reconciliation",
+      "expectedBehavior": "Show the agreed provider/BAiTI components and allocate them consistently without inventing rates or net balances.",
+      "inputs": "Approved fee schedule and transaction",
+      "processingRules": "Show the agreed provider/BAiTI components and allocate them consistently without inventing rates or net balances.",
+      "outputs": "Accurate disclosed amount and accountable postings",
+      "errorHandling": "Unknown fee/tax basis -> prevent undisclosed collection and route decision record",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual merchant quote, fee payer and tax/refund allocation known"
+      ],
+      "priority": "BUSINESS GATE; NO UNAGREED MARKUP",
+      "component": "provider contract / checkout terms / posting policy",
+      "implementationTask": "W09",
+      "acceptanceCriteria": [
+        "Charged total and allocation reconcile with accepted provider/payer fixture; duplicate events do not duplicate fee."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-F22",
+      "description": "Bound future promoted placements",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A04",
+        "A11",
+        "A26"
+      ],
+      "basis": [
+        "ST17"
+      ],
+      "preconditions": "Actual placement, charge/refund and moderation agreement accepted",
+      "trigger": "Future placement request/expiry",
+      "expectedBehavior": "Use start/end/approval and explicit advertising disclosure; do not treat a boolean as valid paid status.",
+      "inputs": "Accepted future agreement and listing",
+      "processingRules": "Use start/end/approval and explicit advertising disclosure; do not treat a boolean as valid paid status.",
+      "outputs": "Time-bounded disclosed placement",
+      "errorHandling": "No accepted contract or expired/withdrawn listing -> inactive",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Actual placement, charge/refund and moderation agreement accepted"
+      ],
+      "priority": "DEFERRED COMMERCIAL",
+      "component": "listing_promotions / future commercial contract",
+      "implementationTask": "W15",
+      "acceptanceCriteria": [
+        "Expired promotion does not remain pinned; safety/invoice messages do not become marketing."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O05"
+      ]
+    },
+    {
+      "id": "RD-F23",
+      "description": "Bound future external advertising",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A04",
+        "A18",
+        "A26"
+      ],
+      "basis": [
+        "ST18"
+      ],
+      "preconditions": "Targeting, vetting, privacy and charging terms agreed",
+      "trigger": "Future advertiser requests placement",
+      "expectedBehavior": "Keep advertisers separate from resident sellers and avoid repurposing precise resident location.",
+      "inputs": "Permitted business/placement information",
+      "processingRules": "Keep advertisers separate from resident sellers and avoid repurposing precise resident location.",
+      "outputs": "Clearly disclosed approved placement",
+      "errorHandling": "Missing approval/unsupported targeting -> no ad publication",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Targeting, vetting, privacy and charging terms agreed"
+      ],
+      "priority": "DEFERRED COMMERCIAL",
+      "component": "advertiser / local advertisement concepts",
+      "implementationTask": "W15",
+      "acceptanceCriteria": [
+        "Advertiser has no resident roster/location browsing entitlement."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "PROPOSED / not implemented",
+      "objectives": [
+        "O01",
+        "O05"
+      ]
+    },
+    {
+      "id": "RD-F24",
+      "description": "Contain excluded child/carpool scope",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A01",
+        "A18",
+        "A19"
+      ],
+      "basis": [
+        "ST13",
+        "earlier consolidation"
+      ],
+      "preconditions": "Separate future purpose/safeguarding/transport applicability assessment, if ever requested",
+      "trigger": "Request to enable school matching or parent bulletin",
+      "expectedBehavior": "Keep matching and suggested bulletin inactive; do not claim school/session metadata is zero-child-PII.",
+      "inputs": "Any future scoped proposal only",
+      "processingRules": "Keep matching and suggested bulletin inactive; do not claim school/session metadata is zero-child-PII.",
+      "outputs": "Explicit deferred/excluded decision",
+      "errorHandling": "Broad generic verification cannot unlock this unapproved feature",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Separate future purpose/safeguarding/transport applicability assessment, if ever requested"
+      ],
+      "priority": "EXCLUDED UNTIL SEPARATE REVIEW",
+      "component": "scope/capability controls; no new child-routing model",
+      "implementationTask": "W14",
+      "acceptanceCriteria": [
+        "No active route/schema/marketing promise implies a delivered school carpool feature."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "DEFERRED; no implementation task beyond scope control",
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-F25",
+      "description": "Operate auditable, observable and recoverable boundaries",
+      "businessJustification": "Serve the linked actor need without violating the confirmed RA-first scope or preserved source contracts.",
+      "actors": [
+        "A01",
+        "A17",
+        "A18",
+        "A22",
+        "A23",
+        "A24",
+        "A25"
+      ],
+      "basis": [
+        "ST19",
+        "FR-AUD",
+        "NFR-REL",
+        "NFR-MNT"
+      ],
+      "preconditions": "Bounded architecture, actual hosting budget and accountable operator before deployment",
+      "trigger": "Failure, release, retry or recovery drill",
+      "expectedBehavior": "Use private minimum logs, separate global/tenant audit, required delivery durability, verified backups and versioned runbooks.",
+      "inputs": "Reviewed revision, redacted event metadata and synthetic recovery fixture",
+      "processingRules": "Use private minimum logs, separate global/tenant audit, required delivery durability, verified backups and versioned runbooks.",
+      "outputs": "Actionable incident/support evidence and tested restore outcome",
+      "errorHandling": "Failed quality/restore gate or missing owner -> no go-live, no disabled security shortcut",
+      "dependencies": [
+        "Foundation proof and scoped authorization",
+        "Bounded architecture, actual hosting budget and accountable operator before deployment"
+      ],
+      "priority": "RELEASE GATE",
+      "component": "audit / support / CI / backup / monitoring",
+      "implementationTask": "W12",
+      "acceptanceCriteria": [
+        "Recover an owned synthetic backup with required role/isolation integrity and measured limits.",
+        "A support operator can diagnose a failed job without accessing another tenant or exposing secrets."
+      ],
+      "verificationMethod": "Meaningful synthetic positive/negative tests at the real boundary; PostgreSQL for persistence/isolation; scoped UI/device/provider evidence where applicable.",
+      "currentStatus": "Normative baseline plus proposed consolidated deltas; no working workflow verified",
+      "objectives": [
+        "O01",
+        "O04"
+      ]
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "id": "RD-N01",
+      "topic": "Tenant and principal isolation",
+      "status": "Mandatory existing architecture",
+      "acceptance": "A/B positive/negative PG canaries, own-record and platform-principal separation; exercise missing/empty/malformed/stale GUC and reset failures.",
+      "uncertainty": "P05/G-RLS I1-I9; no runtime proof yet",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A23",
+        "A04",
+        "A09"
+      ],
+      "component": "security / database",
+      "implementationTasks": [
+        "W00",
+        "W01",
+        "W03"
+      ],
+      "objectives": [
+        "O01"
+      ]
+    },
+    {
+      "id": "RD-N02",
+      "topic": "Exact money and financial integrity",
+      "status": "Mandatory source contract",
+      "acceptance": "NUMERIC(12,2), BigDecimal and explicit decimal-string OpenAPI/client contracts; scale/bounds/concurrency/correction examples.",
+      "uncertainty": "No arbitrary rounding rule adopted",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A06",
+        "A10",
+        "A20"
+      ],
+      "component": "finance / API contracts",
+      "implementationTasks": [
+        "W06",
+        "W07",
+        "W09"
+      ],
+      "objectives": [
+        "O02"
+      ]
+    },
+    {
+      "id": "RD-N03",
+      "topic": "Privacy and record lifecycle",
+      "status": "Mandatory engineering gate; legal applicability conditional",
+      "acceptance": "Map each field/object to purpose, audience, retention and disposal/recovery; test redaction, scoped object URLs and incident handling with synthetic data.",
+      "uncertainty": "No generic seven-day purge, DPO threshold or compliance certification assumed",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A18",
+        "A24",
+        "A19"
+      ],
+      "component": "private evidence / projections",
+      "implementationTasks": [
+        "W05",
+        "W11",
+        "W13"
+      ],
+      "objectives": [
+        "O01",
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N04",
+      "topic": "Reliability and idempotency",
+      "status": "Mandatory critical workflow property",
+      "acceptance": "Crash/restart, duplicate/out-of-order provider events, worker races and business/outbox atomicity; visible retry/dead-letter state.",
+      "uncertainty": "Targets from accepted workflow, not retry-count folklore",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A22",
+        "A20",
+        "A17"
+      ],
+      "component": "jobs / providers / outbox",
+      "implementationTasks": [
+        "W08",
+        "W09",
+        "W10"
+      ],
+      "objectives": [
+        "O02",
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N05",
+      "topic": "Performance and workload",
+      "status": "Existing blueprint target, unmeasured",
+      "acceptance": "Preserve the documented p95 CRUD-read <200ms target and paginated limits as a benchmark objective; measure on an explicit pilot workload/environment.",
+      "uncertainty": "20k/100k scale statements conflict; no measured capacity or SLA promise",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A01",
+        "A25",
+        "A09"
+      ],
+      "component": "workload / client",
+      "implementationTasks": [
+        "W04",
+        "W12"
+      ],
+      "objectives": [
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-N06",
+      "topic": "Availability and recovery",
+      "status": "Existing blueprint objectives, deployment-gated",
+      "acceptance": "Blueprint 99.5% availability, RPO<=24h and RTO<=4h are planning targets; prove backup/restore and monitoring against selected topology.",
+      "uncertainty": "Hosting/budget/operational owner are deferred; no hosted availability or restore result is inferred from local development",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A17",
+        "A25"
+      ],
+      "component": "hosting / recovery",
+      "implementationTasks": [
+        "W12"
+      ],
+      "objectives": [
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N07",
+      "topic": "Accessibility and usability",
+      "status": "Pilot acceptance requirement",
+      "acceptance": "Keyboard/focus, readable mobile forms, screen-reader semantics, error/empty/pending/offline states, BM/EN journeys and representative task tests.",
+      "uncertainty": "No blanket WCAG conformance claim from automated tooling",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A08",
+        "A09",
+        "A02",
+        "A10"
+      ],
+      "component": "resident and committee journeys",
+      "implementationTasks": [
+        "W04",
+        "W05"
+      ],
+      "objectives": [
+        "O01",
+        "O03"
+      ]
+    },
+    {
+      "id": "RD-N08",
+      "topic": "Maintainability and contracts",
+      "status": "Existing architecture contract",
+      "acceptance": "Package boundaries, DTO/service/repository layering, generated API types and meaningful aggregate tests; keep existing coverage targets as gates when configured.",
+      "uncertainty": "ArchUnit/repository tests missing; code counts do not establish completion",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A01",
+        "A02",
+        "A25"
+      ],
+      "component": "architecture / contracts / CI",
+      "implementationTasks": [
+        "W01",
+        "W04"
+      ],
+      "objectives": [
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N09",
+      "topic": "Security and external-call hygiene",
+      "status": "Mandatory workspace/project policy",
+      "acceptance": "Boundary validation, secret-free configuration, authenticated webhooks, private upload controls, bounded external adapters and minimum logs.",
+      "uncertainty": "Dependency inventories remain local; older blueprint npm-audit wording does not authorize upload",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A18",
+        "A20",
+        "A24"
+      ],
+      "component": "security / integrations / uploads",
+      "implementationTasks": [
+        "W03",
+        "W09",
+        "W10"
+      ],
+      "objectives": [
+        "O01",
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N10",
+      "topic": "Compatibility and migration recovery",
+      "status": "Mandatory migration gate",
+      "acceptance": "Inspect target/history/roles, prove fresh install, representative synthetic upgrade, interruption and recovery; preserve applied checksums and unrelated data.",
+      "uncertainty": "No V29 execution or applied-history repair authorized by diagrams",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A23",
+        "A01"
+      ],
+      "component": "schema / migration history",
+      "implementationTasks": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "objectives": [
+        "O04"
+      ]
+    },
+    {
+      "id": "RD-N11",
+      "topic": "Cost and resource limits",
+      "status": "Unresolved business constraint",
+      "acceptance": "Record measured memory/pool/storage, region, taxes, provider usage, backups and support in a full recurring-cost comparison before selecting hosting.",
+      "uncertainty": "Budget undecided; provider/VPS/price research deferred to deployment stage; no historical RM30 or Gemini larger budget adopted",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A01",
+        "A03",
+        "A25"
+      ],
+      "component": "resource/cost option",
+      "implementationTasks": [
+        "W12",
+        "W15"
+      ],
+      "objectives": [
+        "O05"
+      ]
+    },
+    {
+      "id": "RD-N12",
+      "topic": "Observability and support",
+      "status": "Required release capability",
+      "acceptance": "Correlate user report to redacted request/job/tenant trace; alert on stalled runs/deliveries and exercise safe operator retry.",
+      "uncertainty": "No on-call/response-time promise without an actual operating agreement",
+      "verification": "Recorded synthetic scenario/measurement at the owning component; no inferred pass from diagram or class presence.",
+      "actors": [
+        "A17",
+        "A22",
+        "A25"
+      ],
+      "component": "support / monitoring / retries",
+      "implementationTasks": [
+        "W10",
+        "W12"
+      ],
+      "objectives": [
+        "O04"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "PD01",
+      "topic": "Pilot and hybrid direction",
+      "status": "ACCEPTED",
+      "decision": "Landed RA first; hybrid means RA management plus neighborhood commerce.",
+      "source": "Direct user answers, 22 October",
+      "consequence": "Preserve existing strata structures without promising a second complete legal product."
+    },
+    {
+      "id": "PD02",
+      "topic": "Budget",
+      "status": "CONFIRMED UNKNOWN",
+      "decision": "Hosting budget has not been decided.",
+      "source": "Direct user answer, 22 October",
+      "consequence": "No purchase/deployment or guessed cap; recurring-cost/provider comparison is deferred until the later deployment stage."
+    },
+    {
+      "id": "PD03",
+      "topic": "Planning autonomy",
+      "status": "ACCEPTED WORKFLOW",
+      "decision": "Proceed without routine questions; choose reversible planning defaults and record unknowns.",
+      "source": "Direct user direction, 27 October",
+      "consequence": "No silent promotion of technical assumptions into pilot rules."
+    },
+    {
+      "id": "PD04",
+      "topic": "Implementation phase",
+      "status": "HISTORICAL ATTACHMENT PHASE",
+      "decision": "Attached prompt expressly keeps this phase planning/preparation; finish diagrams and readiness artifacts.",
+      "source": "Attached master prompt",
+      "consequence": "The attached prompt governed planning then; later direct implementation instructions are recorded in PD14."
+    },
+    {
+      "id": "PD05",
+      "topic": "Roles and verification",
+      "status": "PROVISIONAL DESIGN",
+      "decision": "Retain current composite-role capability route and separate residency decision state; a multi-role pivot is not automatic.",
+      "source": "Blueprint plus consolidation",
+      "consequence": "Approve access matrix/office terms before role-schema change; verify current state for sensitive actions."
+    },
+    {
+      "id": "PD06",
+      "topic": "Fee liability and enrollment",
+      "status": "OWNER RULE OPEN",
+      "decision": "Use explicit effective-dated liability; verification alone never generates debt.",
+      "source": "Actor/finance analysis",
+      "consequence": "Develop with synthetic fixture contract; real invoice generation disabled until actual terms are supplied."
+    },
+    {
+      "id": "PD07",
+      "topic": "Proof review and retention",
+      "status": "OWNER RULE OPEN",
+      "decision": "Manual review and restricted object access; no universal proof type or seven-day deletion default.",
+      "source": "Anep flow and earlier review",
+      "consequence": "Real evidence upload gate waits for purpose/reviewer/retention policy."
+    },
+    {
+      "id": "PD08",
+      "topic": "Gateway and sender",
+      "status": "EXTERNAL CONTRACT OPEN",
+      "decision": "Direct-to-RA settlement and official opt-in messaging are proposed boundaries; actual providers/accounts/rates remain unselected.",
+      "source": "Earlier consolidated recommendation",
+      "consequence": "Use local contract doubles for design/tests; no guessed merchant approval or outbound messages."
+    },
+    {
+      "id": "PD09",
+      "topic": "Commerce",
+      "status": "PROVISIONAL LATER SLICE",
+      "decision": "Single-seller reservation and direct buyer-to-seller settlement; no platform escrow.",
+      "source": "Earlier review and Anep sequence correction",
+      "consequence": "Resolve seller/food, cancellation, pickup and records duties before enabling real commerce."
+    },
+    {
+      "id": "PD10",
+      "topic": "Safety and children",
+      "status": "DEFERRED / EXCLUDED",
+      "decision": "SOS/patrol require owned operational pilots; carpool and parent bulletin remain excluded.",
+      "source": "Earlier consolidated recommendation",
+      "consequence": "No fixed response radius/timer, statutory patrol-size default or zero-child-PII claim."
+    },
+    {
+      "id": "PD11",
+      "topic": "Authority and source conflicts",
+      "status": "RESOLUTION RULE",
+      "decision": "Blueprint owns current DDL; the new ERDs/readiness plan are proposed deltas. Workspace local-only scan rules override older remote inventory-scan examples.",
+      "source": "Project and workspace standards",
+      "consequence": "Update owning SRS/architecture/schema/packet contracts together before changing affected behavior."
+    },
+    {
+      "id": "PD12",
+      "topic": "Commit and publication",
+      "status": "UNCHANGED SOP",
+      "decision": "Use shared commit template, explicit paths and active hooks; BAiTI concrete-message approval still applies.",
+      "source": "standards/COMMIT_MESSAGES.md and BAiTI CLAUDE.md",
+      "consequence": "No auto-commit, push, deployment or external stakeholder message in this planning task."
+    },
+    {
+      "id": "PD13",
+      "topic": "Native development and deferred DevOps",
+      "status": "ACCEPTED OWNER DIRECTION",
+      "decision": "Use native PostgreSQL 16 and GitHub verification now. Defer Docker/Compose/Testcontainers parity, packaging, hosting/VPS research and selection, CD and hosted operations to later P18 after local acceptance.",
+      "source": "Direct user instruction, 27 October, after implementation-status reply",
+      "consequence": "F0 adapts the current container-bound harness; all I1-I9 must pass on real native PG16 before local features and repeat in activated CI before merge. Keep two roles, applied migrations, cleanup ownership and all release gates. Native configuration is planned, not implemented or runtime-verified."
+    },
+    {
+      "id": "PD14",
+      "topic": "Implementation continuation and atomic review",
+      "status": "ACCEPTED OWNER DIRECTION",
+      "decision": "Continue implementation without routine pauses, preserving native development and atomic PR/commit scope; use prepared commit SOPs.",
+      "source": "Direct user implementation instructions, 27 and 29 October; existing BAiTI commit protocol",
+      "consequence": "Foundation implementation is authorised. Concrete commit messages still need the approval required by CLAUDE.md; no push, production or business-rule approval is inferred. Earlier local work must be kept out of unrelated commits."
+    }
+  ],
+  "stakeholderCoverage": [
+    {
+      "id": "ST01",
+      "requirements": [
+        "RD-F01",
+        "RD-F02"
+      ]
+    },
+    {
+      "id": "ST02",
+      "requirements": [
+        "RD-F03",
+        "RD-F04"
+      ]
+    },
+    {
+      "id": "ST03",
+      "requirements": [
+        "RD-F02",
+        "RD-F03",
+        "RD-F04"
+      ]
+    },
+    {
+      "id": "ST04",
+      "requirements": [
+        "RD-F05"
+      ]
+    },
+    {
+      "id": "ST05",
+      "requirements": [
+        "RD-F06",
+        "RD-F07",
+        "RD-F08",
+        "RD-F09"
+      ]
+    },
+    {
+      "id": "ST06",
+      "requirements": [
+        "RD-F12"
+      ]
+    },
+    {
+      "id": "ST07",
+      "requirements": [
+        "RD-F10",
+        "RD-F11"
+      ]
+    },
+    {
+      "id": "ST08",
+      "requirements": [
+        "RD-F18"
+      ]
+    },
+    {
+      "id": "ST09",
+      "requirements": [
+        "RD-F19"
+      ]
+    },
+    {
+      "id": "ST10",
+      "requirements": [
+        "RD-F15",
+        "RD-F16"
+      ]
+    },
+    {
+      "id": "ST11",
+      "requirements": [
+        "RD-F16"
+      ]
+    },
+    {
+      "id": "ST12",
+      "requirements": [
+        "RD-F15"
+      ]
+    },
+    {
+      "id": "ST13",
+      "requirements": [
+        "RD-F24"
+      ]
+    },
+    {
+      "id": "ST14",
+      "requirements": [
+        "RD-F17"
+      ]
+    },
+    {
+      "id": "ST15",
+      "requirements": [
+        "RD-F20"
+      ]
+    },
+    {
+      "id": "ST16",
+      "requirements": [
+        "RD-F21"
+      ]
+    },
+    {
+      "id": "ST17",
+      "requirements": [
+        "RD-F22"
+      ]
+    },
+    {
+      "id": "ST18",
+      "requirements": [
+        "RD-F23"
+      ]
+    },
+    {
+      "id": "ST19",
+      "requirements": [
+        "RD-F00",
+        "RD-F25"
+      ]
+    }
+  ],
+  "anepCoverage": [
+    {
+      "source": "anep/md file/erDiagram.md",
+      "requirements": [
+        "RD-F01",
+        "RD-F02",
+        "RD-F03",
+        "RD-F06",
+        "RD-F08",
+        "RD-F11",
+        "RD-F15",
+        "RD-F18"
+      ]
+    },
+    {
+      "source": "anep/md file/classDiagram.md",
+      "requirements": [
+        "RD-F02",
+        "RD-F04",
+        "RD-F07",
+        "RD-F12",
+        "RD-F16",
+        "RD-F17",
+        "RD-F18",
+        "RD-F19",
+        "RD-F24"
+      ]
+    },
+    {
+      "source": "anep/md file/flowchart.md",
+      "requirements": [
+        "RD-F01",
+        "RD-F02",
+        "RD-F03",
+        "RD-F04",
+        "RD-F05",
+        "RD-F06",
+        "RD-F07",
+        "RD-F08",
+        "RD-F09",
+        "RD-F10",
+        "RD-F11",
+        "RD-F12",
+        "RD-F13",
+        "RD-F14",
+        "RD-F15",
+        "RD-F16",
+        "RD-F17",
+        "RD-F18",
+        "RD-F19",
+        "RD-F20",
+        "RD-F21",
+        "RD-F22",
+        "RD-F23",
+        "RD-F24",
+        "RD-F25"
+      ]
+    },
+    {
+      "source": "anep/md file/sequeence diagram.md",
+      "requirements": [
+        "RD-F08",
+        "RD-F09",
+        "RD-F11",
+        "RD-F16"
+      ]
+    }
+  ],
+  "executionRevision": {
+    "date": "2026-10-27",
+    "decision": "PD13",
+    "nativeHarnessStatus": "IMPLEMENTED; real PG16 fresh/upgrade and focused persistence/boundary evidence collected",
+    "localGate": "All I1-I9 green on native PG16 before local feature work",
+    "remoteGate": "Same required suites green in activated CI before merge",
+    "deferredGate": "Docker/packaging/hosting/VPS/CD and hosted operations at P18; no release clearance"
+  },
+  "runtimeEvidence": {
+    "path": "../audits/foundation-2026-10-29/VERIFICATION.json",
+    "scope": "Native foundation only; test-only tenant and privileged synthetic fixture setup are explicit",
+    "limits": "No full G-RLS, production onboarding, business journeys, hosted CI, deployment or independent reviewer approval"
+  }
+}

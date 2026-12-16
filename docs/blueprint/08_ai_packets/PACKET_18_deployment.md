@@ -1,12 +1,20 @@
 # P18 — Deployment & Go-Live
 
+**Deferred stage — direct owner instruction, 27 October 2026:** do not begin
+Docker/Compose/Testcontainers parity, container packaging, hosting/VPS research
+or procurement, CD, domains/TLS or hosted operations during current local
+implementation. Reopen after agreed local RA acceptance. A suitable later
+machine/runner can handle containers; workstation Docker repair is not required
+to develop. Existing files are preserved. Required target/isolation/restore and
+hosted UAT evidence still precedes any real pilot traffic.
+
 **Objective**: BAiTI v1.0 serving real traffic on the chosen target with backups, rollback, and a runbook — the M6 milestone.
 
 **Scope**
 - In: Dockerfiles, target provisioning (staging + prod), env/secrets wiring, DB bootstrap on target, backup automation, restore + rollback rehearsals, runbook, go-live checklist execution, CD activation (from P06 stubs).
 - Out: custom domains/white-labelling; multi-region; blue-green (documented as post-v1.0 — 05 §5).
 
-**Dependencies**: P13 + M5 exit (perf/security/UAT evidence) + **decision D3 made** (03 §12 matrix; default recommendation Fly.io SG unless the user rules otherwise) + G-PUSH long since resolved.
+**Dependencies**: agreed local product acceptance + P13/applicable hardening, then current hosting/VPS/budget decision D3, authorized remote/deployment scope and hosted UAT. Recheck the old 03 §12 matrix when this stage opens; there is no current default provider or price. Validate the selected native/container topology and full restore/rollback evidence before release.
 
 **Files to create**
 ```

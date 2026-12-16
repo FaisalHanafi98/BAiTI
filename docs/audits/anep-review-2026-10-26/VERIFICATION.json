@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-26",
+  "passed": true,
+  "checks": [
+    {
+      "name": "All eight stakeholder inputs preserved",
+      "passed": true,
+      "details": {
+        "files": 8,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "Application, SQL and infrastructure preserved",
+      "passed": true,
+      "details": {
+        "files": 95,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "Normative blueprint preserved",
+      "passed": true,
+      "details": {
+        "files": 29,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "HEAD unchanged",
+      "passed": true,
+      "details": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+    },
+    {
+      "name": "All six source ERD entities accounted for",
+      "passed": true
+    },
+    {
+      "name": "All four Markdown sources linked",
+      "passed": true
+    },
+    {
+      "name": "All three requested summaries present",
+      "passed": true,
+      "details": {
+        "words": 1159
+      }
+    },
+    {
+      "name": "Active review links resolve",
+      "passed": true,
+      "details": {
+        "links": 27,
+        "broken": []
+      }
+    },
+    {
+      "name": "Static counts rechecked",
+      "passed": true,
+      "details": {
+        "main_java": 55,
+        "entities": 25,
+        "repositories": 24,
+        "migrations": 28
+      }
+    }
+  ],
+  "scope": "Documentation-only Anep diagram review",
+  "limits": {
+    "application_tests_executed": false,
+    "application_compile_run": false,
+    "database_contacted": false,
+    "docker_rechecked": false,
+    "deployment": false,
+    "commit": false
+  },
+  "visual_inspection": {
+    "pdf_pages": 3,
+    "sequence_image": true,
+    "basis": "Four Markdown sources; visual exports cross-checked"
+  },
+  "head": "ecb30bf0f4015aa7cff1ec01e9ee730750f6b2df"
+}
