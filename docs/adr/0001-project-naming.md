@@ -17,7 +17,7 @@ The project was planned as "MyComunity" (single-m, after the source data-model P
 | Application class | `BaitiApplication` |
 | Prod subdomain pattern | `{tenant-slug}.baiti.app` (domain purchase TBD at P18) |
 
-Legacy files (`MyComunity_PLAN.txt`, `MyComunity 1.0 data model.pdf`, pre-2026-07 `docs/ai-context/` content) keep their names for traceability. Every artifact created from bootstrap onward uses BAiTI naming; a new file bearing the old name is a review-rejection.
+Every artifact uses BAiTI naming; a new file bearing the old name is a review-rejection.
 
 ## Consequences
 
