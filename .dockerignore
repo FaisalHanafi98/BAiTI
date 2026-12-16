@@ -3,7 +3,6 @@
 .env.*
 !.env.example
 .ai
-.claude
 .hooks
 .memsearch
 archive

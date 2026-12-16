@@ -207,7 +207,7 @@
             </plugin>
 
             <!-- Coverage agent + report. The 70% changed-line threshold rule is
-                 activated in P06 CI (docs/blueprint/08_ai_packets/PACKET_06). -->
+                 activated in CI. -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
