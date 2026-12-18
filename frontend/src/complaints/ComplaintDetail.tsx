@@ -5,6 +5,8 @@ import { useNavigate, useParams } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, FormField, PageHeader, Skeleton, SurfaceCard } from '../components/ui'
+import { formatDateTime } from '../lib/dates'
 import { ComplaintStatusChip } from './ComplaintStatusChip'
 
 type Schema = components['schemas']
@@ -12,11 +14,6 @@ type Detail = Schema['ComplaintDetailResponse']
 type Status = NonNullable<Detail['status']>
 
 const api = browserSession.api
-
-function formatTime(value?: string) {
-  if (!value) return '—'
-  return new Date(value).toLocaleString()
-}
 
 export function ComplaintDetail() {
   const { id } = useParams<{ id: string }>()
@@ -27,7 +24,8 @@ export function ComplaintDetail() {
   const [validationError, setValidationError] = useState('')
   const [notice, setNotice] = useState('')
   const canProgress = browserSession.can('COMPLAINT_PROGRESS')
-  const canOwnAction = browserSession.can('COMPLAINT_CREATE_OWN') || browserSession.can('COMPLAINT_READ_OWN')
+  const canOwnAction =
+    browserSession.can('COMPLAINT_CREATE_OWN') || browserSession.can('COMPLAINT_READ_OWN')
 
   const complaint = useQuery({
     queryKey: ['complaints', 'detail', id],
@@ -63,29 +61,37 @@ export function ComplaintDetail() {
   }
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{data?.title ?? t('complaints.queue')}</h1>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => navigate(browserSession.can('COMPLAINT_READ_ALL') ? '/complaints' : '/complaints/my')}
-        >
-          {t('complaints.backToList')}
-        </button>
-      </div>
-      {complaint.isPending && <p role="status">{t('loading')}</p>}
-      {complaint.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(complaint.error, 'complaints').key)}</p>
-          <button className="secondary" onClick={() => void complaint.refetch()}>
-            {t('retry')}
+    <SurfaceCard>
+      <PageHeader
+        title={data?.title ?? t('complaints.queue')}
+        actions={
+          <button
+            type="button"
+            className="secondary"
+            onClick={() =>
+              navigate(browserSession.can('COMPLAINT_READ_ALL') ? '/complaints' : '/complaints/my')
+            }
+          >
+            {t('complaints.backToList')}
           </button>
-        </div>
+        }
+      />
+
+      {complaint.isPending && <Skeleton lines={4} />}
+      {complaint.isError && (
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(complaint.error, 'complaints').key)}</span>
+            <button type="button" className="secondary" onClick={() => void complaint.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {data && (
         <>
-          <div className="row">
+          <div className="row bt-detail-meta">
             <ComplaintStatusChip status={data.status} />
             <span>{data.categoryName}</span>
             <span>
@@ -94,19 +100,16 @@ export function ComplaintDetail() {
             <span>{data.residentName}</span>
           </div>
           <p>{data.description}</p>
-          {notice && (
-            <p role="status" className="callout" data-tone="notice">
-              {t(notice)}
-            </p>
-          )}
+          {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
           {(data.status === 'OPEN' && canProgress) ||
           (data.status === 'IN_PROGRESS' && canProgress) ||
           (data.status === 'RESOLVED' && (canProgress || canOwnAction)) ? (
             <section className="editor" aria-label={t('complaints.takeAction')}>
               <h2>{t('complaints.takeAction')}</h2>
               {update.error ? (
-                <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-                  <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+                <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+                  <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
                   {blocked && (
                     <button
                       type="button"
@@ -116,22 +119,24 @@ export function ComplaintDetail() {
                       {t('refreshView')}
                     </button>
                   )}
-                </div>
+                </Callout>
               ) : null}
-              <label>
-                {t('complaints.note')}
-                <textarea
-                  value={message}
-                  aria-invalid={!!validationError}
-                  aria-describedby={validationError ? 'cmp-note-err' : undefined}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </label>
-              {validationError && (
-                <span className="error" id="cmp-note-err">
-                  {t(validationError)}
-                </span>
-              )}
+
+              <FormField
+                id="cmp-note"
+                label={t('complaints.note')}
+                error={validationError ? t(validationError) : undefined}
+              >
+                {({ inputProps }) => (
+                  <textarea
+                    {...inputProps}
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                )}
+              </FormField>
+
               <div className="row">
                 {data.status === 'OPEN' && canProgress && (
                   <>
@@ -185,6 +190,7 @@ export function ComplaintDetail() {
               </div>
             </section>
           ) : null}
+
           <h2>{t('complaints.trail')}</h2>
           <ol className="trail">
             {(data.updates ?? []).map((entry) => (
@@ -192,7 +198,7 @@ export function ComplaintDetail() {
                 <div className="row between">
                   <ComplaintStatusChip status={entry.status} />
                   <span className="trail-meta">
-                    {entry.updatedByName} — {formatTime(entry.createdAt)}
+                    {entry.updatedByName} — {formatDateTime(entry.createdAt)}
                   </span>
                 </div>
                 <p>{entry.message}</p>
@@ -201,6 +207,6 @@ export function ComplaintDetail() {
           </ol>
         </>
       )}
-    </section>
+    </SurfaceCard>
   )
 }

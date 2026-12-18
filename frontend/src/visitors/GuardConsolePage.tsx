@@ -7,8 +7,16 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
-import { formatIso } from '../community/CommunityBadges'
+import {
+  Callout,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SurfaceCard,
+} from '../components/ui'
+import { formatDateTime } from '../lib/dates'
 import { WalkInForm } from './WalkInForm'
 
 type Schema = components['schemas']
@@ -69,61 +77,87 @@ export function GuardConsolePage() {
   const codeDetail = describeError(codeCheckIn.error, 'visitors')
 
   return (
-    <section className="card">
-      <h1>{t('visitors.guardConsole')}</h1>
-      {notice && <p role="status">{notice}</p>}
+    <div className="bt-page-stack">
+      <SurfaceCard>
+        <PageHeader title={t('visitors.guardConsole')} />
+        {notice && <Callout tone="notice">{notice}</Callout>}
 
-      {canCheckIn && (
-        <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
-          <form
-            className="editor"
-            noValidate
-            onSubmit={codeForm.handleSubmit((values) => {
-              if (codeCheckIn.isPending || codeBlocked) return
-              setNotice('')
-              codeCheckIn.mutate({
-                approvalCode: values.approvalCode.trim().toUpperCase(),
-                vehicleNo: values.vehicleNo?.trim() || undefined,
-                visitReason: values.visitReason?.trim() || undefined,
-              })
-            })}
-          >
-            <h2>{t('visitors.checkInWithCode')}</h2>
-            {codeCheckIn.error ? (
-              <div className="callout" data-tone={codeBlocked ? 'warning' : 'danger'}>
-                <p role="alert">{t(codeBlocked ? 'errors.writeUnconfirmed' : codeDetail.key, codeDetail)}</p>
+        {canCheckIn && (
+          <div className="bt-guard-forms-grid">
+            <form
+              className="editor bt-guard-panel"
+              noValidate
+              onSubmit={codeForm.handleSubmit((values) => {
+                if (codeCheckIn.isPending || codeBlocked) return
+                setNotice('')
+                codeCheckIn.mutate({
+                  approvalCode: values.approvalCode.trim().toUpperCase(),
+                  vehicleNo: values.vehicleNo?.trim() || undefined,
+                  visitReason: values.visitReason?.trim() || undefined,
+                })
+              })}
+            >
+              <h2>{t('visitors.checkInWithCode')}</h2>
+              {codeCheckIn.error ? (
+                <Callout tone={codeBlocked ? 'warning' : 'danger'} role="alert">
+                  {t(codeBlocked ? 'errors.writeUnconfirmed' : codeDetail.key, codeDetail)}
+                </Callout>
+              ) : null}
+
+              <FormField
+                id="guard-code"
+                label={t('visitors.approvalCode')}
+                error={
+                  codeForm.formState.errors.approvalCode ? t('errors.required') : undefined
+                }
+              >
+                {({ inputProps }) => (
+                  <input
+                    {...inputProps}
+                    className="mono"
+                    autoCapitalize="characters"
+                    {...codeForm.register('approvalCode')}
+                  />
+                )}
+              </FormField>
+
+              <FormField id="guard-code-vehicle" label={t('visitors.vehicleOptional')}>
+                {({ inputProps }) => (
+                  <input {...inputProps} className="mono" {...codeForm.register('vehicleNo')} />
+                )}
+              </FormField>
+
+              <FormField id="guard-code-reason" label={t('visitors.reasonOptional')}>
+                {({ inputProps }) => <input {...inputProps} {...codeForm.register('visitReason')} />}
+              </FormField>
+
+              <div className="row">
+                <button
+                  className="bt-guard-action"
+                  disabled={codeCheckIn.isPending || codeBlocked}
+                >
+                  {t(codeCheckIn.isPending ? 'saving' : 'visitors.checkInWithCode')}
+                </button>
               </div>
-            ) : null}
+            </form>
 
-            <label>
-              {t('visitors.approvalCode')}
-              <input aria-invalid={!!codeForm.formState.errors.approvalCode} {...codeForm.register('approvalCode')} />
-            </label>
-            <label>
-              {t('visitors.vehicleOptional')}
-              <input {...codeForm.register('vehicleNo')} />
-            </label>
-            <label>
-              {t('visitors.reasonOptional')}
-              <input {...codeForm.register('visitReason')} />
-            </label>
-            <div className="row">
-              <button disabled={codeCheckIn.isPending || codeBlocked}>
-                {t(codeCheckIn.isPending ? 'saving' : 'visitors.checkInWithCode')}
-              </button>
-            </div>
-          </form>
-
-          <WalkInForm onCheckedIn={() => setNotice(t('visitors.checkedInAlert'))} />
-        </div>
-      )}
+            <WalkInForm onCheckedIn={() => setNotice(t('visitors.checkedInAlert'))} />
+          </div>
+        )}
+      </SurfaceCard>
 
       {canReadOnSite && (
-        <>
+        <SurfaceCard>
           <h2>{t('visitors.onSiteTitle')}</h2>
-          {onSite.isLoading && <p role="status">{t('loading')}</p>}
-          {onSite.isError && <p role="alert">{t('errors.unavailable')}</p>}
-          {onSite.data && (onSite.data.content?.length ?? 0) === 0 && <p>{t('visitors.emptyOnSite')}</p>}
+          {onSite.isLoading && <Skeleton lines={4} />}
+          {onSite.isError && (
+            <Callout tone="danger" role="alert">
+              {t('errors.unavailable')}
+            </Callout>
+          )}
+          {onSite.data && (onSite.data.content?.length ?? 0) === 0 && (
+            <EmptyState title={t('visitors.emptyOnSite')} />
+          )}
           {onSite.data && (onSite.data.content?.length ?? 0) > 0 && (
             <div className="table-wrap">
               <table>
@@ -143,13 +177,13 @@ export function GuardConsolePage() {
                       <td>{v.name}</td>
                       <td>{v.hostName}</td>
                       <td>{v.unitNo}</td>
-                      <td>{v.vehicleNo || '—'}</td>
-                      <td>{formatIso(v.entryTime)}</td>
+                      <td className="mono">{v.vehicleNo || '—'}</td>
+                      <td>{formatDateTime(v.entryTime)}</td>
                       <td>
                         {canCheckOut && v.id ? (
                           <button
                             type="button"
-                            className="secondary"
+                            className="secondary bt-guard-action"
                             disabled={checkOut.isPending}
                             onClick={() => checkOut.mutate(v.id!)}
                           >
@@ -172,8 +206,8 @@ export function GuardConsolePage() {
             hideWhenSinglePage
             onPageChange={setPage}
           />
-        </>
+        </SurfaceCard>
       )}
-    </section>
+    </div>
   )
 }

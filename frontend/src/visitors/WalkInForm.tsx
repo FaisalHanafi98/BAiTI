@@ -6,13 +6,16 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, FormField } from '../components/ui'
 
 type Schema = components['schemas']
 const api = browserSession.api
 
 const walkInSchema = z.object({
   residentId: z.string().min(1, 'errors.required'),
-  name: z.string().refine((v) => v.trim().length > 0 && v.trim().length <= 120, 'errors.required'),
+  name: z
+    .string()
+    .refine((v) => v.trim().length > 0 && v.trim().length <= 120, 'errors.required'),
   vehicleNo: z.string().optional(),
   visitReason: z.string().optional(),
 })
@@ -47,7 +50,7 @@ export function WalkInForm({ onCheckedIn }: { onCheckedIn: () => void }) {
 
   return (
     <form
-      className="editor"
+      className="editor bt-guard-panel"
       noValidate
       onSubmit={form.handleSubmit((values) => {
         if (checkIn.isPending || blocked) return
@@ -61,40 +64,48 @@ export function WalkInForm({ onCheckedIn }: { onCheckedIn: () => void }) {
     >
       <h2>{t('visitors.walkInTitle')}</h2>
       {checkIn.error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-        </div>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+        </Callout>
       ) : null}
 
-      <label>
-        {t('visitors.hostResident')}
-        <select aria-invalid={!!form.formState.errors.residentId} {...form.register('residentId')}>
-          <option value="">{t('visitors.selectHost')}</option>
-          {(hosts.data ?? []).map((r) => (
-            <option key={r.residentId} value={r.residentId}>
-              {r.hostName} ({r.unitNo})
-            </option>
-          ))}
-        </select>
-      </label>
+      <FormField
+        id="walkin-host"
+        label={t('visitors.hostResident')}
+        error={form.formState.errors.residentId ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('residentId')}>
+            <option value="">{t('visitors.selectHost')}</option>
+            {(hosts.data ?? []).map((r) => (
+              <option key={r.residentId} value={r.residentId}>
+                {r.hostName} ({r.unitNo})
+              </option>
+            ))}
+          </select>
+        )}
+      </FormField>
 
-      <label>
-        {t('visitors.visitorName')}
-        <input aria-invalid={!!form.formState.errors.name} {...form.register('name')} />
-      </label>
+      <FormField
+        id="walkin-name"
+        label={t('visitors.visitorName')}
+        error={form.formState.errors.name ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
 
-      <label>
-        {t('visitors.vehicleOptional')}
-        <input {...form.register('vehicleNo')} />
-      </label>
+      <FormField id="walkin-vehicle" label={t('visitors.vehicleOptional')}>
+        {({ inputProps }) => (
+          <input {...inputProps} className="mono" {...form.register('vehicleNo')} />
+        )}
+      </FormField>
 
-      <label>
-        {t('visitors.reasonOptional')}
-        <input {...form.register('visitReason')} />
-      </label>
+      <FormField id="walkin-reason" label={t('visitors.reasonOptional')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('visitReason')} />}
+      </FormField>
 
       <div className="row">
-        <button disabled={checkIn.isPending || blocked}>
+        <button className="bt-guard-action" disabled={checkIn.isPending || blocked}>
           {t(checkIn.isPending ? 'saving' : 'visitors.checkInWalkIn')}
         </button>
       </div>

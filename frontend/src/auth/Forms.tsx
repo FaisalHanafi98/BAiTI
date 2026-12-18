@@ -13,6 +13,7 @@ import {
   EyeIcon,
   EyeOffIcon,
 } from '../components/ui'
+import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { browserSession } from './browser'
 
 const loginSchema = z.object({
@@ -162,10 +163,13 @@ export function Login({
         transition={SPRING_GENTLE}
       >
         <div className="bt-auth-header">
-          <span className="bt-auth-brand">
-            <BaitiEmblem size={28} />
-            <span className="eyebrow">{t('brand')}</span>
-          </span>
+          <div className="row between">
+            <span className="bt-auth-brand">
+              <BaitiEmblem size={28} />
+              <span className="eyebrow">{t('brand')}</span>
+            </span>
+            <LanguageSwitcher />
+          </div>
           <h1>{t('signIn')}</h1>
           <p className="muted">{t('loginHelp')}</p>
         </div>
@@ -275,10 +279,13 @@ export function Password({
         transition={SPRING_GENTLE}
       >
         <div className="bt-auth-header">
-          <span className="bt-auth-brand">
-            <BaitiEmblem size={28} />
-            <span className="eyebrow">{t('brand')}</span>
-          </span>
+          <div className="row between">
+            <span className="bt-auth-brand">
+              <BaitiEmblem size={28} />
+              <span className="eyebrow">{t('brand')}</span>
+            </span>
+            <LanguageSwitcher />
+          </div>
           <h1>{t('firstUse')}</h1>
           <p className="muted">{t('firstUseHelp')}</p>
         </div>

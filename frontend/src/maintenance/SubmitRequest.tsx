@@ -7,6 +7,7 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, FormField, PageHeader, SurfaceCard } from '../components/ui'
 
 type Schema = components['schemas']
 type Resident = Schema['ResidentResponse']
@@ -16,7 +17,9 @@ const api = browserSession.api
 const requestSchema = z.object({
   priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']),
   residentId: z.string().optional(),
-  description: z.string().refine((v) => v.trim().length > 0 && v.trim().length <= 4000, 'errors.required'),
+  description: z
+    .string()
+    .refine((v) => v.trim().length > 0 && v.trim().length <= 4000, 'errors.required'),
 })
 
 async function fetchActiveResidents(signal: AbortSignal) {
@@ -39,7 +42,8 @@ export function SubmitRequest() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queries = useQueryClient()
-  const canBehalf = browserSession.can('MAINTENANCE_PROGRESS') && browserSession.can('RESIDENT_READ_ALL')
+  const canBehalf =
+    browserSession.can('MAINTENANCE_PROGRESS') && browserSession.can('RESIDENT_READ_ALL')
   const residents = useQuery({
     queryKey: ['people', 'resident-options', 'ACTIVE'],
     enabled: canBehalf,
@@ -61,17 +65,24 @@ export function SubmitRequest() {
   const detail = describeError(submit.error, 'maintenance')
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('maintenance.submitTitle')}</h1>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => navigate(browserSession.can('MAINTENANCE_READ_ALL') ? '/maintenance' : '/maintenance/my')}
-        >
-          {t('maintenance.backToList')}
-        </button>
-      </div>
+    <SurfaceCard>
+      <PageHeader
+        title={t('maintenance.submitTitle')}
+        actions={
+          <button
+            type="button"
+            className="secondary"
+            onClick={() =>
+              navigate(
+                browserSession.can('MAINTENANCE_READ_ALL') ? '/maintenance' : '/maintenance/my',
+              )
+            }
+          >
+            {t('maintenance.backToList')}
+          </button>
+        }
+      />
+
       <form
         className="editor"
         noValidate
@@ -85,51 +96,53 @@ export function SubmitRequest() {
         })}
       >
         {submit.error ? (
-          <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-            <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          </div>
+          <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+            {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+          </Callout>
         ) : null}
-        <label>
-          {t('maintenance.priority')}
-          <select {...form.register('priority')}>
-            <option value="LOW">{t('maintenance.low')}</option>
-            <option value="MEDIUM">{t('maintenance.medium')}</option>
-            <option value="HIGH">{t('maintenance.high')}</option>
-            <option value="URGENT">{t('maintenance.urgent')}</option>
-          </select>
-        </label>
-        {canBehalf && (
-          <label>
-            {t('maintenance.residentOptional')}
-            <select {...form.register('residentId')}>
-              <option value="">{t('maintenance.ownResidency')}</option>
-              {(residents.data ?? []).map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name} ({r.unitNo})
-                </option>
-              ))}
+
+        <FormField id="mnt-priority" label={t('maintenance.priority')}>
+          {({ inputProps }) => (
+            <select {...inputProps} {...form.register('priority')}>
+              <option value="LOW">{t('maintenance.low')}</option>
+              <option value="MEDIUM">{t('maintenance.medium')}</option>
+              <option value="HIGH">{t('maintenance.high')}</option>
+              <option value="URGENT">{t('maintenance.urgent')}</option>
             </select>
-          </label>
+          )}
+        </FormField>
+
+        {canBehalf && (
+          <FormField id="mnt-resident" label={t('maintenance.residentOptional')}>
+            {({ inputProps }) => (
+              <select {...inputProps} {...form.register('residentId')}>
+                <option value="">{t('maintenance.ownResidency')}</option>
+                {(residents.data ?? []).map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name} ({r.unitNo})
+                  </option>
+                ))}
+              </select>
+            )}
+          </FormField>
         )}
-        <label>
-          {t('maintenance.description')}
-          <textarea
-            aria-invalid={!!form.formState.errors.description}
-            aria-describedby={form.formState.errors.description ? 'mnt-desc-err' : undefined}
-            {...form.register('description')}
-          />
-        </label>
-        {form.formState.errors.description && (
-          <span className="error" id="mnt-desc-err">
-            {t('errors.required')}
-          </span>
-        )}
+
+        <FormField
+          id="mnt-description"
+          label={t('maintenance.description')}
+          error={form.formState.errors.description ? t('errors.required') : undefined}
+        >
+          {({ inputProps }) => (
+            <textarea rows={4} {...inputProps} {...form.register('description')} />
+          )}
+        </FormField>
+
         <div className="row">
           <button disabled={submit.isPending || blocked}>
             {t(submit.isPending ? 'saving' : 'maintenance.submit')}
           </button>
         </div>
       </form>
-    </section>
+    </SurfaceCard>
   )
 }

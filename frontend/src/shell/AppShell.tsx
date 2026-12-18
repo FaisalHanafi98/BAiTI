@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { browserSession, useSession } from '../auth/browser'
+import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { NotificationBell } from '../components/NotificationBell'
 import {
   BaitiEmblem,
@@ -115,6 +116,7 @@ export function AppShell({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => v
                 <span className="bt-user-name">{session.user.name}</span>
                 <span className="bt-user-role">{session.user.role}</span>
               </span>
+              <LanguageSwitcher />
               <NotificationBell />
               <button type="button" className="secondary" disabled={pending} onClick={handleSignOut}>
                 <LogOutIcon size={16} />
@@ -172,6 +174,7 @@ export function AppShell({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => v
             <span className="bt-user-name">{session.user.name}</span>
             <span className="bt-user-role">{session.user.role}</span>
           </span>
+          <LanguageSwitcher />
           <NotificationBell />
           <button type="button" className="secondary" disabled={pending} onClick={handleSignOut}>
             <LogOutIcon size={16} />

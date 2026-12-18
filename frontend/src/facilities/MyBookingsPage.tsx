@@ -5,7 +5,14 @@ import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
+import {
+  Callout,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SurfaceCard,
+} from '../components/ui'
 import { BookingStatusChip } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -45,21 +52,23 @@ export function MyBookingsPage() {
   const detail = describeError(cancel.error, 'facilities')
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('facilities.myBookings')}</h1>
-        {canBook && (
-          <button type="button" onClick={() => navigate('/facilities/book')}>
-            {t('facilities.bookFacility')}
-          </button>
-        )}
-      </div>
+    <SurfaceCard>
+      <PageHeader
+        title={t('facilities.myBookings')}
+        actions={
+          canBook ? (
+            <button type="button" onClick={() => navigate('/facilities/book')}>
+              {t('facilities.bookFacility')}
+            </button>
+          ) : undefined
+        }
+      />
 
-      {notice && <p role="status">{notice}</p>}
+      {notice && <Callout tone="notice">{notice}</Callout>}
       {cancel.error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-        </div>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+        </Callout>
       ) : null}
 
       <div className="row filters">
@@ -81,12 +90,18 @@ export function MyBookingsPage() {
         </label>
       </div>
 
-      {list.isLoading && <p role="status">{t('loading')}</p>}
-      {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
-      {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyBookings')}</p>}
+      {list.isLoading && <Skeleton lines={4} />}
+      {list.isError && (
+        <Callout tone="danger" role="alert">
+          {t('errors.unavailable')}
+        </Callout>
+      )}
+      {list.data && (list.data.content?.length ?? 0) === 0 && (
+        <EmptyState title={t('facilities.emptyBookings')} />
+      )}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
         <div className="table-wrap">
-          <table>
+          <table className="bt-responsive-cards" aria-label={t('facilities.myBookings')}>
             <thead>
               <tr>
                 <th>{t('facilities.facility')}</th>
@@ -99,13 +114,17 @@ export function MyBookingsPage() {
             <tbody>
               {list.data.content?.map((b) => (
                 <tr key={b.id}>
-                  <td>{b.facilityName}</td>
-                  <td>{b.bookingDate}</td>
-                  <td>{b.timeSlot}</td>
-                  <td>
+                  <td data-label={t('facilities.facility')}>{b.facilityName}</td>
+                  <td data-label={t('facilities.bookingDate')} className="mono">
+                    {b.bookingDate}
+                  </td>
+                  <td data-label={t('facilities.timeSlot')} className="mono">
+                    {b.timeSlot}
+                  </td>
+                  <td data-label={t('facilities.status')}>
                     <BookingStatusChip status={b.status} />
                   </td>
-                  <td>
+                  <td data-label={t('actions')}>
                     {canCancel && (b.status === 'PENDING' || b.status === 'APPROVED') && b.id ? (
                       <button
                         type="button"
@@ -133,6 +152,6 @@ export function MyBookingsPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+    </SurfaceCard>
   )
 }

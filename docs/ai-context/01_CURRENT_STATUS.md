@@ -1,5 +1,35 @@
 # BAiTI — Current Status
 
+## Frontend overhaul Waves 1–5 completed — 18 December 2026
+
+Completed and locally committed Wave 5 (Operations workspaces, Guard gatehouse kiosk
+ergonomics, complete Bahasa Melayu `ms.json` parity, and bilingual EN/BM switching),
+concluding all five waves of the BAiTI frontend UI/UX recalibration on `igumi`
+(local commits ready for owner review; remote unchanged):
+
+- **Bahasa Melayu & Language Switcher (`src/i18n/{ms.json,en.json,index.ts}`,
+  `src/components/LanguageSwitcher.tsx`, `src/shell/AppShell.tsx`, `src/auth/Forms.tsx`)**:
+  added full `ms.json` translations with 100% leaf-key and `{{placeholder}}` parity,
+  persisted selection in `localStorage` (`baiti.lang`) defaulting to English (`en`),
+  synchronized `document.documentElement.lang`, and exposed `<LanguageSwitcher />` on both
+  authentication and signed-in shells.
+- **Guard gatehouse ergonomics (`src/visitors/{GuardConsolePage,WalkInForm}.tsx`)**:
+  removed inline container styling in favour of responsive `.bt-guard-forms-grid` panels,
+  added accessible `FormField` error descriptions on code/host/visitor inputs, applied
+  `>=56px` `.bt-guard-action` buttons, and formatted entry timestamps in `Asia/Kuala_Lumpur`.
+- **Operations workspaces (`src/complaints/*`, `src/maintenance/*`,
+  `src/community/ManageEventsPage.tsx`, `src/facilities/{MyBookingsPage,BookingApprovalsPage}.tsx`)**:
+  migrated `ComplaintCategories` and `ManageEventsPage` editors/deletes into
+  `SlideOverDrawer` and `ConfirmDialog`, standardized all queues/details/forms on
+  `SurfaceCard`, `PageHeader`, `FormField`, `Skeleton`, `EmptyState`, `Pagination`, and
+  responsive mobile table cards (`.bt-responsive-cards`).
+- **Verification**: ESLint (`0` errors), `tsc --noEmit` (`0` errors), OpenAPI parity (`0` diff),
+  Vitest (`17` files, `62` tests passed, `0` skips, including `tier2_ops_i18n.test.tsx`), and
+  Vite production build (`5.04s`; main JS `614.43 kB` / `201.61 kB` gzip across 27 lazy route
+  chunks, CSS `31.75 kB` / `9.14 kB` gzip). Live Chrome E2E specs remain unexecuted offline.
+  See [session record](02_SESSION_HISTORY/2026-12-18_frontend_overhaul_wave5.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-18_frontend_wave5.md).
+
 ## Frontend overhaul Wave 4 completed — 18 December 2026
 
 Completed and locally committed Wave 4 (Tier 2 high-velocity staff CRUD workspaces,

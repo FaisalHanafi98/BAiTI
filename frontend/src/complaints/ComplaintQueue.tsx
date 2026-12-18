@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, PageHeader, Skeleton, SurfaceCard } from '../components/ui'
 import { ComplaintTable } from './ComplaintTable'
 
 type Schema = components['schemas']
@@ -36,7 +37,8 @@ export function ComplaintQueue() {
   const [status, setStatus] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [blockId, setBlockId] = useState('')
-  const canCreate = browserSession.can('COMPLAINT_PROGRESS') || browserSession.can('COMPLAINT_CREATE_OWN')
+  const canCreate =
+    browserSession.can('COMPLAINT_PROGRESS') || browserSession.can('COMPLAINT_CREATE_OWN')
   const canBlocks = browserSession.can('BLOCK_MANAGE')
 
   const complaints = useQuery({
@@ -67,15 +69,18 @@ export function ComplaintQueue() {
   })
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('complaints.queue')}</h1>
-        {canCreate && (
-          <button type="button" onClick={() => navigate('/complaints/new')}>
-            {t('complaints.submit')}
-          </button>
-        )}
-      </div>
+    <SurfaceCard>
+      <PageHeader
+        title={t('complaints.queue')}
+        actions={
+          canCreate ? (
+            <button type="button" onClick={() => navigate('/complaints/new')}>
+              {t('complaints.submit')}
+            </button>
+          ) : undefined
+        }
+      />
+
       <div className="row filters">
         <label>
           {t('complaints.filterStatus')}
@@ -131,14 +136,17 @@ export function ComplaintQueue() {
           </label>
         )}
       </div>
-      {complaints.isPending && <p role="status">{t('loading')}</p>}
+
+      {complaints.isPending && <Skeleton lines={5} />}
       {complaints.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(complaints.error, 'complaints').key)}</p>
-          <button className="secondary" onClick={() => void complaints.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(complaints.error, 'complaints').key)}</span>
+            <button type="button" className="secondary" onClick={() => void complaints.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
       {complaints.data && (
         <ComplaintTable
@@ -149,6 +157,6 @@ export function ComplaintQueue() {
           onPageChange={setPage}
         />
       )}
-    </section>
+    </SurfaceCard>
   )
 }

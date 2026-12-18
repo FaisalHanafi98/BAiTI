@@ -8,9 +8,19 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
-import { useEscapeDismiss } from '../property/Editors'
-import { EventPhaseChip, formatIso, toDatetimeLocal } from './CommunityBadges'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
+import { formatDateTime } from '../lib/dates'
+import { EventPhaseChip, toDatetimeLocal } from './CommunityBadges'
 
 type Schema = components['schemas']
 type EventItem = Schema['EventResponse']
@@ -19,16 +29,18 @@ type Editor = { mode: 'create' } | { mode: 'edit' | 'delete'; record: EventItem 
 const api = browserSession.api
 const eventSchema = z
   .object({
-    title: z.string().refine((v) => v.trim().length > 0 && v.trim().length <= 200, 'errors.required'),
+    title: z
+      .string()
+      .refine((v) => v.trim().length > 0 && v.trim().length <= 200, 'errors.required'),
     startDate: z.string().min(1, 'errors.required'),
     endDate: z.string().min(1, 'errors.required'),
     location: z.string().optional(),
     description: z.string().optional(),
   })
-  .refine(
-    (vals) => new Date(vals.endDate).getTime() >= new Date(vals.startDate).getTime(),
-    { path: ['endDate'], message: 'communityHub.dateOrderError' },
-  )
+  .refine((vals) => new Date(vals.endDate).getTime() >= new Date(vals.startDate).getTime(), {
+    path: ['endDate'],
+    message: 'communityHub.dateOrderError',
+  })
 
 function EventEditor({
   record,
@@ -44,7 +56,6 @@ function EventEditor({
   submit: (body: Schema['EventRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm<z.infer<typeof eventSchema>>({
     resolver: zodResolver(eventSchema),
     defaultValues: {
@@ -72,36 +83,52 @@ function EventEditor({
         })
       })}
     >
-      <h2>{t(record ? 'communityHub.editEvent' : 'communityHub.newEvent')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-        </div>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+        </Callout>
       ) : null}
 
-      <label>
-        {t('communityHub.title')}
-        <input aria-invalid={!!form.formState.errors.title} {...form.register('title')} />
-      </label>
-      <label>
-        {t('communityHub.startDate')}
-        <input type="datetime-local" aria-invalid={!!form.formState.errors.startDate} {...form.register('startDate')} />
-      </label>
-      <label>
-        {t('communityHub.endDate')}
-        <input type="datetime-local" aria-invalid={!!form.formState.errors.endDate} {...form.register('endDate')} />
-      </label>
-      {form.formState.errors.endDate?.message === 'communityHub.dateOrderError' && (
-        <span className="error">{t('communityHub.dateOrderError')}</span>
-      )}
-      <label>
-        {t('communityHub.location')}
-        <input {...form.register('location')} />
-      </label>
-      <label>
-        {t('communityHub.description')}
-        <textarea {...form.register('description')} />
-      </label>
+      <FormField
+        id="ev-title"
+        label={t('communityHub.title')}
+        error={form.formState.errors.title ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('title')} />}
+      </FormField>
+
+      <FormField
+        id="ev-start"
+        label={t('communityHub.startDate')}
+        error={form.formState.errors.startDate ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => (
+          <input type="datetime-local" {...inputProps} {...form.register('startDate')} />
+        )}
+      </FormField>
+
+      <FormField
+        id="ev-end"
+        label={t('communityHub.endDate')}
+        error={
+          form.formState.errors.endDate?.message
+            ? t(form.formState.errors.endDate.message)
+            : undefined
+        }
+      >
+        {({ inputProps }) => (
+          <input type="datetime-local" {...inputProps} {...form.register('endDate')} />
+        )}
+      </FormField>
+
+      <FormField id="ev-location" label={t('communityHub.location')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('location')} />}
+      </FormField>
+
+      <FormField id="ev-description" label={t('communityHub.description')}>
+        {({ inputProps }) => <textarea rows={3} {...inputProps} {...form.register('description')} />}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -132,7 +159,8 @@ export function ManageEventsPage() {
   })
 
   const create = useMutation({
-    mutationFn: async (body: Schema['EventRequest']) => (await api.post<EventItem>('/api/events', body)).data,
+    mutationFn: async (body: Schema['EventRequest']) =>
+      (await api.post<EventItem>('/api/events', body)).data,
     onSuccess: async () => {
       await queries.invalidateQueries({ queryKey: ['community'] })
       setEditor(null)
@@ -159,50 +187,43 @@ export function ManageEventsPage() {
     },
   })
 
+  const deleteBlocked = isWriteUnconfirmed(remove.error)
+  const deleteDetail = describeError(remove.error, 'community')
+
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('communityHub.manageEvents')}</h1>
-        <div className="row">
-          <button type="button" className="secondary" onClick={() => navigate('/community/events')}>
-            {t('communityHub.backToEvents')}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              create.reset()
-              setEditor({ mode: 'create' })
-            }}
-          >
-            {t('communityHub.addEvent')}
-          </button>
-        </div>
-      </div>
+    <SurfaceCard>
+      <PageHeader
+        title={t('communityHub.manageEvents')}
+        actions={
+          <div className="row">
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => navigate('/community/events')}
+            >
+              {t('communityHub.backToEvents')}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                create.reset()
+                update.reset()
+                remove.reset()
+                setEditor({ mode: 'create' })
+              }}
+            >
+              {t('communityHub.addEvent')}
+            </button>
+          </div>
+        }
+      />
 
-      {notice && <p role="status">{notice}</p>}
+      {notice && <Callout tone="notice">{notice}</Callout>}
 
-      {editor?.mode === 'create' && (
-        <EventEditor
-          pending={create.isPending}
-          error={create.error}
-          close={() => setEditor(null)}
-          submit={(body) => create.mutate(body)}
-        />
+      {list.isLoading && <Skeleton lines={4} />}
+      {list.data && (list.data.content?.length ?? 0) === 0 && (
+        <EmptyState title={t('communityHub.emptyEvents')} />
       )}
-      {editor?.mode === 'edit' && (
-        <EventEditor
-          record={editor.record}
-          pending={update.isPending}
-          error={update.error}
-          close={() => setEditor(null)}
-          submit={(body) => {
-            if (editor.record.id) update.mutate({ id: editor.record.id, body })
-          }}
-        />
-      )}
-
-      {list.isLoading && <p role="status">{t('loading')}</p>}
-      {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('communityHub.emptyEvents')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
         <div className="table-wrap">
           <table>
@@ -219,32 +240,35 @@ export function ManageEventsPage() {
               {list.data.content?.map((ev) => (
                 <tr key={ev.id}>
                   <td>{ev.title}</td>
-                  <td>{formatIso(ev.startDate)}</td>
-                  <td>{formatIso(ev.endDate)}</td>
+                  <td>{formatDateTime(ev.startDate)}</td>
+                  <td>{formatDateTime(ev.endDate)}</td>
                   <td>
                     <EventPhaseChip phase={ev.phase} />
                   </td>
-                  <td className="row">
-                    <button
-                      type="button"
-                      className="secondary"
-                      onClick={() => {
-                        update.reset()
-                        setEditor({ mode: 'edit', record: ev })
-                      }}
-                    >
-                      {t('edit')}
-                    </button>
-                    <button
-                      type="button"
-                      className="secondary"
-                      disabled={remove.isPending}
-                      onClick={() => {
-                        if (ev.id) remove.mutate(ev.id)
-                      }}
-                    >
-                      {t('remove')}
-                    </button>
+                  <td>
+                    <div className="row">
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => {
+                          update.reset()
+                          setEditor({ mode: 'edit', record: ev })
+                        }}
+                      >
+                        {t('edit')}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        disabled={remove.isPending}
+                        onClick={() => {
+                          remove.reset()
+                          setEditor({ mode: 'delete', record: ev })
+                        }}
+                      >
+                        {t('remove')}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -260,6 +284,58 @@ export function ManageEventsPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit'}
+        title={t(
+          editor?.mode === 'edit' ? 'communityHub.editEvent' : 'communityHub.newEvent',
+        )}
+        pending={create.isPending || update.isPending}
+        onClose={() => setEditor(null)}
+      >
+        {editor?.mode === 'create' && (
+          <EventEditor
+            pending={create.isPending}
+            error={create.error}
+            close={() => setEditor(null)}
+            submit={(body) => create.mutate(body)}
+          />
+        )}
+        {editor?.mode === 'edit' && (
+          <EventEditor
+            key={editor.record.id}
+            record={editor.record}
+            pending={update.isPending}
+            error={update.error}
+            close={() => setEditor(null)}
+            submit={(body) => {
+              if (editor.record.id) update.mutate({ id: editor.record.id, body })
+            }}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'delete'}
+        title={t('communityHub.deleteEventConfirm', {
+          title: editor?.mode === 'delete' ? editor.record.title : '',
+        })}
+        tone="danger"
+        confirmLabel={t('remove')}
+        pending={remove.isPending}
+        confirmDisabled={deleteBlocked}
+        error={
+          editor?.mode === 'delete' && remove.error ? (
+            <Callout tone={deleteBlocked ? 'warning' : 'danger'} role="alert">
+              {t(deleteBlocked ? 'errors.writeUnconfirmed' : deleteDetail.key, deleteDetail)}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => setEditor(null)}
+        onConfirm={() => {
+          if (editor?.mode === 'delete' && editor.record.id) remove.mutate(editor.record.id)
+        }}
+      />
+    </SurfaceCard>
   )
 }

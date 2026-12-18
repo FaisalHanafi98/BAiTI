@@ -7,7 +7,16 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
 
 type Schema = components['schemas']
 type Category = Schema['ComplaintCategoryResponse']
@@ -35,7 +44,6 @@ function CategoryEditor({
   submit: (body: Schema['ComplaintCategoryRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({
     resolver: zodResolver(categorySchema),
     defaultValues: {
@@ -58,34 +66,29 @@ function CategoryEditor({
         }
       })}
     >
-      <h2>{t(record ? 'complaints.editCategory' : 'complaints.newCategory')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('name')}
-        <input
-          aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? 'cat-name-err' : undefined}
-          {...form.register('name')}
-        />
-      </label>
-      {form.formState.errors.name && (
-        <span className="error" id="cat-name-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('description')}
-        <input {...form.register('description')} />
-      </label>
+
+      <FormField
+        id="cat-name"
+        label={t('name')}
+        error={form.formState.errors.name ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
+
+      <FormField id="cat-description" label={t('description')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('description')} />}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -93,50 +96,6 @@ function CategoryEditor({
         <button disabled={pending || blocked}>{t(pending ? 'saving' : 'save')}</button>
       </div>
     </form>
-  )
-}
-
-function DeleteCategory({
-  record,
-  pending,
-  error,
-  reload,
-  close,
-  confirm,
-}: {
-  record: Category
-  pending: boolean
-  error: unknown
-  reload: () => Promise<unknown>
-  close: () => void
-  confirm: () => void
-}) {
-  const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
-  const blocked = isWriteUnconfirmed(error)
-  const detail = describeError(error, 'complaints')
-  return (
-    <section className="editor" aria-label={t('deleteConfirm', { name: record.name })}>
-      <h2>{t('deleteConfirm', { name: record.name })}</h2>
-      {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          {blocked && (
-            <button type="button" className="secondary" onClick={() => void reload()}>
-              {t('refreshView')}
-            </button>
-          )}
-        </div>
-      ) : null}
-      <div className="row">
-        <button type="button" className="secondary" disabled={pending} onClick={close}>
-          {t('cancel')}
-        </button>
-        <button type="button" className="danger" disabled={pending || blocked} onClick={confirm}>
-          {t(pending ? 'saving' : 'remove')}
-        </button>
-      </div>
-    </section>
   )
 }
 
@@ -183,58 +142,38 @@ export function ComplaintCategories() {
     action.reset()
   }
 
+  const deleteBlocked = isWriteUnconfirmed(action.error)
+  const deleteDetail = describeError(action.error, 'complaints')
+
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('complaints.categories')}</h1>
-        <button disabled={action.isPending} onClick={(e) => edit({ mode: 'create' }, e.currentTarget)}>
-          {t('complaints.newCategory')}
-        </button>
-      </div>
-      {notice && (
-        <p role="status" className="callout" data-tone="notice">
-          {t(notice)}
-        </p>
-      )}
-      {editor?.mode === 'create' && (
-        <CategoryEditor
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {editor?.mode === 'edit' && (
-        <CategoryEditor
-          key={editor.record.id}
-          record={editor.record}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {editor?.mode === 'delete' && (
-        <DeleteCategory
-          record={editor.record}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          confirm={() => action.mutate(undefined)}
-        />
-      )}
-      {categories.isPending && <p role="status">{t('loading')}</p>}
-      {categories.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(categories.error, 'complaints').key)}</p>
-          <button className="secondary" onClick={() => void categories.refetch()}>
-            {t('retry')}
+    <SurfaceCard>
+      <PageHeader
+        title={t('complaints.categories')}
+        actions={
+          <button
+            type="button"
+            disabled={action.isPending}
+            onClick={(e) => edit({ mode: 'create' }, e.currentTarget)}
+          >
+            {t('complaints.newCategory')}
           </button>
-        </div>
+        }
+      />
+
+      {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
+      {categories.isPending && <Skeleton lines={3} />}
+      {categories.isError && (
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(categories.error, 'complaints').key)}</span>
+            <button type="button" className="secondary" onClick={() => void categories.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {categories.data &&
         (categories.data.length ? (
           <div className="table-wrap">
@@ -256,6 +195,7 @@ export function ComplaintCategories() {
                     <td>
                       <div className="row">
                         <button
+                          type="button"
                           className="secondary"
                           aria-label={t('editNamed', { name: cat.name })}
                           onClick={(e) => edit({ mode: 'edit', record: cat }, e.currentTarget)}
@@ -263,6 +203,7 @@ export function ComplaintCategories() {
                           {t('edit')}
                         </button>
                         <button
+                          type="button"
                           className="secondary"
                           aria-label={t('deleteNamed', { name: cat.name })}
                           onClick={(e) => edit({ mode: 'delete', record: cat }, e.currentTarget)}
@@ -277,8 +218,54 @@ export function ComplaintCategories() {
             </table>
           </div>
         ) : (
-          <p>{t('complaints.categoriesEmpty')}</p>
+          <EmptyState title={t('complaints.categoriesEmpty')} />
         ))}
-    </section>
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit'}
+        title={t(
+          editor?.mode === 'edit' ? 'complaints.editCategory' : 'complaints.newCategory',
+        )}
+        pending={action.isPending}
+        onClose={() => edit()}
+      >
+        {editor && editor.mode !== 'delete' && (
+          <CategoryEditor
+            key={editor.mode === 'edit' ? editor.record.id : 'new'}
+            record={editor.mode === 'edit' ? editor.record : undefined}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(body) => action.mutate(body)}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'delete'}
+        title={t('deleteConfirm', { name: editor?.mode === 'delete' ? editor.record.name : '' })}
+        tone="danger"
+        confirmLabel={t('remove')}
+        pending={action.isPending}
+        confirmDisabled={deleteBlocked}
+        error={
+          editor?.mode === 'delete' && action.error ? (
+            <Callout tone={deleteBlocked ? 'warning' : 'danger'} role="alert">
+              <p>
+                {t(deleteBlocked ? 'errors.writeUnconfirmed' : deleteDetail.key, deleteDetail)}
+              </p>
+              {deleteBlocked && (
+                <button type="button" className="secondary" onClick={() => void reload()}>
+                  {t('refreshView')}
+                </button>
+              )}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => edit()}
+        onConfirm={() => action.mutate(undefined)}
+      />
+    </SurfaceCard>
   )
 }

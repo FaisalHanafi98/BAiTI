@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
+import { EmptyState, Pagination } from '../components/ui'
 import { ComplaintStatusChip } from './ComplaintStatusChip'
 
 type Complaint = components['schemas']['ComplaintResponse']
@@ -24,7 +25,7 @@ export function ComplaintTable({
     <>
       {items.length ? (
         <div className="table-wrap">
-          <table aria-label={t('complaints.queue')}>
+          <table className="bt-responsive-cards" aria-label={t('complaints.queue')}>
             <thead>
               <tr>
                 {(
@@ -45,15 +46,15 @@ export function ComplaintTable({
             <tbody>
               {items.map((item) => (
                 <tr key={item.id}>
-                  <td>{item.title}</td>
-                  <td>{item.categoryName}</td>
-                  <td>
+                  <td data-label={t('complaints.title')}>{item.title}</td>
+                  <td data-label={t('complaints.category')}>{item.categoryName}</td>
+                  <td data-label={t('complaints.unit')}>
                     {item.blockName} — {item.unitNo}
                   </td>
-                  <td>
+                  <td data-label={t('people.status')}>
                     <ComplaintStatusChip status={item.status} />
                   </td>
-                  <td>
+                  <td data-label={t('actions')}>
                     <button
                       type="button"
                       className="secondary"
@@ -68,25 +69,14 @@ export function ComplaintTable({
           </table>
         </div>
       ) : (
-        <p>{t('complaints.empty')}</p>
+        <EmptyState title={t('complaints.empty')} />
       )}
-      <div className="row">
-        <button
-          className="secondary"
-          disabled={page === 0 || isFetching}
-          onClick={() => onPageChange(page - 1)}
-        >
-          {t('previous')}
-        </button>
-        <span>{t('page', { current: page + 1, total: Math.max(1, totalPages) })}</span>
-        <button
-          className="secondary"
-          disabled={isFetching || page + 1 >= totalPages}
-          onClick={() => onPageChange(page + 1)}
-        >
-          {t('next')}
-        </button>
-      </div>
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        isFetching={isFetching}
+        onPageChange={onPageChange}
+      />
     </>
   )
 }

@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, FormField, PageHeader, Skeleton, SurfaceCard } from '../components/ui'
 import { MaintenancePriorityChip, MaintenanceStatusChip } from './MaintenanceBadges'
 
 type Schema = components['schemas']
@@ -45,7 +46,8 @@ export function RequestDetail() {
   const blocked = isWriteUnconfirmed(transition.error)
   const detail = describeError(transition.error, 'maintenance')
   const showActions =
-    canProgress && (data?.status === 'PENDING' || data?.status === 'APPROVED' || data?.status === 'IN_PROGRESS')
+    canProgress &&
+    (data?.status === 'PENDING' || data?.status === 'APPROVED' || data?.status === 'IN_PROGRESS')
 
   function trigger(target: Status) {
     if (transition.isPending || blocked) return
@@ -60,47 +62,50 @@ export function RequestDetail() {
   }
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>
-          {data ? `${data.blockName} — ${data.unitNo}` : t('maintenance.queue')}
-        </h1>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => navigate(browserSession.can('MAINTENANCE_READ_ALL') ? '/maintenance' : '/maintenance/my')}
-        >
-          {t('maintenance.backToList')}
-        </button>
-      </div>
-      {request.isPending && <p role="status">{t('loading')}</p>}
-      {request.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(request.error, 'maintenance').key)}</p>
-          <button className="secondary" onClick={() => void request.refetch()}>
-            {t('retry')}
+    <SurfaceCard>
+      <PageHeader
+        title={data ? `${data.blockName} — ${data.unitNo}` : t('maintenance.queue')}
+        actions={
+          <button
+            type="button"
+            className="secondary"
+            onClick={() =>
+              navigate(browserSession.can('MAINTENANCE_READ_ALL') ? '/maintenance' : '/maintenance/my')
+            }
+          >
+            {t('maintenance.backToList')}
           </button>
-        </div>
+        }
+      />
+
+      {request.isPending && <Skeleton lines={4} />}
+      {request.isError && (
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(request.error, 'maintenance').key)}</span>
+            <button type="button" className="secondary" onClick={() => void request.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {data && (
         <>
-          <div className="row">
+          <div className="row bt-detail-meta">
             <MaintenanceStatusChip status={data.status} />
             <MaintenancePriorityChip priority={data.priority} />
             <span>{data.requestedByName}</span>
           </div>
           <p>{data.description}</p>
-          {notice && (
-            <p role="status" className="callout" data-tone="notice">
-              {t(notice)}
-            </p>
-          )}
+          {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
           {showActions && (
             <section className="editor" aria-label={t('maintenance.takeAction')}>
               <h2>{t('maintenance.takeAction')}</h2>
               {transition.error ? (
-                <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-                  <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+                <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+                  <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
                   {blocked && (
                     <button
                       type="button"
@@ -110,22 +115,24 @@ export function RequestDetail() {
                       {t('refreshView')}
                     </button>
                   )}
-                </div>
+                </Callout>
               ) : null}
-              <label>
-                {t('maintenance.note')}
-                <textarea
-                  value={message}
-                  aria-invalid={!!validationError}
-                  aria-describedby={validationError ? 'mnt-note-err' : undefined}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </label>
-              {validationError && (
-                <span className="error" id="mnt-note-err">
-                  {t(validationError)}
-                </span>
-              )}
+
+              <FormField
+                id="mnt-note"
+                label={t('maintenance.note')}
+                error={validationError ? t(validationError) : undefined}
+              >
+                {({ inputProps }) => (
+                  <textarea
+                    {...inputProps}
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                )}
+              </FormField>
+
               <div className="row">
                 {data.status === 'PENDING' && (
                   <>
@@ -169,6 +176,6 @@ export function RequestDetail() {
           )}
         </>
       )}
-    </section>
+    </SurfaceCard>
   )
 }

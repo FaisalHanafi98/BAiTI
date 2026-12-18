@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Callout, PageHeader, Skeleton, SurfaceCard } from '../components/ui'
 import { MaintenanceTable } from './MaintenanceTable'
 
 type Schema = components['schemas']
@@ -35,7 +36,8 @@ export function RequestQueue() {
   const [status, setStatus] = useState('')
   const [priority, setPriority] = useState('')
   const [blockId, setBlockId] = useState('')
-  const canCreate = browserSession.can('MAINTENANCE_PROGRESS') || browserSession.can('MAINTENANCE_CREATE_OWN')
+  const canCreate =
+    browserSession.can('MAINTENANCE_PROGRESS') || browserSession.can('MAINTENANCE_CREATE_OWN')
   const canBlocks = browserSession.can('BLOCK_MANAGE')
 
   const requests = useQuery({
@@ -61,15 +63,18 @@ export function RequestQueue() {
   })
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('maintenance.queue')}</h1>
-        {canCreate && (
-          <button type="button" onClick={() => navigate('/maintenance/new')}>
-            {t('maintenance.submit')}
-          </button>
-        )}
-      </div>
+    <SurfaceCard>
+      <PageHeader
+        title={t('maintenance.queue')}
+        actions={
+          canCreate ? (
+            <button type="button" onClick={() => navigate('/maintenance/new')}>
+              {t('maintenance.submit')}
+            </button>
+          ) : undefined
+        }
+      />
+
       <div className="row filters">
         <label>
           {t('maintenance.filterStatus')}
@@ -124,14 +129,17 @@ export function RequestQueue() {
           </label>
         )}
       </div>
-      {requests.isPending && <p role="status">{t('loading')}</p>}
+
+      {requests.isPending && <Skeleton lines={5} />}
       {requests.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(requests.error, 'maintenance').key)}</p>
-          <button className="secondary" onClick={() => void requests.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(requests.error, 'maintenance').key)}</span>
+            <button type="button" className="secondary" onClick={() => void requests.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
       {requests.data && (
         <MaintenanceTable
@@ -142,6 +150,6 @@ export function RequestQueue() {
           onPageChange={setPage}
         />
       )}
-    </section>
+    </SurfaceCard>
   )
 }

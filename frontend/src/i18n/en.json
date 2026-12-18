@@ -82,6 +82,13 @@
     "signedInAs": "Signed in as",
     "menu": "Menu"
   },
+  "language": {
+    "label": "Language",
+    "en": "EN",
+    "ms": "BM",
+    "switchToEn": "Switch to English (EN)",
+    "switchToMs": "Switch to Bahasa Melayu (BM)"
+  },
   "passwordRules": {
     "title": "Password requirements",
     "minLength": "At least 8 characters",

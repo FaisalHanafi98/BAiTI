@@ -4,7 +4,15 @@ import { useTranslation } from 'react-i18next'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
+import {
+  Callout,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SurfaceCard,
+} from '../components/ui'
 import { BookingStatusChip } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -69,13 +77,13 @@ export function BookingApprovalsPage() {
   const detail = describeError(decide.error, 'facilities')
 
   return (
-    <section className="card">
-      <h1>{t('facilities.approvals')}</h1>
-      {notice && <p role="status">{notice}</p>}
+    <SurfaceCard>
+      <PageHeader title={t('facilities.approvals')} />
+      {notice && <Callout tone="notice">{notice}</Callout>}
       {decide.error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-        </div>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+        </Callout>
       ) : null}
 
       <div className="row filters">
@@ -126,18 +134,27 @@ export function BookingApprovalsPage() {
       </div>
 
       {canApprove && (
-        <label>
-          {t('facilities.decisionNote')}
-          <input value={note} onChange={(e) => setNote(e.target.value)} />
-        </label>
+        <div className="row filters">
+          <FormField id="booking-decision-note" label={t('facilities.decisionNote')}>
+            {({ inputProps }) => (
+              <input {...inputProps} value={note} onChange={(e) => setNote(e.target.value)} />
+            )}
+          </FormField>
+        </div>
       )}
 
-      {bookings.isLoading && <p role="status">{t('loading')}</p>}
-      {bookings.isError && <p role="alert">{t('errors.unavailable')}</p>}
-      {bookings.data && (bookings.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyBookings')}</p>}
+      {bookings.isLoading && <Skeleton lines={4} />}
+      {bookings.isError && (
+        <Callout tone="danger" role="alert">
+          {t('errors.unavailable')}
+        </Callout>
+      )}
+      {bookings.data && (bookings.data.content?.length ?? 0) === 0 && (
+        <EmptyState title={t('facilities.emptyBookings')} />
+      )}
       {bookings.data && (bookings.data.content?.length ?? 0) > 0 && (
         <div className="table-wrap">
-          <table>
+          <table aria-label={t('facilities.approvals')}>
             <thead>
               <tr>
                 <th>{t('facilities.facility')}</th>
@@ -156,15 +173,15 @@ export function BookingApprovalsPage() {
                   <td>{b.facilityName}</td>
                   <td>{b.residentName}</td>
                   <td>{b.unitNo}</td>
-                  <td>{b.bookingDate}</td>
-                  <td>{b.timeSlot}</td>
+                  <td className="mono">{b.bookingDate}</td>
+                  <td className="mono">{b.timeSlot}</td>
                   <td>
                     <BookingStatusChip status={b.status} />
                   </td>
                   <td>{b.approvedByName || '—'}</td>
-                  <td className="row">
+                  <td>
                     {canApprove && b.status === 'PENDING' && b.id ? (
-                      <>
+                      <div className="row">
                         <button
                           type="button"
                           disabled={decide.isPending}
@@ -180,7 +197,7 @@ export function BookingApprovalsPage() {
                         >
                           {t('facilities.reject')}
                         </button>
-                      </>
+                      </div>
                     ) : (
                       '—'
                     )}
@@ -199,6 +216,6 @@ export function BookingApprovalsPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+    </SurfaceCard>
   )
 }
