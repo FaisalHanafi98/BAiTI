@@ -81,56 +81,60 @@ export function MyVisitorsPage() {
       {preRegs.isLoading && <p role="status">{t('loading')}</p>}
       {preRegs.data && (preRegs.data.content?.length ?? 0) === 0 && <p>{t('visitors.emptyPreRegs')}</p>}
       {preRegs.data && (preRegs.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('visitors.visitorName')}</th>
-              <th>{t('visitors.visitDate')}</th>
-              <th>{t('visitors.status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {preRegs.data.content?.map((r) => (
-              <tr key={r.id}>
-                <td>{r.visitorName}</td>
-                <td>{r.visitDate}</td>
-                <td>
-                  <PreRegStatusChip status={r.status} />
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('visitors.visitorName')}</th>
+                <th>{t('visitors.visitDate')}</th>
+                <th>{t('visitors.status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {preRegs.data.content?.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.visitorName}</td>
+                  <td>{r.visitDate}</td>
+                  <td>
+                    <PreRegStatusChip status={r.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <h2>{t('visitors.visitHistory')}</h2>
       {visits.isLoading && <p role="status">{t('loading')}</p>}
       {visits.data && (visits.data.content?.length ?? 0) === 0 && <p>{t('visitors.emptyVisits')}</p>}
       {visits.data && (visits.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('visitors.visitorName')}</th>
-              <th>{t('visitors.vehicle')}</th>
-              <th>{t('visitors.entryTime')}</th>
-              <th>{t('visitors.exitTime')}</th>
-              <th>{t('visitors.status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visits.data.content?.map((v) => (
-              <tr key={v.id}>
-                <td>{v.name}</td>
-                <td>{v.vehicleNo || '—'}</td>
-                <td>{formatIso(v.entryTime)}</td>
-                <td>{formatIso(v.exitTime)}</td>
-                <td>
-                  <VisitStatusChip status={v.status} />
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('visitors.visitorName')}</th>
+                <th>{t('visitors.vehicle')}</th>
+                <th>{t('visitors.entryTime')}</th>
+                <th>{t('visitors.exitTime')}</th>
+                <th>{t('visitors.status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {visits.data.content?.map((v) => (
+                <tr key={v.id}>
+                  <td>{v.name}</td>
+                  <td>{v.vehicleNo || '—'}</td>
+                  <td>{formatIso(v.entryTime)}</td>
+                  <td>{formatIso(v.exitTime)}</td>
+                  <td>
+                    <VisitStatusChip status={v.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   )

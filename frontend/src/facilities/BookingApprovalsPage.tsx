@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { BookingStatusChip } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -135,76 +136,69 @@ export function BookingApprovalsPage() {
       {bookings.isError && <p role="alert">{t('errors.unavailable')}</p>}
       {bookings.data && (bookings.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyBookings')}</p>}
       {bookings.data && (bookings.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('facilities.facility')}</th>
-              <th>{t('facilities.resident')}</th>
-              <th>{t('facilities.unit')}</th>
-              <th>{t('facilities.bookingDate')}</th>
-              <th>{t('facilities.timeSlot')}</th>
-              <th>{t('facilities.status')}</th>
-              <th>{t('facilities.approvedBy')}</th>
-              <th>{t('actions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bookings.data.content?.map((b) => (
-              <tr key={b.id}>
-                <td>{b.facilityName}</td>
-                <td>{b.residentName}</td>
-                <td>{b.unitNo}</td>
-                <td>{b.bookingDate}</td>
-                <td>{b.timeSlot}</td>
-                <td>
-                  <BookingStatusChip status={b.status} />
-                </td>
-                <td>{b.approvedByName || '—'}</td>
-                <td className="row">
-                  {canApprove && b.status === 'PENDING' && b.id ? (
-                    <>
-                      <button
-                        type="button"
-                        disabled={decide.isPending}
-                        onClick={() => decide.mutate({ id: b.id!, decision: 'APPROVED' })}
-                      >
-                        {t('facilities.approve')}
-                      </button>
-                      <button
-                        type="button"
-                        className="secondary"
-                        disabled={decide.isPending}
-                        onClick={() => decide.mutate({ id: b.id!, decision: 'REJECTED' })}
-                      >
-                        {t('facilities.reject')}
-                      </button>
-                    </>
-                  ) : (
-                    '—'
-                  )}
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('facilities.facility')}</th>
+                <th>{t('facilities.resident')}</th>
+                <th>{t('facilities.unit')}</th>
+                <th>{t('facilities.bookingDate')}</th>
+                <th>{t('facilities.timeSlot')}</th>
+                <th>{t('facilities.status')}</th>
+                <th>{t('facilities.approvedBy')}</th>
+                <th>{t('actions')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      {bookings.data && (bookings.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: bookings.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (bookings.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
+            </thead>
+            <tbody>
+              {bookings.data.content?.map((b) => (
+                <tr key={b.id}>
+                  <td>{b.facilityName}</td>
+                  <td>{b.residentName}</td>
+                  <td>{b.unitNo}</td>
+                  <td>{b.bookingDate}</td>
+                  <td>{b.timeSlot}</td>
+                  <td>
+                    <BookingStatusChip status={b.status} />
+                  </td>
+                  <td>{b.approvedByName || '—'}</td>
+                  <td className="row">
+                    {canApprove && b.status === 'PENDING' && b.id ? (
+                      <>
+                        <button
+                          type="button"
+                          disabled={decide.isPending}
+                          onClick={() => decide.mutate({ id: b.id!, decision: 'APPROVED' })}
+                        >
+                          {t('facilities.approve')}
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary"
+                          disabled={decide.isPending}
+                          onClick={() => decide.mutate({ id: b.id!, decision: 'REJECTED' })}
+                        >
+                          {t('facilities.reject')}
+                        </button>
+                      </>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
+
+      <Pagination
+        page={page}
+        totalPages={bookings.data?.totalPages ?? 0}
+        isFetching={bookings.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

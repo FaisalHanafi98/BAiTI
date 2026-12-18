@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { BookingStatusChip } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -84,61 +85,54 @@ export function MyBookingsPage() {
       {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
       {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyBookings')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('facilities.facility')}</th>
-              <th>{t('facilities.bookingDate')}</th>
-              <th>{t('facilities.timeSlot')}</th>
-              <th>{t('facilities.status')}</th>
-              <th>{t('actions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.content?.map((b) => (
-              <tr key={b.id}>
-                <td>{b.facilityName}</td>
-                <td>{b.bookingDate}</td>
-                <td>{b.timeSlot}</td>
-                <td>
-                  <BookingStatusChip status={b.status} />
-                </td>
-                <td>
-                  {canCancel && (b.status === 'PENDING' || b.status === 'APPROVED') && b.id ? (
-                    <button
-                      type="button"
-                      className="secondary"
-                      disabled={cancel.isPending}
-                      onClick={() => cancel.mutate(b.id!)}
-                    >
-                      {t('facilities.cancelBooking')}
-                    </button>
-                  ) : (
-                    '—'
-                  )}
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('facilities.facility')}</th>
+                <th>{t('facilities.bookingDate')}</th>
+                <th>{t('facilities.timeSlot')}</th>
+                <th>{t('facilities.status')}</th>
+                <th>{t('actions')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      {list.data && (list.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: list.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (list.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
+            </thead>
+            <tbody>
+              {list.data.content?.map((b) => (
+                <tr key={b.id}>
+                  <td>{b.facilityName}</td>
+                  <td>{b.bookingDate}</td>
+                  <td>{b.timeSlot}</td>
+                  <td>
+                    <BookingStatusChip status={b.status} />
+                  </td>
+                  <td>
+                    {canCancel && (b.status === 'PENDING' || b.status === 'APPROVED') && b.id ? (
+                      <button
+                        type="button"
+                        className="secondary"
+                        disabled={cancel.isPending}
+                        onClick={() => cancel.mutate(b.id!)}
+                      >
+                        {t('facilities.cancelBooking')}
+                      </button>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
+
+      <Pagination
+        page={page}
+        totalPages={list.data?.totalPages ?? 0}
+        isFetching={list.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

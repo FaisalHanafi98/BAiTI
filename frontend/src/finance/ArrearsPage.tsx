@@ -1,74 +1,80 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import {
+  DataTable,
+  EmptyState,
+  MoneyText,
+  PageHeader,
+  Pagination,
+  SurfaceCard,
+  type DataColumn,
+} from '../components/ui'
 
 type Schema = components['schemas']
+type ArrearsEntry = Schema['ArrearsEntryResponse']
+
 const api = browserSession.api
 
 export function ArrearsPage() {
   const { t } = useTranslation()
+  const [page, setPage] = useState(0)
 
   const query = useQuery({
-    queryKey: ['finance', 'arrears'],
-    queryFn: async () =>
+    queryKey: ['finance', 'arrears', page],
+    queryFn: async ({ signal }) =>
       (
         await api.get<Schema['FinancePageArrearsEntryResponse']>('/api/bills/arrears', {
-          params: { page: 0, size: 50 },
+          params: { page, size: 50 },
+          signal,
         })
       ).data,
   })
 
   const entries = query.data?.content ?? []
   const err = query.isError ? describeError(query.error, 'finance') : null
+  const columns: DataColumn<ArrearsEntry>[] = [
+    { key: 'unitNo', header: t('arrearsView.unit'), cell: (entry) => entry.unitNo },
+    { key: 'blockName', header: t('arrearsView.block'), cell: (entry) => entry.blockName },
+    { key: 'billingMonth', header: t('arrearsView.billingMonth'), cell: (entry) => entry.billingMonth },
+    { key: 'dueDate', header: t('arrearsView.dueDate'), cell: (entry) => entry.dueDate },
+    { key: 'billType', header: t('arrearsView.billType'), cell: (entry) => entry.billType },
+    {
+      key: 'balance',
+      header: t('arrearsView.balance'),
+      cell: (entry) => <MoneyText value={entry.balance} currency={entry.currency ?? 'MYR'} />,
+    },
+    {
+      key: 'daysOverdue',
+      header: t('arrearsView.daysOverdue'),
+      className: 'tabular',
+      cell: (entry) => `${entry.daysOverdue ?? 0} d`,
+    },
+  ]
 
   return (
-    <section className="panel">
-      <div className="panel-header">
-        <div>
-          <h1>{t('arrearsView.title')}</h1>
-          <p className="muted">{t('arrearsView.subtitle')}</p>
-        </div>
-      </div>
-
-      {err && <p role="alert">{t(err.key, err.seconds ? { seconds: err.seconds } : undefined)}</p>}
-      {query.isLoading && <p role="status">{t('loading')}</p>}
-
-      {!query.isLoading && entries.length === 0 && (
-        <p className="muted">{t('arrearsView.empty')}</p>
-      )}
-
-      {entries.length > 0 && (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>{t('arrearsView.unit')}</th>
-                <th>{t('arrearsView.block')}</th>
-                <th>{t('arrearsView.billingMonth')}</th>
-                <th>{t('arrearsView.dueDate')}</th>
-                <th>{t('arrearsView.billType')}</th>
-                <th>{t('arrearsView.balance')}</th>
-                <th>{t('arrearsView.daysOverdue')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((entry) => (
-                <tr key={entry.billId}>
-                  <td>{entry.unitNo}</td>
-                  <td>{entry.blockName}</td>
-                  <td>{entry.billingMonth}</td>
-                  <td>{entry.dueDate}</td>
-                  <td>{entry.billType}</td>
-                  <td>{`${entry.currency ?? 'MYR'} ${Number(entry.balance ?? 0).toFixed(2)}`}</td>
-                  <td>{`${entry.daysOverdue ?? 0} d`}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
+    <SurfaceCard>
+      <PageHeader title={t('arrearsView.title')} subtitle={t('arrearsView.subtitle')} />
+      <DataTable
+        ariaLabel={t('arrearsView.title')}
+        items={entries}
+        columns={columns}
+        getKey={(entry, idx) => entry.billId ?? String(idx)}
+        isLoading={query.isLoading}
+        errorMessage={err ? t(err.key, err.seconds ? { seconds: err.seconds } : undefined) : undefined}
+        onRetry={() => void query.refetch()}
+        empty={<EmptyState title={t('arrearsView.empty')} />}
+      />
+      <Pagination
+        page={page}
+        totalPages={query.data?.totalPages ?? 0}
+        isFetching={query.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
+    </SurfaceCard>
   )
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom'
+import { ErrorBoundary } from './components/ui'
+import { MotionProvider } from './components/motion/MotionProvider'
 import { browserSession, useSession } from './auth/browser'
 import { Login, Password } from './auth/Forms'
 import { ComplaintCategories } from './complaints/ComplaintCategories'
@@ -93,7 +95,7 @@ function Layout({ onLogoutUnconfirmed }: { onLogoutUnconfirmed: () => void }) {
         }
       }}>{t(pending ? 'logoutPending' : 'logout')}</button>
     </header>
-    <main className="content"><Outlet /></main>
+    <main className="content"><ErrorBoundary><Outlet /></ErrorBoundary></main>
   </div>
 }
 
@@ -102,128 +104,137 @@ export function App() {
   const session = useSession()
   const [changed, setChanged] = useState(false)
   const [logoutUnconfirmed, setLogoutUnconfirmed] = useState(false)
-  if (session.kind === 'bootstrapping') return <main className="auth-screen"><p role="status">{t('loading')}</p></main>
-  if (session.kind === 'password-required') {
-    return <Routes><Route path="/password" element={<Password onChanged={() => setChanged(true)} onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />} />
-      <Route path="*" element={<Navigate to="/password" replace />} /></Routes>
-  }
-  if (session.kind === 'signed-out') {
-    return <Routes><Route path="/login" element={<Login changed={changed} logoutUnconfirmed={logoutUnconfirmed} onSubmit={() => { setChanged(false); setLogoutUnconfirmed(false) }} />} />
-      <Route path="*" element={<Navigate to="/login" replace />} /></Routes>
-  }
-  return <Routes>
-    <Route element={<Layout onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />}>
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/people/users" element={browserSession.can('USER_MANAGE') ? <Users /> : <Navigate to="/dashboard" replace />} />
-      <Route path="/people/roles" element={browserSession.can('ROLE_MANAGE') ? <Roles /> : <Navigate to="/dashboard" replace />} />
-      <Route path="/people/residents" element={
-        browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
-          ? <Residents /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/people/family" element={browserSession.can('FAMILY_MANAGE_OWN') ? <Household /> : <Navigate to="/dashboard" replace />} />
-      <Route path="/finance/bills" element={
-        browserSession.can('BILL_READ_ALL') || browserSession.can('BILL_MANAGE') || browserSession.can('PAYMENT_RECORD')
-          ? <Bills /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/finance/my-bills" element={
-        browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
-          ? <MyBills /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/finance/payment-methods" element={
-        browserSession.can('PAYMENT_METHOD_MANAGE') ? <PaymentMethods /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/complaints" element={
-        browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_PROGRESS')
-          ? <ComplaintQueue /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/complaints/my" element={
-        browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
-          ? <MyComplaints /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/complaints/new" element={
-        browserSession.can('COMPLAINT_CREATE_OWN') || browserSession.can('COMPLAINT_PROGRESS')
-          ? <SubmitComplaint /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/complaints/categories" element={
-        browserSession.can('COMPLAINT_CATEGORY_MANAGE') ? <ComplaintCategories /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/complaints/:id" element={
-        browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_PROGRESS')
-          ? <ComplaintDetail /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/maintenance" element={
-        browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_PROGRESS')
-          ? <RequestQueue /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/maintenance/my" element={
-        browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_CREATE_OWN')
-          ? <MyRequests /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/maintenance/new" element={
-        browserSession.can('MAINTENANCE_CREATE_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
-          ? <SubmitRequest /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/maintenance/:id" element={
-        browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
-          ? <RequestDetail /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/facilities" element={
-        browserSession.can('FACILITY_READ')
-          ? <FacilitiesPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/facilities/book" element={
-        browserSession.can('BOOKING_CREATE_OWN')
-          ? <BookFacilityPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/facilities/my-bookings" element={
-        browserSession.can('BOOKING_READ_OWN')
-          ? <MyBookingsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/facilities/approvals" element={
-        browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
-          ? <BookingApprovalsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/community" element={
-        browserSession.can('ANNOUNCEMENT_READ')
-          ? <FeedPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/community/compose" element={
-        browserSession.can('ANNOUNCEMENT_MANAGE')
-          ? <ComposeAnnouncementPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/community/events" element={
-        browserSession.can('EVENT_READ')
-          ? <EventsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/community/events/manage" element={
-        browserSession.can('EVENT_MANAGE')
-          ? <ManageEventsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/visitors/pre-register" element={
-        browserSession.can('VISITOR_PREREG_CREATE_OWN')
-          ? <PreRegisterPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/visitors/my" element={
-        browserSession.can('VISITOR_PREREG_READ_OWN')
-          ? <MyVisitorsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/visitors/guard" element={
-        browserSession.can('VISITOR_READ_ONSITE') || browserSession.can('VISITOR_CHECKIN') || browserSession.can('VISITOR_CHECKOUT')
-          ? <GuardConsolePage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/notifications" element={
-        browserSession.can('NOTIFICATION_READ_OWN')
-          ? <NotificationsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/finance/arrears" element={
-        browserSession.can('BILL_READ_ALL')
-          ? <ArrearsPage /> : <Navigate to="/dashboard" replace />
-      } />
-      <Route path="/property" element={
-        browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
-          ? <Property /> : <Navigate to="/dashboard" replace />
-      } />
-    </Route>
-    <Route path="*" element={<Navigate to="/dashboard" replace />} />
-  </Routes>
+  return (
+    <MotionProvider>
+      {session.kind === 'bootstrapping' ? (
+        <main className="auth-screen"><p role="status">{t('loading')}</p></main>
+      ) : session.kind === 'password-required' ? (
+        <Routes>
+          <Route path="/password" element={<Password onChanged={() => setChanged(true)} onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />} />
+          <Route path="*" element={<Navigate to="/password" replace />} />
+        </Routes>
+      ) : session.kind === 'signed-out' ? (
+        <Routes>
+          <Route path="/login" element={<Login changed={changed} logoutUnconfirmed={logoutUnconfirmed} onSubmit={() => { setChanged(false); setLogoutUnconfirmed(false) }} />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      ) : (
+        <Routes>
+          <Route element={<Layout onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/people/users" element={browserSession.can('USER_MANAGE') ? <Users /> : <Navigate to="/dashboard" replace />} />
+            <Route path="/people/roles" element={browserSession.can('ROLE_MANAGE') ? <Roles /> : <Navigate to="/dashboard" replace />} />
+            <Route path="/people/residents" element={
+              browserSession.can('RESIDENT_READ_ALL') || browserSession.can('RESIDENT_MANAGE')
+                ? <Residents /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/people/family" element={browserSession.can('FAMILY_MANAGE_OWN') ? <Household /> : <Navigate to="/dashboard" replace />} />
+            <Route path="/finance/bills" element={
+              browserSession.can('BILL_READ_ALL') || browserSession.can('BILL_MANAGE') || browserSession.can('PAYMENT_RECORD')
+                ? <Bills /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/finance/my-bills" element={
+              browserSession.can('BILL_READ_OWN') || browserSession.can('PAYMENT_READ_OWN')
+                ? <MyBills /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/finance/payment-methods" element={
+              browserSession.can('PAYMENT_METHOD_MANAGE') ? <PaymentMethods /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/complaints" element={
+              browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_PROGRESS')
+                ? <ComplaintQueue /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/complaints/my" element={
+              browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_CREATE_OWN')
+                ? <MyComplaints /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/complaints/new" element={
+              browserSession.can('COMPLAINT_CREATE_OWN') || browserSession.can('COMPLAINT_PROGRESS')
+                ? <SubmitComplaint /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/complaints/categories" element={
+              browserSession.can('COMPLAINT_CATEGORY_MANAGE') ? <ComplaintCategories /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/complaints/:id" element={
+              browserSession.can('COMPLAINT_READ_ALL') || browserSession.can('COMPLAINT_READ_OWN') || browserSession.can('COMPLAINT_PROGRESS')
+                ? <ComplaintDetail /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/maintenance" element={
+              browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_PROGRESS')
+                ? <RequestQueue /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/maintenance/my" element={
+              browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_CREATE_OWN')
+                ? <MyRequests /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/maintenance/new" element={
+              browserSession.can('MAINTENANCE_CREATE_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
+                ? <SubmitRequest /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/maintenance/:id" element={
+              browserSession.can('MAINTENANCE_READ_ALL') || browserSession.can('MAINTENANCE_READ_OWN') || browserSession.can('MAINTENANCE_PROGRESS')
+                ? <RequestDetail /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/facilities" element={
+              browserSession.can('FACILITY_READ')
+                ? <FacilitiesPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/facilities/book" element={
+              browserSession.can('BOOKING_CREATE_OWN')
+                ? <BookFacilityPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/facilities/my-bookings" element={
+              browserSession.can('BOOKING_READ_OWN')
+                ? <MyBookingsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/facilities/approvals" element={
+              browserSession.can('BOOKING_READ_ALL') || browserSession.can('BOOKING_APPROVE')
+                ? <BookingApprovalsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/community" element={
+              browserSession.can('ANNOUNCEMENT_READ')
+                ? <FeedPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/community/compose" element={
+              browserSession.can('ANNOUNCEMENT_MANAGE')
+                ? <ComposeAnnouncementPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/community/events" element={
+              browserSession.can('EVENT_READ')
+                ? <EventsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/community/events/manage" element={
+              browserSession.can('EVENT_MANAGE')
+                ? <ManageEventsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/visitors/pre-register" element={
+              browserSession.can('VISITOR_PREREG_CREATE_OWN')
+                ? <PreRegisterPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/visitors/my" element={
+              browserSession.can('VISITOR_PREREG_READ_OWN')
+                ? <MyVisitorsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/visitors/guard" element={
+              browserSession.can('VISITOR_READ_ONSITE') || browserSession.can('VISITOR_CHECKIN') || browserSession.can('VISITOR_CHECKOUT')
+                ? <GuardConsolePage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/notifications" element={
+              browserSession.can('NOTIFICATION_READ_OWN')
+                ? <NotificationsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/finance/arrears" element={
+              browserSession.can('BILL_READ_ALL')
+                ? <ArrearsPage /> : <Navigate to="/dashboard" replace />
+            } />
+            <Route path="/property" element={
+              browserSession.can('BLOCK_MANAGE') || browserSession.can('UNIT_READ_ALL')
+                ? <Property /> : <Navigate to="/dashboard" replace />
+            } />
+          </Route>
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      )}
+    </MotionProvider>
+  )
 }

@@ -4,8 +4,20 @@ import { useTranslation } from 'react-i18next'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import {
+  Callout,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  StatusBadge,
+  SurfaceCard,
+  type DataColumn,
+} from '../components/ui'
+import { formatDateTime } from '../lib/dates'
 
 type Schema = components['schemas']
+type NotificationItem = Schema['NotificationResponse']
+
 const api = browserSession.api
 
 export function NotificationsPage() {
@@ -15,10 +27,11 @@ export function NotificationsPage() {
 
   const listQuery = useQuery({
     queryKey: ['notifications', 'list', { unreadOnly }],
-    queryFn: async () =>
+    queryFn: async ({ signal }) =>
       (
         await api.get<Schema['SystemPageNotificationResponse']>('/api/notifications', {
           params: { unreadOnly, page: 0, size: 50 },
+          signal,
         })
       ).data,
   })
@@ -32,7 +45,7 @@ export function NotificationsPage() {
 
   const markRead = useMutation({
     mutationFn: async (id: string) =>
-      (await api.post<Schema['NotificationResponse']>(`/api/notifications/${id}/read`)).data,
+      (await api.post<NotificationItem>(`/api/notifications/${id}/read`)).data,
     onSuccess: refreshAll,
   })
 
@@ -46,89 +59,97 @@ export function NotificationsPage() {
   const mutationError = markRead.error ?? markAllRead.error
   const listErr = listQuery.isError ? describeError(listQuery.error, 'notifications') : null
   const mutErr = mutationError ? describeError(mutationError, 'notifications') : null
+  const mutUnconfirmed = isWriteUnconfirmed(mutationError)
 
-  return (
-    <section className="panel">
-      <div className="panel-header">
+  const columns: DataColumn<NotificationItem>[] = [
+    {
+      key: 'title',
+      header: t('notifications.title'),
+      cell: (n) => (
         <div>
-          <h1>{t('notifications.title')}</h1>
-          <p className="muted">{t('notifications.subtitle')}</p>
+          <strong>{n.title}</strong>
+          {n.message && <div className="muted">{n.message}</div>}
+          {n.createdAt && <div className="trail-meta tabular">{formatDateTime(n.createdAt)}</div>}
         </div>
-        <div className="actions">
-          <label className="checkbox">
-            <input
-              type="checkbox"
-              checked={unreadOnly}
-              onChange={(e) => setUnreadOnly(e.target.checked)}
-            />
-            <span>{t('notifications.unreadOnly')}</span>
-          </label>
+      ),
+    },
+    {
+      key: 'status',
+      header: t('notifications.unreadCount'),
+      cell: (n) => (
+        <StatusBadge
+          tone={n.read ? 'neutral' : 'warning'}
+          legacyStatus={n.read ? 'VACANT' : 'WARNING'}
+          label={t(n.read ? 'notifications.statusRead' : 'notifications.statusUnread')}
+        />
+      ),
+    },
+    {
+      key: 'actions',
+      header: t('actions'),
+      cell: (n) =>
+        !n.read && n.id ? (
           <button
             type="button"
             className="secondary"
-            disabled={markAllRead.isPending}
-            onClick={() => markAllRead.mutate()}
+            disabled={markRead.isPending}
+            onClick={() => markRead.mutate(n.id!)}
           >
-            {t('notifications.markAllRead')}
+            {t('notifications.markRead')}
           </button>
-        </div>
-      </div>
+        ) : null,
+    },
+  ]
 
-      {listErr && <p role="alert">{t(listErr.key, listErr.seconds ? { seconds: listErr.seconds } : undefined)}</p>}
+  return (
+    <SurfaceCard>
+      <PageHeader
+        title={t('notifications.title')}
+        subtitle={t('notifications.subtitle')}
+        actions={
+          <div className="row">
+            <label className="row">
+              <input
+                type="checkbox"
+                checked={unreadOnly}
+                onChange={(e) => setUnreadOnly(e.target.checked)}
+              />
+              <span>{t('notifications.unreadOnly')}</span>
+            </label>
+            <button
+              type="button"
+              className="secondary"
+              disabled={markAllRead.isPending}
+              onClick={() => markAllRead.mutate()}
+            >
+              {t('notifications.markAllRead')}
+            </button>
+          </div>
+        }
+      />
+
       {mutErr && (
-        <p role="alert">
-          {isWriteUnconfirmed(mutationError)
-            ? t('errors.writeUnconfirmed')
-            : t(mutErr.key, mutErr.seconds ? { seconds: mutErr.seconds } : undefined)}
-        </p>
-      )}
-      {listQuery.isLoading && <p role="status">{t('loading')}</p>}
-
-      {!listQuery.isLoading && items.length === 0 && (
-        <p className="muted">{t('notifications.empty')}</p>
+        <Callout tone={mutUnconfirmed ? 'warning' : 'danger'} role="alert">
+          <p>
+            {mutUnconfirmed
+              ? t('errors.writeUnconfirmed')
+              : t(mutErr.key, mutErr.seconds ? { seconds: mutErr.seconds } : undefined)}
+          </p>
+        </Callout>
       )}
 
-      {items.length > 0 && (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>{t('notifications.title')}</th>
-                <th>{t('notifications.unreadCount')}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((n) => (
-                <tr key={n.id}>
-                  <td>
-                    <strong>{n.title}</strong>
-                    {n.message && <div className="muted">{n.message}</div>}
-                    {n.createdAt && <div className="muted">{n.createdAt.slice(0, 16).replace('T', ' ')}</div>}
-                  </td>
-                  <td>
-                    <span className="status" data-status={n.read ? 'VACANT' : 'WARNING'}>
-                      {t(n.read ? 'notifications.statusRead' : 'notifications.statusUnread')}
-                    </span>
-                  </td>
-                  <td>
-                    {!n.read && n.id && (
-                      <button
-                        type="button"
-                        className="secondary"
-                        disabled={markRead.isPending}
-                        onClick={() => markRead.mutate(n.id!)}
-                      >
-                        {t('notifications.markRead')}
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
+      <DataTable
+        ariaLabel={t('notifications.title')}
+        items={items}
+        columns={columns}
+        getKey={(n, idx) => n.id ?? String(idx)}
+        isLoading={listQuery.isLoading}
+        errorMessage={
+          listErr ? t(listErr.key, listErr.seconds ? { seconds: listErr.seconds } : undefined) : undefined
+        }
+        onRetry={() => void listQuery.refetch()}
+        empty={<EmptyState title={t('notifications.empty')} />}
+      />
+    </SurfaceCard>
   )
 }

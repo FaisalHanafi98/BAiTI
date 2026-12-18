@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { EventPhaseChip, formatIso } from './CommunityBadges'
 
 type Schema = components['schemas']
@@ -59,48 +60,41 @@ export function EventsPage() {
       {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
       {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('communityHub.emptyEvents')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('communityHub.title')}</th>
-              <th>{t('communityHub.startDate')}</th>
-              <th>{t('communityHub.endDate')}</th>
-              <th>{t('communityHub.location')}</th>
-              <th>{t('facilities.status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.content?.map((ev) => (
-              <tr key={ev.id}>
-                <td>{ev.title}</td>
-                <td>{formatIso(ev.startDate)}</td>
-                <td>{formatIso(ev.endDate)}</td>
-                <td>{ev.location || '—'}</td>
-                <td>
-                  <EventPhaseChip phase={ev.phase} />
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('communityHub.title')}</th>
+                <th>{t('communityHub.startDate')}</th>
+                <th>{t('communityHub.endDate')}</th>
+                <th>{t('communityHub.location')}</th>
+                <th>{t('facilities.status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      {list.data && (list.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: list.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (list.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
+            </thead>
+            <tbody>
+              {list.data.content?.map((ev) => (
+                <tr key={ev.id}>
+                  <td>{ev.title}</td>
+                  <td>{formatIso(ev.startDate)}</td>
+                  <td>{formatIso(ev.endDate)}</td>
+                  <td>{ev.location || '—'}</td>
+                  <td>
+                    <EventPhaseChip phase={ev.phase} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
+
+      <Pagination
+        page={page}
+        totalPages={list.data?.totalPages ?? 0}
+        isFetching={list.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

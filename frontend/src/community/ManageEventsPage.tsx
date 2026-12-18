@@ -8,6 +8,7 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { useEscapeDismiss } from '../property/Editors'
 import { EventPhaseChip, formatIso, toDatetimeLocal } from './CommunityBadges'
 
@@ -203,69 +204,62 @@ export function ManageEventsPage() {
       {list.isLoading && <p role="status">{t('loading')}</p>}
       {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('communityHub.emptyEvents')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('communityHub.title')}</th>
-              <th>{t('communityHub.startDate')}</th>
-              <th>{t('communityHub.endDate')}</th>
-              <th>{t('facilities.status')}</th>
-              <th>{t('actions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.content?.map((ev) => (
-              <tr key={ev.id}>
-                <td>{ev.title}</td>
-                <td>{formatIso(ev.startDate)}</td>
-                <td>{formatIso(ev.endDate)}</td>
-                <td>
-                  <EventPhaseChip phase={ev.phase} />
-                </td>
-                <td className="row">
-                  <button
-                    type="button"
-                    className="secondary"
-                    onClick={() => {
-                      update.reset()
-                      setEditor({ mode: 'edit', record: ev })
-                    }}
-                  >
-                    {t('facilities.edit')}
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary"
-                    disabled={remove.isPending}
-                    onClick={() => {
-                      if (ev.id) remove.mutate(ev.id)
-                    }}
-                  >
-                    {t('delete')}
-                  </button>
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('communityHub.title')}</th>
+                <th>{t('communityHub.startDate')}</th>
+                <th>{t('communityHub.endDate')}</th>
+                <th>{t('facilities.status')}</th>
+                <th>{t('actions')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      {list.data && (list.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: list.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (list.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
+            </thead>
+            <tbody>
+              {list.data.content?.map((ev) => (
+                <tr key={ev.id}>
+                  <td>{ev.title}</td>
+                  <td>{formatIso(ev.startDate)}</td>
+                  <td>{formatIso(ev.endDate)}</td>
+                  <td>
+                    <EventPhaseChip phase={ev.phase} />
+                  </td>
+                  <td className="row">
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() => {
+                        update.reset()
+                        setEditor({ mode: 'edit', record: ev })
+                      }}
+                    >
+                      {t('edit')}
+                    </button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={remove.isPending}
+                      onClick={() => {
+                        if (ev.id) remove.mutate(ev.id)
+                      }}
+                    >
+                      {t('remove')}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
+
+      <Pagination
+        page={page}
+        totalPages={list.data?.totalPages ?? 0}
+        isFetching={list.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

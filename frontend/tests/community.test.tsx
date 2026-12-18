@@ -124,8 +124,8 @@ it('validates event end date >= start date and splits upcoming vs past events', 
       const scope = new URL(request.url).searchParams.get('scope')
       return HttpResponse.json({
         content: scope === 'PAST' ? [] : items,
-        totalElements: scope === 'PAST' ? 0 : 1,
-        totalPages: 1,
+        totalElements: scope === 'PAST' ? 0 : 25,
+        totalPages: scope === 'PAST' ? 1 : 2,
         page: 0,
         size: 20,
       })
@@ -136,6 +136,9 @@ it('validates event end date >= start date and splits upcoming vs past events', 
   renderRoute('/community/events/manage', 'Manager', ['EVENT_MANAGE', 'EVENT_READ'])
   const user = userEvent.setup()
   await screen.findByText('Community Cleanup')
+  expect(screen.getByText('Page 1 of 2')).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Edit' })).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Delete' })).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Add event' }))
   await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Town Hall')
   await user.type(screen.getByLabelText('Start date and time'), '2099-12-10T14:00')

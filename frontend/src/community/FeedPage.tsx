@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { AudienceBadge, formatIso } from './CommunityBadges'
 
 type Schema = components['schemas']
@@ -123,29 +124,20 @@ export function FeedPage() {
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(item.id!)}
               >
-                {t('delete')}
+                {t('remove')}
               </button>
             )}
           </div>
         </article>
       ))}
 
-      {feed.data && (feed.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: feed.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (feed.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalPages={feed.data?.totalPages ?? 0}
+        isFetching={feed.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

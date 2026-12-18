@@ -1,5 +1,35 @@
 # BAiTI — Current Status
 
+## Frontend overhaul Wave 1 completed — 18 December 2026
+
+Completed Wave 1 (tokens, utilities, primitives, and foundation bug fixes) of the
+BAiTI frontend recalibration on `igumi` (uncommitted local workspace changes;
+awaiting owner review before Wave 2):
+
+- **Design tokens & typography**: added `src/theme/tokens.ts`, Warm Stone
+  (`#F7F7F5`) + Deep Pandan Green (`#1D5B43`) CSS variables and Tailwind `@theme`
+  mapping in `src/styles.css`, self-hosted `@fontsource-variable/plus-jakarta-sans`
+  (`5.3.1`), tabular numerals, and `MotionProvider` (`motion` `15.0.3` with
+  `LazyMotion` `domAnimation` + `MotionConfig reducedMotion="user"`).
+- **Core utilities & UI primitives**: added `src/lib/dates.ts` (`Asia/Kuala_Lumpur`
+  formatting), extended `src/finance/money.ts` (`formatMoney` supporting currency
+  labels and exact `BigInt` formatting without float rounding), and created
+  `src/components/ui/` (`SurfaceCard`, `PageHeader`, `StatusBadge`, `Callout`,
+  `FormField`, `MoneyText`, `MoneyInput`, `Pagination`, `DataTable`, `CardList`,
+  `ConfirmDialog`, `SlideOverDrawer`, `Skeleton`, `EmptyState`, `ErrorBoundary`,
+  `Icons`).
+- **Bug fixes & i18n parity**: repaired `ArrearsPage.tsx` (replaced `.panel` and
+  `Number(...).toFixed(2)` with `SurfaceCard`/`DataTable`/`MoneyText`), repaired
+  `NotificationsPage.tsx` (`.panel`/`.checkbox`/`.muted` drift and `Asia/Kuala_Lumpur`
+  timestamps), added missing `en.json` keys and fixed `pageOf`/`delete`/`facilities.edit`
+  across 8 screens, and wrapped all tables in `.table-wrap`.
+- **Verification**: ESLint (`0` errors/`0` warnings), TypeScript (`tsc --noEmit`),
+  OpenAPI client parity (`0` diff), Vite build (`7.93s`; `210.62 kB` gzip JS,
+  `7.25 kB` gzip CSS), and Vitest (`npm test`: `13` files, `45` tests passed).
+  Chrome E2E suite was not rerun in Wave 1 (live backend/Vite servers offline). See
+  [session record](02_SESSION_HISTORY/2026-12-18_frontend_overhaul_wave1.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-18_frontend_wave1.md).
+
 ## Local dev boot and 8-character password policy — 16 December 2026
 
 Local running setup is documented in the

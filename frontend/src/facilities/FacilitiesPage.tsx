@@ -8,6 +8,7 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { useEscapeDismiss } from '../property/Editors'
 import { FacilityStatusChip } from './FacilityBadges'
 
@@ -294,81 +295,74 @@ export function FacilitiesPage() {
       {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
       {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyFacilities')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t('name')}</th>
-              <th>{t('facilities.location')}</th>
-              <th>{t('facilities.capacity')}</th>
-              <th>{t('facilities.status')}</th>
-              <th>{t('actions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.content?.map((f) => (
-              <tr key={f.id}>
-                <td>{f.name}</td>
-                <td>{f.location || '—'}</td>
-                <td>{f.capacity ?? '—'}</td>
-                <td>
-                  <FacilityStatusChip status={f.status} />
-                </td>
-                <td className="row">
-                  {canBook && f.status === 'AVAILABLE' && f.id && (
-                    <button
-                      type="button"
-                      className="secondary"
-                      onClick={() => navigate(`/facilities/book?facilityId=${f.id}`)}
-                    >
-                      {t('facilities.bookSlot')}
-                    </button>
-                  )}
-                  {canManage && (
-                    <>
-                      <button
-                        type="button"
-                        className="secondary"
-                        onClick={() => {
-                          update.reset()
-                          setEditor({ mode: 'edit', record: f })
-                        }}
-                      >
-                        {t('facilities.edit')}
-                      </button>
-                      <button
-                        type="button"
-                        className="secondary"
-                        onClick={() => {
-                          remove.reset()
-                          setEditor({ mode: 'delete', record: f })
-                        }}
-                      >
-                        {t('facilities.remove')}
-                      </button>
-                    </>
-                  )}
-                </td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('name')}</th>
+                <th>{t('facilities.location')}</th>
+                <th>{t('facilities.capacity')}</th>
+                <th>{t('facilities.status')}</th>
+                <th>{t('actions')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {list.data && (list.data.totalPages ?? 0) > 1 && (
-        <div className="row pager">
-          <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-            {t('previous')}
-          </button>
-          <span>{t('pageOf', { page: page + 1, total: list.data.totalPages })}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={page + 1 >= (list.data.totalPages ?? 1)}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            {t('next')}
-          </button>
+            </thead>
+            <tbody>
+              {list.data.content?.map((f) => (
+                <tr key={f.id}>
+                  <td>{f.name}</td>
+                  <td>{f.location || '—'}</td>
+                  <td>{f.capacity ?? '—'}</td>
+                  <td>
+                    <FacilityStatusChip status={f.status} />
+                  </td>
+                  <td className="row">
+                    {canBook && f.status === 'AVAILABLE' && f.id && (
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => navigate(`/facilities/book?facilityId=${f.id}`)}
+                      >
+                        {t('facilities.bookSlot')}
+                      </button>
+                    )}
+                    {canManage && (
+                      <>
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => {
+                            update.reset()
+                            setEditor({ mode: 'edit', record: f })
+                          }}
+                        >
+                          {t('facilities.edit')}
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => {
+                            remove.reset()
+                            setEditor({ mode: 'delete', record: f })
+                          }}
+                        >
+                          {t('facilities.remove')}
+                        </button>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
+      <Pagination
+        page={page}
+        totalPages={list.data?.totalPages ?? 0}
+        isFetching={list.isFetching}
+        hideWhenSinglePage
+        onPageChange={setPage}
+      />
     </section>
   )
 }

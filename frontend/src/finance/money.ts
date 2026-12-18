@@ -1,15 +1,23 @@
 import { browserSession } from '../auth/browser'
 
-export function formatMoney(value?: string | null): string {
-  if (!value) return 'RM 0.00'
-  const clean = value.trim()
+export const DECIMAL_AMOUNT_PATTERN = /^\d{1,10}(\.\d{1,2})?$/
+
+/**
+ * Formats a decimal amount string (or OpenAPI numeric value) into a grouped
+ * currency string using BigInt whole-number grouping with zero float rounding.
+ */
+export function formatMoney(value?: string | number | null, currencyLabel = 'RM'): string {
+  if (value === null || value === undefined) return `${currencyLabel} 0.00`
+  if (typeof value === 'number' && !Number.isFinite(value)) return `${currencyLabel} 0.00`
+  const clean = String(value).trim()
+  if (!clean) return `${currencyLabel} 0.00`
   const negative = clean.startsWith('-')
   const unsigned = negative ? clean.slice(1) : clean
   const [rawWhole = '0', rawFrac = ''] = unsigned.split('.')
   const wholeDigits = rawWhole.replace(/\D/g, '') || '0'
   const whole = BigInt(wholeDigits).toLocaleString('en-MY')
   const frac = rawFrac.replace(/\D/g, '').padEnd(2, '0').slice(0, 2)
-  return `${negative ? '-' : ''}RM ${whole}.${frac}`
+  return `${negative ? '-' : ''}${currencyLabel} ${whole}.${frac}`
 }
 
 export async function downloadPaymentProof(paymentId: string) {

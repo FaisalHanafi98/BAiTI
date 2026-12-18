@@ -69,6 +69,9 @@ it('shows notification bell unread badge and marks single and all notifications 
   const bell = await screen.findByRole('link', { name: /Notifications/ })
   expect(within(bell).getByText('2')).toBeVisible()
   expect(await screen.findByText('Overdue bill: 10A')).toBeVisible()
+  expect(screen.getByRole('heading', { name: 'Notifications' }).closest('section')).toHaveClass('card')
+  expect(screen.getByText('28 Nov 2026, 8:30 am')).toBeVisible()
+  expect(screen.getByRole('checkbox', { name: 'Unread only' }).closest('label')).toHaveClass('row')
 
   const user = userEvent.setup()
   await user.click(screen.getAllByRole('button', { name: 'Mark read' })[0])
@@ -109,6 +112,7 @@ it('renders arrears report for finance staff and hides it from residents', async
 
   renderRoute('/finance/arrears', 'Manager', ['BILL_READ_ALL', 'NOTIFICATION_READ_OWN'])
   const table = await screen.findByRole('table')
+  expect(screen.getByRole('heading', { name: 'Arrears' }).closest('section')).toHaveClass('card')
   expect(within(table).getByText('10A')).toBeVisible()
   expect(within(table).getByText('MYR 200.00')).toBeVisible()
   expect(within(table).getByText('14 d')).toBeVisible()

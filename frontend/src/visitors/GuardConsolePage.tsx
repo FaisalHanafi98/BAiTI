@@ -7,6 +7,7 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { Pagination } from '../components/ui'
 import { formatIso } from '../community/CommunityBadges'
 import { WalkInForm } from './WalkInForm'
 
@@ -124,60 +125,53 @@ export function GuardConsolePage() {
           {onSite.isError && <p role="alert">{t('errors.unavailable')}</p>}
           {onSite.data && (onSite.data.content?.length ?? 0) === 0 && <p>{t('visitors.emptyOnSite')}</p>}
           {onSite.data && (onSite.data.content?.length ?? 0) > 0 && (
-            <table>
-              <thead>
-                <tr>
-                  <th>{t('visitors.visitorName')}</th>
-                  <th>{t('visitors.host')}</th>
-                  <th>{t('visitors.unit')}</th>
-                  <th>{t('visitors.vehicle')}</th>
-                  <th>{t('visitors.entryTime')}</th>
-                  <th>{t('actions')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {onSite.data.content?.map((v) => (
-                  <tr key={v.id}>
-                    <td>{v.name}</td>
-                    <td>{v.hostName}</td>
-                    <td>{v.unitNo}</td>
-                    <td>{v.vehicleNo || '—'}</td>
-                    <td>{formatIso(v.entryTime)}</td>
-                    <td>
-                      {canCheckOut && v.id ? (
-                        <button
-                          type="button"
-                          className="secondary"
-                          disabled={checkOut.isPending}
-                          onClick={() => checkOut.mutate(v.id!)}
-                        >
-                          {t('visitors.checkOut')}
-                        </button>
-                      ) : (
-                        '—'
-                      )}
-                    </td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t('visitors.visitorName')}</th>
+                    <th>{t('visitors.host')}</th>
+                    <th>{t('visitors.unit')}</th>
+                    <th>{t('visitors.vehicle')}</th>
+                    <th>{t('visitors.entryTime')}</th>
+                    <th>{t('actions')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {onSite.data && (onSite.data.totalPages ?? 0) > 1 && (
-            <div className="row pager">
-              <button type="button" className="secondary" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
-                {t('previous')}
-              </button>
-              <span>{t('pageOf', { page: page + 1, total: onSite.data.totalPages })}</span>
-              <button
-                type="button"
-                className="secondary"
-                disabled={page + 1 >= (onSite.data.totalPages ?? 1)}
-                onClick={() => setPage((p) => p + 1)}
-              >
-                {t('next')}
-              </button>
+                </thead>
+                <tbody>
+                  {onSite.data.content?.map((v) => (
+                    <tr key={v.id}>
+                      <td>{v.name}</td>
+                      <td>{v.hostName}</td>
+                      <td>{v.unitNo}</td>
+                      <td>{v.vehicleNo || '—'}</td>
+                      <td>{formatIso(v.entryTime)}</td>
+                      <td>
+                        {canCheckOut && v.id ? (
+                          <button
+                            type="button"
+                            className="secondary"
+                            disabled={checkOut.isPending}
+                            onClick={() => checkOut.mutate(v.id!)}
+                          >
+                            {t('visitors.checkOut')}
+                          </button>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
+          <Pagination
+            page={page}
+            totalPages={onSite.data?.totalPages ?? 0}
+            isFetching={onSite.isFetching}
+            hideWhenSinglePage
+            onPageChange={setPage}
+          />
         </>
       )}
     </section>
