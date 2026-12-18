@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { m } from 'motion/react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -8,6 +9,8 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { SPRING_GENTLE } from '../components/motion/MotionProvider'
+import { Callout, FormField, PageHeader, SurfaceCard } from '../components/ui'
 
 type Schema = components['schemas']
 const api = browserSession.api
@@ -59,73 +62,73 @@ export function ComposeAnnouncementPage() {
   const detail = describeError(publish.error, 'community')
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('communityHub.composeTitle')}</h1>
-        <button type="button" className="secondary" onClick={() => navigate('/community')}>
-          {t('communityHub.backToFeed')}
-        </button>
-      </div>
+    <m.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING_GENTLE}
+    >
+      <SurfaceCard>
+        <PageHeader
+          title={t('communityHub.composeTitle')}
+          actions={
+            <button type="button" className="secondary" onClick={() => navigate('/community')}>
+              {t('communityHub.backToFeed')}
+            </button>
+          }
+        />
 
-      <form
-        className="editor"
-        noValidate
-        onSubmit={form.handleSubmit((values) => {
-          if (!publish.isPending && !blocked) publish.mutate(values)
-        })}
-      >
-        {publish.error ? (
-          <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-            <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <form
+          className="editor"
+          noValidate
+          onSubmit={form.handleSubmit((values) => {
+            if (!publish.isPending && !blocked) publish.mutate(values)
+          })}
+        >
+          {publish.error ? (
+            <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+              {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+            </Callout>
+          ) : null}
+
+          <FormField
+            id="ann-title"
+            label={t('communityHub.title')}
+            error={form.formState.errors.title ? t('errors.required') : undefined}
+          >
+            {({ inputProps }) => <input {...inputProps} {...form.register('title')} />}
+          </FormField>
+
+          <FormField id="ann-audience" label={t('communityHub.targetAudience')}>
+            {({ inputProps }) => (
+              <select {...inputProps} {...form.register('targetAudience')}>
+                <option value="ALL">{t('communityHub.allResidents')}</option>
+                <option value="OWNERS">{t('communityHub.owners')}</option>
+                <option value="TENANTS">{t('communityHub.tenants')}</option>
+              </select>
+            )}
+          </FormField>
+
+          <FormField
+            id="ann-content"
+            label={t('communityHub.content')}
+            error={form.formState.errors.content ? t('errors.required') : undefined}
+          >
+            {({ inputProps }) => <textarea rows={5} {...inputProps} {...form.register('content')} />}
+          </FormField>
+
+          <FormField id="ann-attachment" label={t('communityHub.attachmentOptional')}>
+            {({ inputProps }) => (
+              <input {...inputProps} ref={fileRef} type="file" accept=".jpg,.jpeg,.png,.pdf" />
+            )}
+          </FormField>
+
+          <div className="row">
+            <button disabled={publish.isPending || blocked}>
+              {t(publish.isPending ? 'saving' : 'communityHub.publish')}
+            </button>
           </div>
-        ) : null}
-
-        <label>
-          {t('communityHub.title')}
-          <input
-            aria-invalid={!!form.formState.errors.title}
-            aria-describedby={form.formState.errors.title ? 'ann-title-err' : undefined}
-            {...form.register('title')}
-          />
-        </label>
-        {form.formState.errors.title && (
-          <span className="error" id="ann-title-err">
-            {t('errors.required')}
-          </span>
-        )}
-
-        <label>
-          {t('communityHub.targetAudience')}
-          <select {...form.register('targetAudience')}>
-            <option value="ALL">{t('communityHub.allResidents')}</option>
-            <option value="OWNERS">{t('communityHub.owners')}</option>
-            <option value="TENANTS">{t('communityHub.tenants')}</option>
-          </select>
-        </label>
-
-        <label>
-          {t('communityHub.content')}
-          <textarea
-            aria-invalid={!!form.formState.errors.content}
-            aria-describedby={form.formState.errors.content ? 'ann-content-err' : undefined}
-            {...form.register('content')}
-          />
-        </label>
-        {form.formState.errors.content && (
-          <span className="error" id="ann-content-err">
-            {t('errors.required')}
-          </span>
-        )}
-
-        <label>
-          {t('communityHub.attachmentOptional')}
-          <input ref={fileRef} type="file" accept=".jpg,.jpeg,.png,.pdf" />
-        </label>
-
-        <div className="row">
-          <button disabled={publish.isPending || blocked}>{t(publish.isPending ? 'saving' : 'communityHub.publish')}</button>
-        </div>
-      </form>
-    </section>
+        </form>
+      </SurfaceCard>
+    </m.div>
   )
 }

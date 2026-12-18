@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { m } from 'motion/react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -8,6 +9,8 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { SPRING_GENTLE, SPRING_SNAPPY } from '../components/motion/MotionProvider'
+import { Callout, FormField, PageHeader, SurfaceCard } from '../components/ui'
 
 type Schema = components['schemas']
 const api = browserSession.api
@@ -27,6 +30,13 @@ export function PreRegisterPage() {
   const navigate = useNavigate()
   const queries = useQueryClient()
   const [issued, setIssued] = useState<Schema['PreRegistrationResponse'] | null>(null)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 2500)
+    return () => window.clearTimeout(timer)
+  }, [copied])
 
   const form = useForm<z.infer<typeof preRegSchema>>({
     resolver: zodResolver(preRegSchema),
@@ -38,74 +48,110 @@ export function PreRegisterPage() {
       (await api.post<Schema['PreRegistrationResponse']>('/api/visitor-pre-registrations', body)).data,
     onSuccess: async (res) => {
       await queries.invalidateQueries({ queryKey: ['visitors'] })
+      setCopied(false)
       setIssued(res)
       form.reset({ visitorName: '', visitDate: todayIsoDate() })
     },
   })
 
+  async function handleCopy(code: string) {
+    try {
+      await navigator.clipboard?.writeText(code)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
   const blocked = isWriteUnconfirmed(create.error)
   const detail = describeError(create.error, 'visitors')
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('visitors.preRegister')}</h1>
-        {browserSession.can('VISITOR_PREREG_READ_OWN') && (
-          <button type="button" className="secondary" onClick={() => navigate('/visitors/my')}>
-            {t('visitors.myVisitors')}
-          </button>
+    <m.div
+      className="bt-page-stack"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING_GENTLE}
+    >
+      <SurfaceCard>
+        <PageHeader
+          title={t('visitors.preRegister')}
+          actions={
+            browserSession.can('VISITOR_PREREG_READ_OWN') ? (
+              <button type="button" className="secondary" onClick={() => navigate('/visitors/my')}>
+                {t('visitors.myVisitors')}
+              </button>
+            ) : undefined
+          }
+        />
+
+        {issued?.approvalCode && (
+          <m.div
+            className="bt-visitor-pass"
+            role="status"
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={SPRING_SNAPPY}
+          >
+            <div className="bt-pass-top">
+              <span className="bt-pass-badge">{t('visitors.passBadge')}</span>
+              {issued.visitDate && <span className="bt-pass-date mono">{issued.visitDate}</span>}
+            </div>
+            <p className="bt-pass-prompt">{t('visitors.codeIssued', { date: issued.visitDate })}</p>
+            <div className="bt-pass-code-row">
+              <strong className="mono bt-pass-code">{issued.approvalCode}</strong>
+              <button
+                type="button"
+                className="bt-pass-copy"
+                onClick={() => void handleCopy(issued.approvalCode!)}
+              >
+                {t(copied ? 'copied' : 'copy')}
+              </button>
+            </div>
+            {issued.visitorName && (
+              <div className="bt-pass-visitor">
+                <span>{t('visitors.passVisitor')}</span>
+                <span>{issued.visitorName}</span>
+              </div>
+            )}
+          </m.div>
         )}
-      </div>
 
-      {issued?.approvalCode && (
-        <div className="callout" data-tone="info" role="status">
-          <p>{t('visitors.codeIssued', { date: issued.visitDate })}</p>
-          <p>
-            <strong>{issued.approvalCode}</strong>
-          </p>
-        </div>
-      )}
+        <form
+          className="editor"
+          noValidate
+          onSubmit={form.handleSubmit((values) => {
+            if (create.isPending || blocked) return
+            setIssued(null)
+            setCopied(false)
+            create.mutate({ visitorName: values.visitorName.trim(), visitDate: values.visitDate })
+          })}
+        >
+          {create.error ? (
+            <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+              {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+            </Callout>
+          ) : null}
 
-      <form
-        className="editor"
-        noValidate
-        onSubmit={form.handleSubmit((values) => {
-          if (create.isPending || blocked) return
-          setIssued(null)
-          create.mutate({ visitorName: values.visitorName.trim(), visitDate: values.visitDate })
-        })}
-      >
-        {create.error ? (
-          <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-            <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+          <FormField
+            id="vis-name"
+            label={t('visitors.visitorName')}
+            error={form.formState.errors.visitorName ? t('errors.required') : undefined}
+          >
+            {({ inputProps }) => <input {...inputProps} {...form.register('visitorName')} />}
+          </FormField>
+
+          <FormField id="vis-date" label={t('visitors.visitDate')}>
+            {({ inputProps }) => <input type="date" {...inputProps} {...form.register('visitDate')} />}
+          </FormField>
+
+          <div className="row">
+            <button disabled={create.isPending || blocked}>
+              {t(create.isPending ? 'saving' : 'visitors.issueCode')}
+            </button>
           </div>
-        ) : null}
-
-        <label>
-          {t('visitors.visitorName')}
-          <input
-            aria-invalid={!!form.formState.errors.visitorName}
-            aria-describedby={form.formState.errors.visitorName ? 'vis-name-err' : undefined}
-            {...form.register('visitorName')}
-          />
-        </label>
-        {form.formState.errors.visitorName && (
-          <span className="error" id="vis-name-err">
-            {t('errors.required')}
-          </span>
-        )}
-
-        <label>
-          {t('visitors.visitDate')}
-          <input type="date" aria-invalid={!!form.formState.errors.visitDate} {...form.register('visitDate')} />
-        </label>
-
-        <div className="row">
-          <button disabled={create.isPending || blocked}>
-            {t(create.isPending ? 'saving' : 'visitors.issueCode')}
-          </button>
-        </div>
-      </form>
-    </section>
+        </form>
+      </SurfaceCard>
+    </m.div>
   )
 }

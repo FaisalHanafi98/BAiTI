@@ -1238,6 +1238,220 @@ th {
   }
 }
 
+.bt-page-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.bt-role-line {
+  margin: 0.25rem 0 1rem;
+  color: var(--text-secondary);
+}
+
+.bt-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bt-kpi-icon {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.bt-kpi-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-quart),
+    background-color var(--duration-fast) var(--ease-out-quart),
+    transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.bt-kpi-link:hover {
+  border-color: var(--accent-primary);
+  background: var(--surface-card);
+  transform: translateY(-1px);
+}
+
+.bt-kpi-highlight {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.bt-activity-section {
+  margin-top: 1.25rem;
+}
+
+.bt-feed-list,
+.bt-events-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.bt-announcement-card,
+.bt-event-card {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.bt-announcement-body,
+.bt-event-desc {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+.bt-announcement-footer {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bt-announcement-footer .trail-meta {
+  margin: 0;
+}
+
+.bt-event-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bt-event-meta dt {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.bt-event-meta dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.bt-visitor-pass {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #244b3c;
+  background: #142b22;
+  color: #f7f7f5;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+}
+
+.bt-pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bt-pass-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(169, 223, 196, 0.16);
+  color: #a9dfc4;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bt-pass-date {
+  font-size: 0.85rem;
+  color: rgba(247, 247, 245, 0.82);
+}
+
+.bt-pass-prompt {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(247, 247, 245, 0.86);
+}
+
+.bt-pass-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(169, 223, 196, 0.24);
+}
+
+.bt-pass-code {
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.bt-pass-copy {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.bt-pass-copy:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.bt-pass-visitor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
+}
+
+.bt-slot-section {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bt-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.bt-slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  border: 1px solid var(--border-control);
+  background: var(--surface-card);
+}
+
+.bt-slot-card[data-selected="true"] {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.bt-slot-time {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
 section + section {
   margin-top: 1rem;
 }
@@ -1256,6 +1470,7 @@ section + section {
   .header nav a:active,
   .bt-nav-link:active,
   .bt-tab-link:active,
+  .bt-kpi-link:hover,
   .editor {
     transform: none !important;
   }

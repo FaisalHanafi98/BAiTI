@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { m } from 'motion/react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -8,6 +9,8 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import { SPRING_GENTLE } from '../components/motion/MotionProvider'
+import { Callout, FormField, PageHeader, Skeleton, SurfaceCard } from '../components/ui'
 import { defaultBookingDate, STANDARD_TIME_SLOTS } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -49,6 +52,7 @@ export function BookFacilityPage() {
 
   const facilityId = form.watch('facilityId')
   const bookingDate = form.watch('bookingDate')
+  const selectedSlot = form.watch('timeSlot')
 
   useEffect(() => {
     const items = facilities.data ?? []
@@ -85,93 +89,139 @@ export function BookFacilityPage() {
   const detail = describeError(submit.error, 'facilities')
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('facilities.bookFacility')}</h1>
-        <button type="button" className="secondary" onClick={() => navigate('/facilities/my-bookings')}>
-          {t('facilities.myBookings')}
-        </button>
-      </div>
+    <m.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING_GENTLE}
+    >
+      <SurfaceCard>
+        <PageHeader
+          title={t('facilities.bookFacility')}
+          actions={
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => navigate('/facilities/my-bookings')}
+            >
+              {t('facilities.myBookings')}
+            </button>
+          }
+        />
 
-      <form
-        className="editor"
-        noValidate
-        onSubmit={form.handleSubmit((values) => {
-          if (submit.isPending || blocked) return
-          submit.mutate({
-            facilityId: values.facilityId,
-            bookingDate: values.bookingDate,
-            timeSlot: values.timeSlot,
-          })
-        })}
-      >
-        {submit.error ? (
-          <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-            <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          </div>
-        ) : null}
+        <form
+          className="editor"
+          noValidate
+          onSubmit={form.handleSubmit((values) => {
+            if (submit.isPending || blocked) return
+            submit.mutate({
+              facilityId: values.facilityId,
+              bookingDate: values.bookingDate,
+              timeSlot: values.timeSlot,
+            })
+          })}
+        >
+          {submit.error ? (
+            <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+              {t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}
+            </Callout>
+          ) : null}
 
-        <label>
-          {t('facilities.facility')}
-          <select
-            aria-invalid={!!form.formState.errors.facilityId}
-            {...form.register('facilityId')}
+          <FormField
+            id="book-facility"
+            label={t('facilities.facility')}
+            error={form.formState.errors.facilityId ? t('errors.required') : undefined}
           >
-            <option value="">{t('facilities.selectFacility')}</option>
-            {(facilities.data ?? []).map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name} ({f.status === 'AVAILABLE' ? t('facilities.available') : f.status === 'MAINTENANCE' ? t('facilities.maintenance') : t('facilities.closed')})
-              </option>
-            ))}
-          </select>
-        </label>
+            {({ inputProps }) => (
+              <select {...inputProps} {...form.register('facilityId')}>
+                <option value="">{t('facilities.selectFacility')}</option>
+                {(facilities.data ?? []).map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.name} (
+                    {f.status === 'AVAILABLE'
+                      ? t('facilities.available')
+                      : f.status === 'MAINTENANCE'
+                        ? t('facilities.maintenance')
+                        : t('facilities.closed')}
+                    )
+                  </option>
+                ))}
+              </select>
+            )}
+          </FormField>
 
-        <label>
-          {t('facilities.bookingDate')}
-          <input
-            type="date"
-            aria-invalid={!!form.formState.errors.bookingDate}
-            {...form.register('bookingDate')}
-          />
-        </label>
+          <FormField
+            id="book-date"
+            label={t('facilities.bookingDate')}
+            error={form.formState.errors.bookingDate ? t('errors.required') : undefined}
+          >
+            {({ inputProps }) => (
+              <input type="date" {...inputProps} {...form.register('bookingDate')} />
+            )}
+          </FormField>
 
-        <label>
-          {t('facilities.timeSlot')}
-          <select aria-invalid={!!form.formState.errors.timeSlot} {...form.register('timeSlot')}>
-            {STANDARD_TIME_SLOTS.map((slot) => {
-              const taken = takenMap.get(slot)
-              return (
-                <option key={slot} value={slot}>
-                  {taken ? `${slot} — ${t('facilities.slotReserved', { status: taken })}` : `${slot} — ${t('facilities.slotOpen')}`}
-                </option>
-              )
-            })}
-          </select>
-        </label>
+          <FormField id="book-slot" label={t('facilities.timeSlot')}>
+            {({ inputProps }) => (
+              <select {...inputProps} {...form.register('timeSlot')}>
+                {STANDARD_TIME_SLOTS.map((slot) => {
+                  const taken = takenMap.get(slot)
+                  return (
+                    <option key={slot} value={slot}>
+                      {taken
+                        ? `${slot} — ${t('facilities.slotReserved', { status: taken })}`
+                        : `${slot} — ${t('facilities.slotOpen')}`}
+                    </option>
+                  )
+                })}
+              </select>
+            )}
+          </FormField>
 
-        {facilityId && bookingDate && (
-          <div>
-            <h2>{t('facilities.daySlots')}</h2>
-            <ul>
-              {STANDARD_TIME_SLOTS.map((slot) => {
-                const taken = takenMap.get(slot)
-                return (
-                  <li key={slot}>
-                    <span>{slot}</span>{' '}
-                    <span className="status" data-status={taken ? 'WARNING' : 'OCCUPIED'}>
-                      {taken ? t('facilities.slotReserved', { status: taken }) : t('facilities.slotOpen')}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
+          {facilityId && bookingDate && (
+            <div className="bt-slot-section">
+              <h2>{t('facilities.daySlots')}</h2>
+              {slots.isLoading ? (
+                <Skeleton lines={2} />
+              ) : (
+                <div className="bt-slot-grid">
+                  {STANDARD_TIME_SLOTS.map((slot) => {
+                    const taken = takenMap.get(slot)
+                    const isSelected = selectedSlot === slot
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        disabled={!!taken}
+                        aria-pressed={isSelected}
+                        data-selected={isSelected}
+                        className="bt-slot-card secondary"
+                        onClick={() =>
+                          form.setValue('timeSlot', slot, { shouldValidate: true, shouldDirty: true })
+                        }
+                      >
+                        <span className="bt-slot-time mono">{slot}</span>
+                        <span
+                          className="status"
+                          data-status={taken ? 'WARNING' : 'OCCUPIED'}
+                        >
+                          {taken
+                            ? t('facilities.slotReserved', { status: taken })
+                            : t('facilities.slotOpen')}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="row">
+            <button disabled={submit.isPending || blocked}>
+              {t(submit.isPending ? 'saving' : 'facilities.submitBooking')}
+            </button>
           </div>
-        )}
-
-        <div className="row">
-          <button disabled={submit.isPending || blocked}>{t(submit.isPending ? 'saving' : 'facilities.submitBooking')}</button>
-        </div>
-      </form>
-    </section>
+        </form>
+      </SurfaceCard>
+    </m.div>
   )
 }

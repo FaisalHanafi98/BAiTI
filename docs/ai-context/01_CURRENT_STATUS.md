@@ -1,5 +1,33 @@
 # BAiTI — Current Status
 
+## Frontend overhaul Wave 3 completed — 18 December 2026
+
+Completed and locally committed Wave 3 (Tier 1 expressive surfaces across Dashboard,
+Community, Visitors, and Facility Booking) on `igumi` (waves 4–5 continuing prior
+to remote push):
+
+- **Dashboard overhaul (`src/dashboard/Dashboard.tsx`)**: added staggered Tier 1
+  KPI card reveals linked directly to permitted target routes, `MoneyText` balance
+  formatting, `Asia/Kuala_Lumpur` activity timestamps, `Skeleton`/`EmptyState` states,
+  and restrained semantic warning emphasis on non-zero resident balances.
+- **Community feed & events (`src/community/FeedPage.tsx`, `EventsPage.tsx`,
+  `ComposeAnnouncementPage.tsx`)**: flattened card-in-card nesting into clean editorial
+  cards with `Asia/Kuala_Lumpur` formatting, `ConfirmDialog` delete verification on
+  announcements, responsive card layout for `EventsPage`, and `FormField` validation.
+- **Visitors pass & history (`src/visitors/PreRegisterPage.tsx`, `MyVisitorsPage.tsx`)**:
+  added the dark forest `#142B22` single-use gate entry pass card (`bt-visitor-pass`) with
+  high-contrast monospace approval code and clipboard copy action, and wired active
+  pagination on both `MyVisitorsPage` tables.
+- **Interactive facility slots (`src/facilities/BookFacilityPage.tsx`)**: added visual
+  clickable slot tiles synchronised two-ways with the `Time slot` combobox and replaced
+  duplicate static slot text.
+- **Verification**: ESLint (`0` errors), `tsc --noEmit` (`0` errors), OpenAPI parity (`0` diff),
+  Vitest (`15` files, `54` tests passed, `0` skips, including `tier1_surfaces.test.tsx`), and
+  Vite production build (`4.64s`; main JS `599.35 kB` / `197.74 kB` gzip). Live Chrome E2E
+  was not run offline. See
+  [session record](02_SESSION_HISTORY/2026-12-18_frontend_overhaul_wave3.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-18_frontend_wave3.md).
+
 ## Frontend overhaul Wave 2 completed — 18 December 2026
 
 Completed and locally committed Wave 2 (three-surface adaptive shell, route code-splitting,

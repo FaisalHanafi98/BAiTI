@@ -1,12 +1,23 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
-import { AudienceBadge, formatIso } from './CommunityBadges'
+import { SPRING_GENTLE, SPRING_SNAPPY } from '../components/motion/MotionProvider'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SurfaceCard,
+} from '../components/ui'
+import { formatDateTime } from '../lib/dates'
+import { AudienceBadge } from './CommunityBadges'
 
 type Schema = components['schemas']
 const api = browserSession.api
@@ -19,6 +30,7 @@ export function FeedPage() {
   const [targetAudience, setTargetAudience] = useState('')
   const [notice, setNotice] = useState('')
   const [downloadError, setDownloadError] = useState('')
+  const [confirmTarget, setConfirmTarget] = useState<Schema['AnnouncementResponse'] | null>(null)
   const canManage = browserSession.can('ANNOUNCEMENT_MANAGE')
 
   const feed = useQuery({
@@ -41,6 +53,7 @@ export function FeedPage() {
       await api.delete(`/api/announcements/${id}`)
     },
     onSuccess: async () => {
+      setConfirmTarget(null)
       await queries.invalidateQueries({ queryKey: ['community'] })
       setNotice(t('communityHub.deletedAnnouncement'))
     },
@@ -62,74 +75,111 @@ export function FeedPage() {
   }
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('communityHub.feed')}</h1>
-        {canManage && (
-          <button type="button" onClick={() => navigate('/community/compose')}>
-            {t('communityHub.compose')}
-          </button>
+    <m.div
+      className="bt-page-stack"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING_GENTLE}
+    >
+      <SurfaceCard>
+        <PageHeader
+          title={t('communityHub.feed')}
+          actions={
+            canManage ? (
+              <button type="button" onClick={() => navigate('/community/compose')}>
+                {t('communityHub.compose')}
+              </button>
+            ) : undefined
+          }
+        />
+
+        {notice && <Callout tone="notice">{notice}</Callout>}
+        {downloadError && (
+          <Callout tone="danger" role="alert">
+            {downloadError}
+          </Callout>
         )}
-      </div>
 
-      {notice && <p role="status">{notice}</p>}
-      {downloadError && <p role="alert">{downloadError}</p>}
+        {canManage && (
+          <div className="row filters">
+            <label>
+              {t('communityHub.targetAudience')}
+              <select
+                value={targetAudience}
+                onChange={(e) => {
+                  setTargetAudience(e.target.value)
+                  setPage(0)
+                }}
+              >
+                <option value="">{t('communityHub.all')}</option>
+                <option value="ALL">{t('communityHub.allResidents')}</option>
+                <option value="OWNERS">{t('communityHub.owners')}</option>
+                <option value="TENANTS">{t('communityHub.tenants')}</option>
+              </select>
+            </label>
+          </div>
+        )}
 
-      {canManage && (
-        <div className="row filters">
-          <label>
-            {t('communityHub.targetAudience')}
-            <select
-              value={targetAudience}
-              onChange={(e) => {
-                setTargetAudience(e.target.value)
-                setPage(0)
-              }}
+        {feed.isLoading && <Skeleton lines={4} />}
+        {feed.isError && (
+          <Callout tone="danger" role="alert">
+            {t('errors.unavailable')}
+          </Callout>
+        )}
+        {feed.data && (feed.data.content?.length ?? 0) === 0 && (
+          <EmptyState title={t('communityHub.emptyFeed')} />
+        )}
+      </SurfaceCard>
+
+      {(feed.data?.content?.length ?? 0) > 0 && (
+        <div className="bt-feed-list">
+          {(feed.data?.content ?? []).map((item, idx) => (
+            <m.article
+              key={item.id}
+              className="card bt-announcement-card"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...SPRING_SNAPPY, delay: idx * 0.04 }}
             >
-              <option value="">{t('communityHub.all')}</option>
-              <option value="ALL">{t('communityHub.allResidents')}</option>
-              <option value="OWNERS">{t('communityHub.owners')}</option>
-              <option value="TENANTS">{t('communityHub.tenants')}</option>
-            </select>
-          </label>
+              <div className="row between">
+                <h2>{item.title}</h2>
+                <AudienceBadge audience={item.targetAudience} />
+              </div>
+              <p className="bt-announcement-body">{item.content}</p>
+              <div className="row between bt-announcement-footer">
+                <p className="trail-meta">
+                  {t('communityHub.postedBy', { name: item.postedByName || 'Staff' })} ·{' '}
+                  {formatDateTime(item.postedAt)}
+                </p>
+                <div className="row">
+                  {item.hasAttachment && item.id && (
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() => void openAttachment(item.id!)}
+                    >
+                      {t('communityHub.downloadAttachment')}
+                    </button>
+                  )}
+                  {canManage && item.id && (
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={remove.isPending}
+                      onClick={() => {
+                        remove.reset()
+                        setConfirmTarget(item)
+                      }}
+                    >
+                      {t('remove')}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </m.article>
+          ))}
         </div>
       )}
-
-      {feed.isLoading && <p role="status">{t('loading')}</p>}
-      {feed.isError && <p role="alert">{t('errors.unavailable')}</p>}
-      {feed.data && (feed.data.content?.length ?? 0) === 0 && <p>{t('communityHub.emptyFeed')}</p>}
-
-      {(feed.data?.content ?? []).map((item) => (
-        <article key={item.id} className="card">
-          <div className="row between">
-            <h2>{item.title}</h2>
-            <AudienceBadge audience={item.targetAudience} />
-          </div>
-          <p>{item.content}</p>
-          <p>
-            <small>
-              {t('communityHub.postedBy', { name: item.postedByName || 'Staff' })} · {formatIso(item.postedAt)}
-            </small>
-          </p>
-          <div className="row">
-            {item.hasAttachment && item.id && (
-              <button type="button" className="secondary" onClick={() => void openAttachment(item.id!)}>
-                {t('communityHub.downloadAttachment')}
-              </button>
-            )}
-            {canManage && item.id && (
-              <button
-                type="button"
-                className="secondary"
-                disabled={remove.isPending}
-                onClick={() => remove.mutate(item.id!)}
-              >
-                {t('remove')}
-              </button>
-            )}
-          </div>
-        </article>
-      ))}
 
       <Pagination
         page={page}
@@ -138,6 +188,25 @@ export function FeedPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+
+      <ConfirmDialog
+        open={confirmTarget !== null}
+        title={t('communityHub.deleteAnnouncementConfirm', { title: confirmTarget?.title ?? '' })}
+        tone="danger"
+        confirmLabel={t('confirm')}
+        pending={remove.isPending}
+        error={
+          remove.error ? (
+            <Callout tone="danger" role="alert">
+              {t(describeError(remove.error, 'community').key)}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => setConfirmTarget(null)}
+        onConfirm={() => {
+          if (confirmTarget?.id && !remove.isPending) remove.mutate(confirmTarget.id)
+        }}
+      />
+    </m.div>
   )
 }

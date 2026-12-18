@@ -1,11 +1,21 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import type { components } from '../api/types.gen'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
-import { EventPhaseChip, formatIso } from './CommunityBadges'
+import { SPRING_GENTLE, SPRING_SNAPPY } from '../components/motion/MotionProvider'
+import {
+  Callout,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SurfaceCard,
+} from '../components/ui'
+import { formatDateTime } from '../lib/dates'
+import { EventPhaseChip } from './CommunityBadges'
 
 type Schema = components['schemas']
 const api = browserSession.api
@@ -29,62 +39,83 @@ export function EventsPage() {
   })
 
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('communityHub.events')}</h1>
-        {canManage && (
-          <button type="button" onClick={() => navigate('/community/events/manage')}>
-            {t('communityHub.manageEvents')}
-          </button>
+    <m.div
+      className="bt-page-stack"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING_GENTLE}
+    >
+      <SurfaceCard>
+        <PageHeader
+          title={t('communityHub.events')}
+          actions={
+            canManage ? (
+              <button type="button" onClick={() => navigate('/community/events/manage')}>
+                {t('communityHub.manageEvents')}
+              </button>
+            ) : undefined
+          }
+        />
+
+        <div className="row filters">
+          <label>
+            {t('communityHub.scope')}
+            <select
+              value={scope}
+              onChange={(e) => {
+                setScope(e.target.value as 'UPCOMING' | 'PAST' | 'ALL')
+                setPage(0)
+              }}
+            >
+              <option value="UPCOMING">{t('communityHub.upcoming')}</option>
+              <option value="PAST">{t('communityHub.past')}</option>
+              <option value="ALL">{t('communityHub.all')}</option>
+            </select>
+          </label>
+        </div>
+
+        {list.isLoading && <Skeleton lines={4} />}
+        {list.isError && (
+          <Callout tone="danger" role="alert">
+            {t('errors.unavailable')}
+          </Callout>
         )}
-      </div>
+        {list.data && (list.data.content?.length ?? 0) === 0 && (
+          <EmptyState title={t('communityHub.emptyEvents')} />
+        )}
+      </SurfaceCard>
 
-      <div className="row filters">
-        <label>
-          {t('communityHub.scope')}
-          <select
-            value={scope}
-            onChange={(e) => {
-              setScope(e.target.value as 'UPCOMING' | 'PAST' | 'ALL')
-              setPage(0)
-            }}
-          >
-            <option value="UPCOMING">{t('communityHub.upcoming')}</option>
-            <option value="PAST">{t('communityHub.past')}</option>
-            <option value="ALL">{t('communityHub.all')}</option>
-          </select>
-        </label>
-      </div>
-
-      {list.isLoading && <p role="status">{t('loading')}</p>}
-      {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
-      {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('communityHub.emptyEvents')}</p>}
-      {list.data && (list.data.content?.length ?? 0) > 0 && (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>{t('communityHub.title')}</th>
-                <th>{t('communityHub.startDate')}</th>
-                <th>{t('communityHub.endDate')}</th>
-                <th>{t('communityHub.location')}</th>
-                <th>{t('facilities.status')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.data.content?.map((ev) => (
-                <tr key={ev.id}>
-                  <td>{ev.title}</td>
-                  <td>{formatIso(ev.startDate)}</td>
-                  <td>{formatIso(ev.endDate)}</td>
-                  <td>{ev.location || '—'}</td>
-                  <td>
-                    <EventPhaseChip phase={ev.phase} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {(list.data?.content?.length ?? 0) > 0 && (
+        <div className="bt-events-grid">
+          {(list.data?.content ?? []).map((ev, idx) => (
+            <m.article
+              key={ev.id}
+              className="card bt-event-card"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...SPRING_SNAPPY, delay: idx * 0.04 }}
+            >
+              <div className="row between">
+                <h2>{ev.title}</h2>
+                <EventPhaseChip phase={ev.phase} />
+              </div>
+              {ev.description && <p className="bt-event-desc">{ev.description}</p>}
+              <dl className="bt-event-meta">
+                <div>
+                  <dt>{t('communityHub.startDate')}</dt>
+                  <dd>{formatDateTime(ev.startDate)}</dd>
+                </div>
+                <div>
+                  <dt>{t('communityHub.endDate')}</dt>
+                  <dd>{formatDateTime(ev.endDate)}</dd>
+                </div>
+                <div>
+                  <dt>{t('communityHub.location')}</dt>
+                  <dd>{ev.location || '—'}</dd>
+                </div>
+              </dl>
+            </m.article>
+          ))}
         </div>
       )}
 
@@ -95,6 +126,6 @@ export function EventsPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+    </m.div>
   )
 }
