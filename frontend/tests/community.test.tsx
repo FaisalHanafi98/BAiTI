@@ -92,12 +92,12 @@ it('validates announcement composer and submits multipart form', async () => {
 
   renderRoute('/community/compose', 'Manager', ['ANNOUNCEMENT_MANAGE', 'ANNOUNCEMENT_READ'])
   const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: 'Publish announcement' }))
+  await user.click(await screen.findByRole('button', { name: 'Publish announcement' }))
   expect(screen.getByRole('textbox', { name: 'Title' })).toHaveAttribute('aria-invalid', 'true')
   await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Owner AGM')
   await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Annual General Meeting in Level 2 Hall')
   await user.selectOptions(screen.getByRole('combobox', { name: 'Target audience' }), 'OWNERS')
-  await user.click(screen.getByRole('button', { name: 'Publish announcement' }))
+  await user.click(await screen.findByRole('button', { name: 'Publish announcement' }))
   expect(await screen.findByText('Owner AGM')).toBeVisible()
   const part = received.mock.calls[0][0].get('announcement') as File
   expect(part.type).toBe('application/json')

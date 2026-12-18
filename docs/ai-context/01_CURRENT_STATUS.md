@@ -1,10 +1,37 @@
 # BAiTI — Current Status
 
+## Frontend overhaul Wave 2 completed — 18 December 2026
+
+Completed and locally committed Wave 2 (three-surface adaptive shell, route code-splitting,
+neutral 404 boundary, and authentication UX upgrade) on `igumi` (waves 3–5 continuing
+prior to remote push):
+
+- **Three-surface adaptive navigation (`src/shell/navigation.ts`, `src/shell/AppShell.tsx`)**:
+  replaced the flat header bar with permission-driven surface classification
+  (`console` desktop grouped sidebar + mobile menu drawer, `resident` top bar + `<=767px`
+  sticky mobile bottom tab bar with `"More"` drawer, and `guard` high-contrast gatehouse
+  kiosk bar with `>=56px` touch targets), skip-to-content link, and tenant/user identity context.
+- **Route code-splitting & neutral boundaries (`src/App.tsx`, `src/shell/NotFoundPage.tsx`)**:
+  split all 27 feature pages via `React.lazy` + `Suspense` skeleton fallback while keeping
+  `Login`, `Password`, and `Dashboard` eager; routed unknown signed-in paths to neutral
+  `NotFoundPage` (`We can't find that page`).
+- **Auth & onboarding UX (`src/auth/Forms.tsx`, `src/components/ui/Icons.tsx`, `src/i18n/en.json`)**:
+  added accessible password visibility toggles (`class="secondary"` to preserve form submit
+  selectors), live five-rule complexity feedback on `Password`, and Tier 1 entrance motion.
+- **Playwright selector alignment**: updated 4 mobile `375x812` specs
+  (`maintenance_flow`, `facilities_flow`, `community_flow`, `visitors_j4`) to open `"More"`
+  for secondary resident modules; updated 3 static-form route tests for `Suspense`.
+- **Verification**: ESLint (`0` errors), `tsc --noEmit` (`0` errors), OpenAPI parity (`0` diff),
+  Vitest (`14` files, `50` tests passed, `0` skips), and Vite production build (`4.39s`; initial
+  JS chunk reduced to `596.77 kB` / `196.69 kB` gzip across 27 lazy chunks). Live Chrome E2E
+  was not run offline. See
+  [session record](02_SESSION_HISTORY/2026-12-18_frontend_overhaul_wave2.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-18_frontend_wave2.md).
+
 ## Frontend overhaul Wave 1 completed — 18 December 2026
 
-Completed Wave 1 (tokens, utilities, primitives, and foundation bug fixes) of the
-BAiTI frontend recalibration on `igumi` (uncommitted local workspace changes;
-awaiting owner review before Wave 2):
+Completed and locally committed Wave 1 (tokens, utilities, primitives, and foundation bug fixes) of the
+BAiTI frontend recalibration on `igumi` (`9a22465`):
 
 - **Design tokens & typography**: added `src/theme/tokens.ts`, Warm Stone
   (`#F7F7F5`) + Deep Pandan Green (`#1D5B43`) CSS variables and Tailwind `@theme`

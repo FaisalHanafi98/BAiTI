@@ -70,6 +70,28 @@
   "goDashboard": "Back to overview",
   "accessDeniedTitle": "Access restricted",
   "accessDeniedHelp": "Your current role does not allow this action. Contact your community administrator if you think this is a mistake.",
+  "nav": {
+    "overview": "Overview",
+    "propertyPeople": "Property & people",
+    "finance": "Finance",
+    "operations": "Operations",
+    "communityGate": "Community & gate",
+    "mobileMenu": "Mobile navigation",
+    "more": "More",
+    "moreFeatures": "More community modules",
+    "signedInAs": "Signed in as",
+    "menu": "Menu"
+  },
+  "passwordRules": {
+    "title": "Password requirements",
+    "minLength": "At least 8 characters",
+    "maxBytes": "At most 72 UTF-8 bytes",
+    "upperLower": "Uppercase and lowercase letters",
+    "digitSymbol": "At least one number and one symbol",
+    "noSpaces": "No spaces",
+    "met": "Met",
+    "unmet": "Not yet met"
+  },
   "checking": "Checking session…",
   "checkSession": "Check session",
   "sessionActive": "Session active.",

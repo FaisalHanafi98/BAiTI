@@ -52,10 +52,10 @@ it('validates pre-registration form and displays single-use approval code once',
 
   renderRoute('/visitors/pre-register', 'Resident', ['VISITOR_PREREG_CREATE_OWN', 'VISITOR_PREREG_READ_OWN'])
   const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: 'Issue approval code' }))
+  await user.click(await screen.findByRole('button', { name: 'Issue approval code' }))
   expect(screen.getByRole('textbox', { name: 'Visitor name' })).toHaveAttribute('aria-invalid', 'true')
   await user.type(screen.getByRole('textbox', { name: 'Visitor name' }), 'Courier Grab')
-  await user.click(screen.getByRole('button', { name: 'Issue approval code' }))
+  await user.click(await screen.findByRole('button', { name: 'Issue approval code' }))
   expect(await screen.findByText('K7M9P2QR')).toBeVisible()
 })
 

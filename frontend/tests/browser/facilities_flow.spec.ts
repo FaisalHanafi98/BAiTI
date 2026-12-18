@@ -124,7 +124,11 @@ test.describe('P14 facilities book -> approve -> conflict-reject round-trip', ()
       await signIn(res2Page, f.slug, res2Email, f.residentPassword)
 
       // Resident 1 books slot 10:00-12:00 on tomorrow's default date
-      await res1Page.getByRole('link', { name: 'Book facility', exact: true }).click()
+      await res1Page.getByRole('button', { name: 'More', exact: true }).click()
+      await res1Page
+        .getByRole('dialog', { name: 'More' })
+        .getByRole('link', { name: 'Book facility', exact: true })
+        .click()
       await res1Page.getByRole('combobox', { name: 'Facility' }).selectOption({ label: `${facilityName} (Available)` })
       await res1Page.getByRole('combobox', { name: 'Time slot' }).selectOption('10:00-12:00')
       await res1Page.getByRole('button', { name: 'Submit booking', exact: true }).click()

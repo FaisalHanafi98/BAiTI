@@ -34,7 +34,11 @@ test.describe('P16 journey J4 visitor pre-registration and guard check-in/out', 
     try {
       const resPage = await resCtx.newPage()
       await signIn(resPage, f.slug, f.residentEmail, f.residentPassword)
-      await resPage.getByRole('link', { name: 'My visitors', exact: true }).click()
+      await resPage.getByRole('button', { name: 'More', exact: true }).click()
+      await resPage
+        .getByRole('dialog', { name: 'More' })
+        .getByRole('link', { name: 'My visitors', exact: true })
+        .click()
       await resPage.getByRole('button', { name: 'Pre-register visitor', exact: true }).click()
       await resPage.getByRole('textbox', { name: 'Visitor name' }).fill(visitorName)
       await resPage.getByRole('button', { name: 'Issue approval code', exact: true }).click()

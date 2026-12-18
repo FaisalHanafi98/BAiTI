@@ -89,7 +89,11 @@ test.describe('P12 maintenance round-trip', () => {
       await expect(residentPage.getByRole('status').filter({ hasText: /password/i })).toBeVisible()
       await signIn(residentPage, f.slug, residentEmail, f.residentPassword)
 
-      await residentPage.getByRole('link', { name: 'My requests', exact: true }).click()
+      await residentPage.getByRole('button', { name: 'More', exact: true }).click()
+      await residentPage
+        .getByRole('dialog', { name: 'More' })
+        .getByRole('link', { name: 'My requests', exact: true })
+        .click()
       await residentPage.getByRole('button', { name: 'Raise request', exact: true }).click()
       await residentPage.getByRole('combobox', { name: 'Priority' }).selectOption('HIGH')
       await residentPage.getByRole('textbox', { name: 'Issue description' }).fill(description)

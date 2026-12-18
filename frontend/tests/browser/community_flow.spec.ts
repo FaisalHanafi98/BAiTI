@@ -56,7 +56,11 @@ test.describe('P15 community targeted announcement visibility', () => {
 
       const ownerPage = await ownerCtx.newPage()
       await signIn(ownerPage, f.slug, f.ownerEmail, f.ownerPassword)
-      await ownerPage.getByRole('link', { name: 'Announcements', exact: true }).click()
+      await ownerPage.getByRole('button', { name: 'More', exact: true }).click()
+      await ownerPage
+        .getByRole('dialog', { name: 'More' })
+        .getByRole('link', { name: 'Announcements', exact: true })
+        .click()
       await expect(ownerPage.getByRole('heading', { name: ownerTitle })).toBeVisible()
       await expect(ownerPage.getByRole('heading', { name: tenantTitle })).toHaveCount(0)
 
