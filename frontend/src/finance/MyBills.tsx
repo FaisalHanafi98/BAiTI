@@ -4,9 +4,18 @@ import { useTranslation } from 'react-i18next'
 import type { components } from '../api/types.gen'
 import { describeError } from '../api/errors'
 import { browserSession } from '../auth/browser'
+import {
+  Callout,
+  EmptyState,
+  MoneyText,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
 import { BillPaymentsPanel } from './Bills'
 import { BillStatusChip } from './BillStatusChip'
-import { formatMoney } from './money'
 
 type Schema = components['schemas']
 const api = browserSession.api
@@ -18,51 +27,78 @@ export function MyBills() {
   const bills = useQuery({
     queryKey: ['finance', 'my-bills', page],
     queryFn: async ({ signal }) =>
-      (await api.get<Schema['FinancePageBillResponse']>('/api/bills/my', { params: { page, size: 20 }, signal })).data,
+      (
+        await api.get<Schema['FinancePageBillResponse']>('/api/bills/my', {
+          params: { page, size: 20 },
+          signal,
+        })
+      ).data,
   })
+
   return (
-    <section className="card">
-      <h1>{t('finance.myBills')}</h1>
-      {selectedBillId && <BillPaymentsPanel billId={selectedBillId} onClose={() => setSelectedBillId(undefined)} />}
-      {bills.isPending && <p role="status">{t('loading')}</p>}
+    <SurfaceCard>
+      <PageHeader title={t('finance.myBills')} />
+
+      {bills.isPending && <Skeleton lines={4} />}
       {bills.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(bills.error, 'finance').key)}</p>
-          <button className="secondary" onClick={() => void bills.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(bills.error, 'finance').key)}</span>
+            <button type="button" className="secondary" onClick={() => void bills.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {bills.data &&
         (bills.data.content?.length ? (
           <div className="table-wrap">
-            <table aria-label={t('finance.myBills')}>
+            <table className="bt-responsive-cards" aria-label={t('finance.myBills')}>
               <thead>
                 <tr>
-                  {(['unitNo', 'finance.billingMonth', 'type', 'finance.amount', 'finance.outstanding', 'people.status', 'actions'] as const).map(
-                    (k) => (
-                      <th scope="col" key={k}>
-                        {t(k)}
-                      </th>
-                    ),
-                  )}
+                  {(
+                    [
+                      'unitNo',
+                      'finance.billingMonth',
+                      'type',
+                      'finance.amount',
+                      'finance.outstanding',
+                      'people.status',
+                      'actions',
+                    ] as const
+                  ).map((k) => (
+                    <th scope="col" key={k}>
+                      {t(k)}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {bills.data.content.map((bill) => (
                   <tr key={bill.id}>
-                    <td>
+                    <td data-label={t('unitNo')}>
                       {bill.blockName} — {bill.unitNo}
                     </td>
-                    <td>{bill.billingMonth?.slice(0, 7)}</td>
-                    <td>{bill.billType}</td>
-                    <td className="money">{formatMoney(bill.amount)}</td>
-                    <td className="money">{formatMoney(bill.outstandingBalance)}</td>
-                    <td>
+                    <td data-label={t('finance.billingMonth')} className="mono">
+                      {bill.billingMonth?.slice(0, 7)}
+                    </td>
+                    <td data-label={t('type')}>{bill.billType}</td>
+                    <td data-label={t('finance.amount')} className="money">
+                      <MoneyText value={bill.amount} />
+                    </td>
+                    <td data-label={t('finance.outstanding')} className="money">
+                      <MoneyText value={bill.outstandingBalance} />
+                    </td>
+                    <td data-label={t('people.status')}>
                       <BillStatusChip status={bill.status} />
                     </td>
-                    <td>
-                      <button className="secondary" onClick={() => setSelectedBillId(bill.id)}>
+                    <td data-label={t('actions')}>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => setSelectedBillId(bill.id)}
+                      >
                         {t('finance.viewPayments')}
                       </button>
                     </td>
@@ -72,21 +108,25 @@ export function MyBills() {
             </table>
           </div>
         ) : (
-          <p>{t('finance.billsEmpty')}</p>
+          <EmptyState title={t('finance.billsEmpty')} />
         ))}
-      <div className="row">
-        <button className="secondary" disabled={page === 0 || bills.isFetching} onClick={() => setPage(page - 1)}>
-          {t('previous')}
-        </button>
-        <span>{t('page', { current: page + 1, total: Math.max(1, bills.data?.totalPages ?? 0) })}</span>
-        <button
-          className="secondary"
-          disabled={bills.isFetching || page + 1 >= (bills.data?.totalPages ?? 0)}
-          onClick={() => setPage(page + 1)}
-        >
-          {t('next')}
-        </button>
-      </div>
-    </section>
+
+      <Pagination
+        page={page}
+        totalPages={bills.data?.totalPages ?? 0}
+        isFetching={bills.isFetching}
+        onPageChange={setPage}
+      />
+
+      <SlideOverDrawer
+        open={!!selectedBillId}
+        title={t('finance.payments')}
+        onClose={() => setSelectedBillId(undefined)}
+      >
+        {selectedBillId && (
+          <BillPaymentsPanel billId={selectedBillId} onClose={() => setSelectedBillId(undefined)} />
+        )}
+      </SlideOverDrawer>
+    </SurfaceCard>
   )
 }

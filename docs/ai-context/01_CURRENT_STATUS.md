@@ -1,5 +1,35 @@
 # BAiTI — Current Status
 
+## Frontend overhaul Wave 4 completed — 18 December 2026
+
+Completed and locally committed Wave 4 (Tier 2 high-velocity staff CRUD workspaces,
+modal drawers, grouped roles, and finance ergonomics) on `igumi` (Wave 5 continuing
+prior to remote push):
+
+- **Dialog stack & instant Tier 2 dismissal (`src/components/ui/Dialog.tsx`)**: added
+  topmost-panel Escape gating (`openPanelStack`) so nested dialogs inside drawers dismiss
+  cleanly without dismissing parent overlays, and removed exit delay on `SlideOverDrawer` /
+  `ConfirmDialog` for crisp CRUD interactions and deterministic focus restoration.
+- **Property, People & Facilities CRUD (`src/property/*`, `src/people/*`,
+  `src/facilities/FacilitiesPage.tsx`)**: migrated Block, Unit, User, Role, Resident,
+  Family Member, and Facility editors into `SlideOverDrawer` (preserving `form.editor`
+  and Guard Slim read-only projections); upgraded all delete/move-out/deactivation gates
+  to focus-trapped `ConfirmDialog` (replacing the untrapped `FacilitiesPage` modal and
+  `Property` inline delete panel); grouped `Roles` permissions by domain module; added
+  instant client search bars to `Users` and `Residents`.
+- **Finance billing & resident bills (`src/finance/{Bills,MyBills,PaymentMethods}.tsx`)**:
+  replaced hardcoded `'2026-11'` / `'2026-11-15'` defaults with `currentBillingMonth()` /
+  `defaultDueDate()`, standardized money inputs/cells on `MoneyInput` / `MoneyText`, moved
+  bill creation, bulk billing, cancellation, payment recording, payment inspection, and
+  payment methods into `SlideOverDrawer` / `ConfirmDialog`, added `Bills` search, and
+  styled `MyBills` as responsive mobile cards below `640px`.
+- **Verification**: ESLint (`0` errors), `tsc --noEmit` (`0` errors), OpenAPI parity (`0` diff),
+  Vitest (`16` files, `59` tests passed, `0` skips, including `tier2_workspaces.test.tsx`), and
+  Vite production build (`4.56s`; main JS `594.66 kB` / `195.84 kB` gzip). Live Chrome E2E
+  was not run offline. See
+  [session record](02_SESSION_HISTORY/2026-12-18_frontend_overhaul_wave4.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-18_frontend_wave4.md).
+
 ## Frontend overhaul Wave 3 completed — 18 December 2026
 
 Completed and locally committed Wave 3 (Tier 1 expressive surfaces across Dashboard,

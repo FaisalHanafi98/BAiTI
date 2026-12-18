@@ -7,7 +7,14 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  Skeleton,
+  SlideOverDrawer,
+} from '../components/ui'
 
 type Schema = components['schemas']
 type FamilyMember = Schema['FamilyMemberResponse']
@@ -44,7 +51,6 @@ function FamilyEditor({
   submit: (body: Schema['FamilyMemberRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({
     resolver: zodResolver(familySchema),
     defaultValues: {
@@ -70,54 +76,51 @@ function FamilyEditor({
         })
       })}
     >
-      <h3>{t(record ? 'people.editFamilyMember' : 'people.newFamilyMember')}</h3>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('name')}
-        <input
-          aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? 'fam-name-err' : undefined}
-          {...form.register('name')}
-        />
-      </label>
-      {form.formState.errors.name && (
-        <span className="error" id="fam-name-err">
-          {t(form.formState.errors.name.message ?? 'errors.required')}
-        </span>
-      )}
-      <label>
-        {t('people.relationship')}
-        <input {...form.register('relationship')} />
-      </label>
-      <label>
-        {t('people.age')}
-        <input
-          type="number"
-          min={0}
-          max={150}
-          aria-invalid={!!form.formState.errors.age}
-          aria-describedby={form.formState.errors.age ? 'fam-age-err' : undefined}
-          {...form.register('age')}
-        />
-      </label>
-      {form.formState.errors.age && (
-        <span className="error" id="fam-age-err">
-          {t(form.formState.errors.age.message ?? 'people.ageInvalid')}
-        </span>
-      )}
-      <label>
-        {t('people.contactNo')}
-        <input {...form.register('contactNo')} />
-      </label>
+
+      <FormField
+        id="fam-name"
+        label={t('name')}
+        error={
+          form.formState.errors.name
+            ? t(form.formState.errors.name.message ?? 'errors.required')
+            : undefined
+        }
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
+
+      <FormField id="fam-relationship" label={t('people.relationship')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('relationship')} />}
+      </FormField>
+
+      <FormField
+        id="fam-age"
+        label={t('people.age')}
+        error={
+          form.formState.errors.age
+            ? t(form.formState.errors.age.message ?? 'people.ageInvalid')
+            : undefined
+        }
+      >
+        {({ inputProps }) => (
+          <input type="number" min={0} max={150} {...inputProps} {...form.register('age')} />
+        )}
+      </FormField>
+
+      <FormField id="fam-contact" label={t('people.contactNo')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('contactNo')} />}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -125,50 +128,6 @@ function FamilyEditor({
         <button disabled={pending || blocked}>{t(pending ? 'saving' : 'save')}</button>
       </div>
     </form>
-  )
-}
-
-function DeleteFamily({
-  member,
-  pending,
-  error,
-  reload,
-  close,
-  confirm,
-}: {
-  member: FamilyMember
-  pending: boolean
-  error: unknown
-  reload: () => Promise<unknown>
-  close: () => void
-  confirm: () => void
-}) {
-  const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
-  const blocked = isWriteUnconfirmed(error)
-  const detail = describeError(error, 'people')
-  return (
-    <section className="editor" aria-label={t('deleteConfirm', { name: member.name })}>
-      <h3>{t('deleteConfirm', { name: member.name })}</h3>
-      {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          {blocked && (
-            <button type="button" className="secondary" onClick={() => void reload()}>
-              {t('refreshView')}
-            </button>
-          )}
-        </div>
-      ) : null}
-      <div className="row">
-        <button type="button" className="secondary" disabled={pending} onClick={close}>
-          {t('cancel')}
-        </button>
-        <button type="button" className="danger" disabled={pending || blocked} onClick={confirm}>
-          {t(pending ? 'saving' : 'remove')}
-        </button>
-      </div>
-    </section>
   )
 }
 
@@ -188,11 +147,14 @@ export function FamilySection({
   const trigger = useRef<HTMLButtonElement | null>(null)
   const [editor, setEditor] = useState<Entry>()
   const [notice, setNotice] = useState('')
+
   const members = useQuery({
     queryKey: ['people', 'family', residentId],
     queryFn: async ({ signal }) =>
-      (await api.get<FamilyMember[]>(`/api/residents/${residentId}/family-members`, { signal })).data,
+      (await api.get<FamilyMember[]>(`/api/residents/${residentId}/family-members`, { signal }))
+        .data,
   })
+
   function edit(next?: Entry, button?: HTMLButtonElement) {
     if (button) trigger.current = button
     action.reset()
@@ -200,6 +162,7 @@ export function FamilySection({
     setNotice('')
     if (!next && trigger.current?.isConnected) trigger.current.focus()
   }
+
   const action = useMutation({
     mutationFn: async (body?: Schema['FamilyMemberRequest']) => {
       if (editor?.mode === 'delete' && editor.record.id) {
@@ -217,10 +180,15 @@ export function FamilySection({
       await queries.invalidateQueries({ queryKey: ['people', 'family', residentId] })
     },
   })
+
   async function reload() {
     await members.refetch({ throwOnError: true })
     action.reset()
   }
+
+  const blocked = isWriteUnconfirmed(action.error)
+  const detail = describeError(action.error, 'people')
+
   return (
     <section>
       <div className="row between">
@@ -228,6 +196,7 @@ export function FamilySection({
         <div className="row">
           {mutable && (
             <button
+              type="button"
               disabled={action.isPending}
               onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
             >
@@ -241,54 +210,34 @@ export function FamilySection({
           )}
         </div>
       </div>
-      {notice && (
-        <p className="callout" data-tone="notice" role="status">
-          {t(notice)}
-        </p>
-      )}
-      {editor?.mode === 'delete' && (
-        <DeleteFamily
-          member={editor.record}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          confirm={() => action.mutate(undefined)}
-        />
-      )}
-      {editor && editor.mode !== 'delete' && (
-        <FamilyEditor
-          key={editor.mode === 'edit' ? editor.record.id : 'new'}
-          record={editor.mode === 'edit' ? editor.record : undefined}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {members.isPending && <p role="status">{t('loading')}</p>}
+
+      {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
+      {members.isPending && <Skeleton lines={3} />}
       {members.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(members.error, 'people').key)}</p>
-          <button className="secondary" onClick={() => void members.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(members.error, 'people').key)}</span>
+            <button type="button" className="secondary" onClick={() => void members.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {members.data &&
         (members.data.length ? (
           <div className="table-wrap">
             <table aria-label={t('people.family')}>
               <thead>
                 <tr>
-                  {(['name', 'people.relationship', 'people.age', 'people.contactNo', 'actions'] as const).map(
-                    (key) => (
-                      <th scope="col" key={key}>
-                        {t(key)}
-                      </th>
-                    ),
-                  )}
+                  {(
+                    ['name', 'people.relationship', 'people.age', 'people.contactNo', 'actions'] as const
+                  ).map((key) => (
+                    <th scope="col" key={key}>
+                      {t(key)}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -296,22 +245,28 @@ export function FamilySection({
                   <tr key={member.id}>
                     <td>{member.name}</td>
                     <td>{member.relationship ?? ''}</td>
-                    <td>{member.age ?? ''}</td>
-                    <td>{member.contactNo ?? ''}</td>
+                    <td className="tabular">{member.age ?? ''}</td>
+                    <td className="mono">{member.contactNo ?? ''}</td>
                     <td>
                       {mutable && (
                         <div className="row">
                           <button
+                            type="button"
                             className="secondary"
                             aria-label={t('editNamed', { name: member.name })}
-                            onClick={(event) => edit({ mode: 'edit', record: member }, event.currentTarget)}
+                            onClick={(event) =>
+                              edit({ mode: 'edit', record: member }, event.currentTarget)
+                            }
                           >
                             {t('edit')}
                           </button>
                           <button
+                            type="button"
                             className="secondary"
                             aria-label={t('deleteNamed', { name: member.name })}
-                            onClick={(event) => edit({ mode: 'delete', record: member }, event.currentTarget)}
+                            onClick={(event) =>
+                              edit({ mode: 'delete', record: member }, event.currentTarget)
+                            }
                           >
                             {t('remove')}
                           </button>
@@ -324,8 +279,52 @@ export function FamilySection({
             </table>
           </div>
         ) : (
-          <p>{t('people.familyEmpty')}</p>
+          <EmptyState title={t('people.familyEmpty')} />
         ))}
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit'}
+        title={t(
+          editor?.mode === 'edit' ? 'people.editFamilyMember' : 'people.newFamilyMember',
+        )}
+        pending={action.isPending}
+        onClose={() => edit()}
+      >
+        {editor && editor.mode !== 'delete' && (
+          <FamilyEditor
+            key={editor.mode === 'edit' ? editor.record.id : 'new'}
+            record={editor.mode === 'edit' ? editor.record : undefined}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(body) => action.mutate(body)}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'delete'}
+        title={t('deleteConfirm', { name: editor?.mode === 'delete' ? editor.record.name : '' })}
+        tone="danger"
+        confirmLabel={t('remove')}
+        pending={action.isPending}
+        confirmDisabled={blocked}
+        error={
+          editor?.mode === 'delete' && action.error ? (
+            <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+              <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+              {blocked && (
+                <button type="button" className="secondary" onClick={() => void reload()}>
+                  {t('refreshView')}
+                </button>
+              )}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => edit()}
+        onConfirm={() => action.mutate(undefined)}
+      />
     </section>
   )
 }

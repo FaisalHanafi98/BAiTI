@@ -146,8 +146,8 @@ it('dismisses open inline editors and delete confirmations on Escape and marks o
 
   const deleteBlockBtn = screen.getByRole('button', { name: 'Delete Persiaran Kenari Utama-Alpha' })
   await user.click(deleteBlockBtn)
-  expect(screen.getByRole('region', { name: 'Delete Persiaran Kenari Utama-Alpha?' })).toBeVisible()
+  expect(screen.getByRole('dialog', { name: 'Delete Persiaran Kenari Utama-Alpha?' })).toBeVisible()
   await user.keyboard('{Escape}')
-  expect(screen.queryByRole('region', { name: 'Delete Persiaran Kenari Utama-Alpha?' })).toBeNull()
+  expect(screen.queryByRole('dialog', { name: 'Delete Persiaran Kenari Utama-Alpha?' })).toBeNull()
   expect(deleteBlockBtn).toHaveFocus()
 })

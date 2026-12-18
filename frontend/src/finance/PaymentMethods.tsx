@@ -7,7 +7,16 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
 
 type Schema = components['schemas']
 type PaymentMethod = Schema['PaymentMethodResponse']
@@ -36,7 +45,6 @@ function MethodEditor({
   submit: (body: Schema['PaymentMethodRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({
     resolver: zodResolver(methodSchema),
     defaultValues: {
@@ -61,38 +69,34 @@ function MethodEditor({
         }
       })}
     >
-      <h2>{t(record ? 'finance.editMethod' : 'finance.newMethod')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('name')}
-        <input
-          aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? 'pm-name-err' : undefined}
-          {...form.register('name')}
-        />
-      </label>
-      {form.formState.errors.name && (
-        <span className="error" id="pm-name-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('description')}
-        <input {...form.register('description')} />
-      </label>
-      <label className="row">
+
+      <FormField
+        id="pm-name"
+        label={t('name')}
+        error={form.formState.errors.name ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
+
+      <FormField id="pm-description" label={t('description')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('description')} />}
+      </FormField>
+
+      <label className="checkbox">
         <input type="checkbox" {...form.register('active')} />
         <span>{t('people.active')}</span>
       </label>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -103,56 +107,13 @@ function MethodEditor({
   )
 }
 
-function DeleteMethod({
-  record,
-  pending,
-  error,
-  reload,
-  close,
-  confirm,
-}: {
-  record: PaymentMethod
-  pending: boolean
-  error: unknown
-  reload: () => Promise<unknown>
-  close: () => void
-  confirm: () => void
-}) {
-  const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
-  const blocked = isWriteUnconfirmed(error)
-  const detail = describeError(error, 'finance')
-  return (
-    <section className="editor" aria-label={t('deleteConfirm', { name: record.name })}>
-      <h3>{t('deleteConfirm', { name: record.name })}</h3>
-      {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          {blocked && (
-            <button type="button" className="secondary" onClick={() => void reload()}>
-              {t('refreshView')}
-            </button>
-          )}
-        </div>
-      ) : null}
-      <div className="row">
-        <button type="button" className="secondary" disabled={pending} onClick={close}>
-          {t('cancel')}
-        </button>
-        <button type="button" className="danger" disabled={pending || blocked} onClick={confirm}>
-          {t(pending ? 'saving' : 'remove')}
-        </button>
-      </div>
-    </section>
-  )
-}
-
 export function PaymentMethods() {
   const { t } = useTranslation()
   const queries = useQueryClient()
   const trigger = useRef<HTMLButtonElement | null>(null)
   const [editor, setEditor] = useState<Editor>()
   const [notice, setNotice] = useState('')
+
   const methods = useQuery({
     queryKey: ['finance', 'payment-methods', 'all'],
     queryFn: async ({ signal }) =>
@@ -163,6 +124,7 @@ export function PaymentMethods() {
         })
       ).data,
   })
+
   function edit(next?: Editor, button?: HTMLButtonElement) {
     if (button) trigger.current = button
     action.reset()
@@ -170,6 +132,7 @@ export function PaymentMethods() {
     setNotice('')
     if (!next && trigger.current?.isConnected) trigger.current.focus()
   }
+
   const action = useMutation({
     mutationFn: async (body?: Schema['PaymentMethodRequest']) => {
       if (editor?.mode === 'delete' && editor.record.id) {
@@ -187,56 +150,44 @@ export function PaymentMethods() {
       await queries.invalidateQueries({ queryKey: ['finance'] })
     },
   })
+
   async function reload() {
     await methods.refetch({ throwOnError: true })
     action.reset()
   }
+
+  const deleteBlocked = isWriteUnconfirmed(action.error)
+  const deleteDetail = describeError(action.error, 'finance')
+
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('finance.paymentMethods')}</h1>
-        <button
-          disabled={action.isPending}
-          onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
-        >
-          {t('finance.newMethod')}
-        </button>
-      </div>
-      {notice && (
-        <p className="callout" data-tone="notice" role="status">
-          {t(notice)}
-        </p>
-      )}
-      {editor?.mode === 'delete' && (
-        <DeleteMethod
-          record={editor.record}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          confirm={() => action.mutate(undefined)}
-        />
-      )}
-      {editor && editor.mode !== 'delete' && (
-        <MethodEditor
-          key={editor.mode === 'edit' ? editor.record.id : 'new'}
-          record={editor.mode === 'edit' ? editor.record : undefined}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {methods.isPending && <p role="status">{t('loading')}</p>}
-      {methods.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(methods.error, 'finance').key)}</p>
-          <button className="secondary" onClick={() => void methods.refetch()}>
-            {t('retry')}
+    <SurfaceCard>
+      <PageHeader
+        title={t('finance.paymentMethods')}
+        actions={
+          <button
+            type="button"
+            disabled={action.isPending}
+            onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
+          >
+            {t('finance.newMethod')}
           </button>
-        </div>
+        }
+      />
+
+      {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
+      {methods.isPending && <Skeleton lines={3} />}
+      {methods.isError && (
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(methods.error, 'finance').key)}</span>
+            <button type="button" className="secondary" onClick={() => void methods.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {methods.data &&
         (methods.data.length ? (
           <div className="table-wrap">
@@ -266,6 +217,7 @@ export function PaymentMethods() {
                     <td>
                       <div className="row">
                         <button
+                          type="button"
                           className="secondary"
                           aria-label={t('editNamed', { name: method.name })}
                           onClick={(event) =>
@@ -275,6 +227,7 @@ export function PaymentMethods() {
                           {t('edit')}
                         </button>
                         <button
+                          type="button"
                           className="secondary"
                           aria-label={t('deleteNamed', { name: method.name })}
                           onClick={(event) =>
@@ -291,8 +244,50 @@ export function PaymentMethods() {
             </table>
           </div>
         ) : (
-          <p>{t('finance.methodsEmpty')}</p>
+          <EmptyState title={t('finance.methodsEmpty')} />
         ))}
-    </section>
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit'}
+        title={t(editor?.mode === 'edit' ? 'finance.editMethod' : 'finance.newMethod')}
+        pending={action.isPending}
+        onClose={() => edit()}
+      >
+        {editor && editor.mode !== 'delete' && (
+          <MethodEditor
+            key={editor.mode === 'edit' ? editor.record.id : 'new'}
+            record={editor.mode === 'edit' ? editor.record : undefined}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(body) => action.mutate(body)}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'delete'}
+        title={t('deleteConfirm', { name: editor?.mode === 'delete' ? editor.record.name : '' })}
+        tone="danger"
+        confirmLabel={t('remove')}
+        pending={action.isPending}
+        confirmDisabled={deleteBlocked}
+        error={
+          editor?.mode === 'delete' && action.error ? (
+            <Callout tone={deleteBlocked ? 'warning' : 'danger'} role="alert">
+              <p>{t(deleteBlocked ? 'errors.writeUnconfirmed' : deleteDetail.key, deleteDetail)}</p>
+              {deleteBlocked && (
+                <button type="button" className="secondary" onClick={() => void reload()}>
+                  {t('refreshView')}
+                </button>
+              )}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => edit()}
+        onConfirm={() => action.mutate(undefined)}
+      />
+    </SurfaceCard>
   )
 }

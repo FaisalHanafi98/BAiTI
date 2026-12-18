@@ -125,6 +125,8 @@
   "unitNeedsBlock": "Add a block before creating a unit.",
   "people": {
     "users": "Users",
+    "searchUsers": "Search users",
+    "searchResidents": "Search residents",
     "newUser": "Add user",
     "create": "Create account",
     "selectRole": "Choose a role",
@@ -205,6 +207,7 @@
   },
   "finance": {
     "bills": "Bills",
+    "searchBills": "Search bills",
     "myBills": "My bills",
     "paymentMethods": "Payment methods",
     "newMethod": "Add payment method",

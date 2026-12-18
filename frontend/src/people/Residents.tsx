@@ -7,7 +7,17 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession, useSession } from '../auth/browser'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
 import { FamilySection } from './FamilyMembers'
 
 type Schema = components['schemas']
@@ -25,7 +35,12 @@ const residentSchema = z.object({
   userId: z.string().optional(),
   name: z.string().refine((value) => value.trim().length > 0, 'errors.required'),
   phone: z.string().optional(),
-  email: z.string().refine((value) => !value.trim() || z.string().email().safeParse(value).success, 'errors.email'),
+  email: z
+    .string()
+    .refine(
+      (value) => !value.trim() || z.string().email().safeParse(value).success,
+      'errors.email',
+    ),
   residentType: z.enum(['OWNER', 'TENANT']),
 })
 
@@ -87,7 +102,6 @@ function ResidentEditor({
   submit: (body: Schema['CreateResidentRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({
     resolver: zodResolver(residentSchema),
     defaultValues: {
@@ -117,90 +131,80 @@ function ResidentEditor({
         })
       })}
     >
-      <h2>{t(record ? 'people.editResident' : 'people.newResident')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('people.unitLabel')}
-        <select
-          aria-invalid={!!form.formState.errors.unitId}
-          aria-describedby={form.formState.errors.unitId ? 'res-unit-err' : undefined}
-          {...form.register('unitId')}
-        >
-          <option value="">{t('people.selectUnit')}</option>
-          {units.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.blockName} — {u.unitNo}
-            </option>
-          ))}
-        </select>
-      </label>
-      {form.formState.errors.unitId && (
-        <span className="error" id="res-unit-err">
-          {t('errors.required')}
-        </span>
-      )}
-      {users.length > 0 && (
-        <label>
-          {t('people.portalAccount')}
-          <select {...form.register('userId')}>
-            <option value="">{t('people.noPortalAccount')}</option>
-            {users
-              .filter((u) => u.status === 'ACTIVE' || u.id === record?.userId)
-              .map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name} ({u.email})
-                </option>
-              ))}
+
+      <FormField
+        id="res-unit"
+        label={t('people.unitLabel')}
+        error={form.formState.errors.unitId ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('unitId')}>
+            <option value="">{t('people.selectUnit')}</option>
+            {units.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.blockName} — {u.unitNo}
+              </option>
+            ))}
           </select>
-        </label>
+        )}
+      </FormField>
+
+      {users.length > 0 && (
+        <FormField id="res-user" label={t('people.portalAccount')}>
+          {({ inputProps }) => (
+            <select {...inputProps} {...form.register('userId')}>
+              <option value="">{t('people.noPortalAccount')}</option>
+              {users
+                .filter((u) => u.status === 'ACTIVE' || u.id === record?.userId)
+                .map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name} ({u.email})
+                  </option>
+                ))}
+            </select>
+          )}
+        </FormField>
       )}
-      <label>
-        {t('name')}
-        <input
-          aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? 'res-name-err' : undefined}
-          {...form.register('name')}
-        />
-      </label>
-      {form.formState.errors.name && (
-        <span className="error" id="res-name-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('people.phone')}
-        <input {...form.register('phone')} />
-      </label>
-      <label>
-        {t('email')}
-        <input
-          type="email"
-          aria-invalid={!!form.formState.errors.email}
-          aria-describedby={form.formState.errors.email ? 'res-email-err' : undefined}
-          {...form.register('email')}
-        />
-      </label>
-      {form.formState.errors.email && (
-        <span className="error" id="res-email-err">
-          {t('errors.email')}
-        </span>
-      )}
-      <label>
-        {t('people.residentType')}
-        <select {...form.register('residentType')}>
-          <option value="OWNER">{t('people.owner')}</option>
-          <option value="TENANT">{t('people.tenant')}</option>
-        </select>
-      </label>
+
+      <FormField
+        id="res-name"
+        label={t('name')}
+        error={form.formState.errors.name ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
+
+      <FormField id="res-phone" label={t('people.phone')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('phone')} />}
+      </FormField>
+
+      <FormField
+        id="res-email"
+        label={t('email')}
+        error={form.formState.errors.email ? t('errors.email') : undefined}
+      >
+        {({ inputProps }) => <input type="email" {...inputProps} {...form.register('email')} />}
+      </FormField>
+
+      <FormField id="res-type" label={t('people.residentType')}>
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('residentType')}>
+            <option value="OWNER">{t('people.owner')}</option>
+            <option value="TENANT">{t('people.tenant')}</option>
+          </select>
+        )}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -208,51 +212,6 @@ function ResidentEditor({
         <button disabled={pending || blocked}>{t(pending ? 'saving' : 'save')}</button>
       </div>
     </form>
-  )
-}
-
-function MoveOutPanel({
-  resident,
-  pending,
-  error,
-  reload,
-  close,
-  confirm,
-}: {
-  resident: Resident
-  pending: boolean
-  error: unknown
-  reload: () => Promise<unknown>
-  close: () => void
-  confirm: () => void
-}) {
-  const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
-  const blocked = isWriteUnconfirmed(error)
-  const detail = describeError(error, 'people')
-  return (
-    <section className="editor" aria-label={t('people.moveOutFor', { name: resident.name })}>
-      <h2>{t('people.moveOutFor', { name: resident.name })}</h2>
-      <p>{t('people.moveOutHelp')}</p>
-      {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-          {blocked && (
-            <button type="button" className="secondary" onClick={() => void reload()}>
-              {t('refreshView')}
-            </button>
-          )}
-        </div>
-      ) : null}
-      <div className="row">
-        <button type="button" className="secondary" disabled={pending} onClick={close}>
-          {t('cancel')}
-        </button>
-        <button type="button" className="danger" disabled={pending || blocked} onClick={confirm}>
-          {t(pending ? 'saving' : 'people.confirmMoveOut')}
-        </button>
-      </div>
-    </section>
   )
 }
 
@@ -264,6 +223,7 @@ export function Residents() {
   const [page, setPage] = useState(0)
   const [unitId, setUnitId] = useState('')
   const [status, setStatus] = useState('')
+  const [search, setSearch] = useState('')
   const [editor, setEditor] = useState<Editor>()
   const [notice, setNotice] = useState('')
   const guard = session.kind === 'signed-in' && session.user.role === 'Guard'
@@ -328,26 +288,53 @@ export function Residents() {
     action.reset()
   }
 
+  const blocked = isWriteUnconfirmed(action.error)
+  const detail = describeError(action.error, 'people')
+  const rawList = residents.data?.content ?? []
+  const term = search.trim().toLowerCase()
+  const filteredResidents =
+    !guard && term
+      ? rawList.filter((item) => {
+          const full = fullResident(item)
+          const name = (item.name ?? '').toLowerCase()
+          const unitNo = (item.unitNo ?? '').toLowerCase()
+          const blockName = full ? (item.blockName ?? '').toLowerCase() : ''
+          return name.includes(term) || unitNo.includes(term) || blockName.includes(term)
+        })
+      : rawList
+
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('people.residents')}</h1>
-        {canManage && !guard && (
-          <button
-            disabled={action.isPending}
-            onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
-          >
-            {t('people.newResident')}
-          </button>
-        )}
-      </div>
-      {notice && (
-        <p className="callout" data-tone="notice" role="status">
-          {t(notice)}
-        </p>
-      )}
+    <SurfaceCard>
+      <PageHeader
+        title={t('people.residents')}
+        actions={
+          canManage && !guard ? (
+            <button
+              type="button"
+              disabled={action.isPending}
+              onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
+            >
+              {t('people.newResident')}
+            </button>
+          ) : undefined
+        }
+      />
+
+      {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
       {!guard && (
         <div className="row filters">
+          <FormField id="res-search" label={t('people.searchResidents')}>
+            {({ inputProps }) => (
+              <input
+                {...inputProps}
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            )}
+          </FormField>
+
           {canReadUnits && (
             <label>
               {t('people.filterUnit')}
@@ -367,6 +354,7 @@ export function Residents() {
               </select>
             </label>
           )}
+
           <label>
             {t('people.filterStatus')}
             <select
@@ -383,50 +371,25 @@ export function Residents() {
           </label>
         </div>
       )}
-      {(editor?.mode === 'create' || editor?.mode === 'edit') && (
-        <ResidentEditor
-          key={editor.mode === 'edit' ? editor.record.id : 'new'}
-          record={editor.mode === 'edit' ? editor.record : undefined}
-          units={units.data ?? []}
-          users={users.data ?? []}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {editor?.mode === 'move-out' && (
-        <MoveOutPanel
-          resident={editor.record}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          confirm={() => action.mutate(undefined)}
-        />
-      )}
-      {editor?.mode === 'family' && editor.record.id && (
-        <div className="editor">
-          <FamilySection
-            residentId={editor.record.id}
-            title={t('people.familyFor', { name: editor.record.name })}
-            mutable={canManage && editor.record.status === 'ACTIVE'}
-            onClose={() => edit()}
-          />
-        </div>
-      )}
-      {residents.isPending && <p role="status">{t('people.residentsLoading')}</p>}
+
+      {residents.isPending && <Skeleton lines={4} />}
       {residents.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(residents.error, 'people').key)}</p>
-          <button className="secondary" onClick={() => void residents.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(residents.error, 'people').key)}</span>
+            <button type="button" className="secondary" onClick={() => void residents.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {residents.data &&
-        (residents.data.content?.length ? (
+        (rawList.length === 0 ? (
+          <EmptyState title={t('people.residentsEmpty')} />
+        ) : filteredResidents.length === 0 ? (
+          <EmptyState title={t('noData')} />
+        ) : (
           <div className="table-wrap">
             <table aria-label={t('people.residents')}>
               <thead>
@@ -442,16 +405,14 @@ export function Residents() {
                 </tr>
               </thead>
               <tbody>
-                {residents.data.content.map((item, idx) =>
+                {filteredResidents.map((item, idx) =>
                   fullResident(item) ? (
                     <tr key={item.id}>
                       <td>{item.name}</td>
                       <td>
                         {item.blockName} — {item.unitNo}
                       </td>
-                      <td>
-                        {t(item.residentType === 'OWNER' ? 'people.owner' : 'people.tenant')}
-                      </td>
+                      <td>{t(item.residentType === 'OWNER' ? 'people.owner' : 'people.tenant')}</td>
                       <td>
                         <span
                           className="status"
@@ -463,6 +424,7 @@ export function Residents() {
                       <td>
                         <div className="row">
                           <button
+                            type="button"
                             className="secondary"
                             onClick={(event) =>
                               edit({ mode: 'family', record: item }, event.currentTarget)
@@ -473,6 +435,7 @@ export function Residents() {
                           {canManage && item.status === 'ACTIVE' && (
                             <>
                               <button
+                                type="button"
                                 className="secondary"
                                 aria-label={t('editNamed', { name: item.name })}
                                 onClick={(event) =>
@@ -482,6 +445,7 @@ export function Residents() {
                                 {t('edit')}
                               </button>
                               <button
+                                type="button"
                                 className="secondary"
                                 aria-label={t('people.moveOutFor', { name: item.name })}
                                 onClick={(event) =>
@@ -505,32 +469,73 @@ export function Residents() {
               </tbody>
             </table>
           </div>
-        ) : (
-          <p>{t('people.residentsEmpty')}</p>
         ))}
-      <div className="row">
-        <button
-          className="secondary"
-          disabled={page === 0 || residents.isFetching || action.isPending}
-          onClick={() => setPage(page - 1)}
-        >
-          {t('previous')}
-        </button>
-        <span>
-          {t('page', { current: page + 1, total: Math.max(1, residents.data?.totalPages ?? 0) })}
-        </span>
-        <button
-          className="secondary"
-          disabled={
-            residents.isFetching ||
-            action.isPending ||
-            page + 1 >= (residents.data?.totalPages ?? 0)
-          }
-          onClick={() => setPage(page + 1)}
-        >
-          {t('next')}
-        </button>
-      </div>
-    </section>
+
+      <Pagination
+        page={page}
+        totalPages={residents.data?.totalPages ?? 0}
+        isFetching={residents.isFetching || action.isPending}
+        onPageChange={setPage}
+      />
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit' || editor?.mode === 'family'}
+        title={
+          editor?.mode === 'family'
+            ? t('people.familyFor', { name: editor.record.name })
+            : t(editor?.mode === 'edit' ? 'people.editResident' : 'people.newResident')
+        }
+        pending={action.isPending}
+        onClose={() => edit()}
+      >
+        {(editor?.mode === 'create' || editor?.mode === 'edit') && (
+          <ResidentEditor
+            key={editor.mode === 'edit' ? editor.record.id : 'new'}
+            record={editor.mode === 'edit' ? editor.record : undefined}
+            units={units.data ?? []}
+            users={users.data ?? []}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(body) => action.mutate(body)}
+          />
+        )}
+        {editor?.mode === 'family' && editor.record.id && (
+          <FamilySection
+            residentId={editor.record.id}
+            mutable={canManage && editor.record.status === 'ACTIVE'}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'move-out'}
+        title={
+          editor?.mode === 'move-out'
+            ? t('people.moveOutFor', { name: editor.record.name })
+            : ''
+        }
+        description={t('people.moveOutHelp')}
+        tone="danger"
+        confirmLabel={t('people.confirmMoveOut')}
+        pending={action.isPending}
+        confirmDisabled={blocked}
+        error={
+          editor?.mode === 'move-out' && action.error ? (
+            <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+              <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+              {blocked && (
+                <button type="button" className="secondary" onClick={() => void reload()}>
+                  {t('refreshView')}
+                </button>
+              )}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => edit()}
+        onConfirm={() => action.mutate(undefined)}
+      />
+    </SurfaceCard>
   )
 }

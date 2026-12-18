@@ -7,9 +7,21 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  EmptyState,
+  FormField,
+  MoneyInput,
+  MoneyText,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
+import { currentBillingMonth, defaultDueDate, formatDateTime } from '../lib/dates'
 import { BillStatusChip } from './BillStatusChip'
-import { downloadPaymentProof, formatMoney } from './money'
+import { downloadPaymentProof } from './money'
 
 type Schema = components['schemas']
 type Bill = Schema['BillResponse']
@@ -31,7 +43,9 @@ function createBillSchema(bulk: boolean) {
       month: z.string().min(7, 'errors.required'),
       billType: z.string().optional(),
       description: z.string().optional(),
-      amount: z.string().refine((v) => amountRegex.test(v.trim()) && Number(v) > 0, 'finance.amountInvalid'),
+      amount: z
+        .string()
+        .refine((v) => amountRegex.test(v.trim()) && Number(v) > 0, 'finance.amountInvalid'),
       dueDate: z.string().min(10, 'errors.required'),
     })
     .superRefine((data, ctx) => {
@@ -48,7 +62,9 @@ const cancelSchema = z.object({
 const paySchema = z.object({
   residentId: z.string().min(1, 'errors.required'),
   paymentMethodId: z.string().min(1, 'errors.required'),
-  amountPaid: z.string().refine((v) => amountRegex.test(v.trim()) && Number(v) > 0, 'finance.amountInvalid'),
+  amountPaid: z
+    .string()
+    .refine((v) => amountRegex.test(v.trim()) && Number(v) > 0, 'finance.amountInvalid'),
   receiptNo: z.string().optional(),
 })
 
@@ -57,7 +73,10 @@ async function fetchAllUnits(signal: AbortSignal) {
   let page = 0
   let total = 1
   while (page < total) {
-    const { data } = await api.get<Schema['PropertyPageUnitView']>('/api/units', { params: { page, size: 100 }, signal })
+    const { data } = await api.get<Schema['PropertyPageUnitView']>('/api/units', {
+      params: { page, size: 100 },
+      signal,
+    })
     for (const item of data.content ?? []) {
       if ('id' in item && item.id) out.push(item)
     }
@@ -72,7 +91,10 @@ async function fetchAllResidents(signal: AbortSignal) {
   let page = 0
   let total = 1
   while (page < total) {
-    const { data } = await api.get<Schema['PeoplePageResidentView']>('/api/residents', { params: { page, size: 100 }, signal })
+    const { data } = await api.get<Schema['PeoplePageResidentView']>('/api/residents', {
+      params: { page, size: 100 },
+      signal,
+    })
     for (const item of data.content ?? []) {
       if ('id' in item && item.id) out.push(item)
     }
@@ -100,16 +122,15 @@ function BillForm({
   submit: (body: Schema['CreateBillRequest'] | Schema['BulkBillRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({
     resolver: zodResolver(createBillSchema(bulk)),
     defaultValues: {
       unitId: '',
-      month: '2026-11',
+      month: currentBillingMonth(),
       billType: 'MAINTENANCE_FEE',
       description: '',
       amount: '',
-      dueDate: '2026-11-15',
+      dueDate: defaultDueDate(),
     },
   })
   const blocked = isWriteUnconfirmed(error)
@@ -131,26 +152,25 @@ function BillForm({
         submit(bulk ? common : { unitId: values.unitId ?? '', ...common })
       })}
     >
-      <h2>{t(bulk ? 'finance.bulkIssue' : 'finance.newBill')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
+
       {!bulk && (
-        <>
-          <label>
-            {t('people.unitLabel')}
-            <select
-              aria-invalid={!!form.formState.errors.unitId}
-              aria-describedby={form.formState.errors.unitId ? 'bill-unit-err' : undefined}
-              {...form.register('unitId')}
-            >
+        <FormField
+          id="bill-unit"
+          label={t('people.unitLabel')}
+          error={form.formState.errors.unitId ? t('errors.required') : undefined}
+        >
+          {({ inputProps }) => (
+            <select {...inputProps} {...form.register('unitId')}>
               <option value="">{t('people.selectUnit')}</option>
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -158,43 +178,34 @@ function BillForm({
                 </option>
               ))}
             </select>
-          </label>
-          {form.formState.errors.unitId && (
-            <span className="error" id="bill-unit-err">
-              {t('errors.required')}
-            </span>
           )}
-        </>
+        </FormField>
       )}
-      <label>
-        {t('finance.billingMonth')}
-        <input type="month" {...form.register('month')} />
-      </label>
-      <label>
-        {t('type')}
-        <input {...form.register('billType')} />
-      </label>
-      <label>
-        {t('finance.amount')}
-        <input
-          aria-invalid={!!form.formState.errors.amount}
-          aria-describedby={form.formState.errors.amount ? 'bill-amt-err' : undefined}
-          {...form.register('amount')}
-        />
-      </label>
-      {form.formState.errors.amount && (
-        <span className="error" id="bill-amt-err">
-          {t('finance.amountInvalid')}
-        </span>
-      )}
-      <label>
-        {t('finance.dueDate')}
-        <input type="date" {...form.register('dueDate')} />
-      </label>
-      <label>
-        {t('description')}
-        <input {...form.register('description')} />
-      </label>
+
+      <FormField id="bill-month" label={t('finance.billingMonth')}>
+        {({ inputProps }) => <input type="month" {...inputProps} {...form.register('month')} />}
+      </FormField>
+
+      <FormField id="bill-type" label={t('type')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('billType')} />}
+      </FormField>
+
+      <FormField
+        id="bill-amount"
+        label={t('finance.amount')}
+        error={form.formState.errors.amount ? t('finance.amountInvalid') : undefined}
+      >
+        {({ inputProps }) => <MoneyInput {...inputProps} {...form.register('amount')} />}
+      </FormField>
+
+      <FormField id="bill-due" label={t('finance.dueDate')}>
+        {({ inputProps }) => <input type="date" {...inputProps} {...form.register('dueDate')} />}
+      </FormField>
+
+      <FormField id="bill-description" label={t('description')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('description')} />}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -206,14 +217,12 @@ function BillForm({
 }
 
 function CancelBillForm({
-  bill,
   pending,
   error,
   reload,
   close,
   submit,
 }: {
-  bill: Bill
   pending: boolean
   error: unknown
   reload: () => Promise<unknown>
@@ -221,7 +230,6 @@ function CancelBillForm({
   submit: (reason: string) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm({ resolver: zodResolver(cancelSchema), defaultValues: { reason: '' } })
   const blocked = isWriteUnconfirmed(error)
   const detail = describeError(error, 'finance')
@@ -233,30 +241,25 @@ function CancelBillForm({
         if (!pending && !blocked) submit(values.reason)
       })}
     >
-      <h2>{t('finance.cancelBillFor', { unit: `${bill.blockName} — ${bill.unitNo}` })}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('finance.cancelReason')}
-        <input
-          aria-invalid={!!form.formState.errors.reason}
-          aria-describedby={form.formState.errors.reason ? 'cancel-reason-err' : undefined}
-          {...form.register('reason')}
-        />
-      </label>
-      {form.formState.errors.reason && (
-        <span className="error" id="cancel-reason-err">
-          {t('errors.required')}
-        </span>
-      )}
+
+      <FormField
+        id="bill-cancel-reason"
+        label={t('finance.cancelReason')}
+        error={form.formState.errors.reason ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('reason')} />}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -289,9 +292,10 @@ function PaymentForm({
   submit: (payload: { request: Schema['CreatePaymentRequest']; proof?: File }) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const [proof, setProof] = useState<File>()
-  const unitResidents = residents.filter((r) => r.unitId === bill.unitId && r.status === 'ACTIVE')
+  const unitResidents = residents.filter(
+    (r) => r.unitId === bill.unitId && r.status === 'ACTIVE',
+  )
   const form = useForm({
     resolver: zodResolver(paySchema),
     defaultValues: {
@@ -320,85 +324,77 @@ function PaymentForm({
         })
       })}
     >
-      <h2>{t('finance.recordPaymentFor', { unit: `${bill.blockName} — ${bill.unitNo}` })}</h2>
       <p>
-        {t('finance.outstanding')}: <strong className="money">{formatMoney(bill.outstandingBalance)}</strong>
+        {t('finance.outstanding')}: <MoneyText value={bill.outstandingBalance} />
       </p>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('finance.resident')}
-        <select
-          aria-invalid={!!form.formState.errors.residentId}
-          aria-describedby={form.formState.errors.residentId ? 'pay-res-err' : undefined}
-          {...form.register('residentId')}
-        >
-          <option value="">{t('finance.selectResident')}</option>
-          {unitResidents.map((r) => (
-            <option key={r.id} value={r.id}>
-              {r.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      {form.formState.errors.residentId && (
-        <span className="error" id="pay-res-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('finance.paymentMethod')}
-        <select
-          aria-invalid={!!form.formState.errors.paymentMethodId}
-          aria-describedby={form.formState.errors.paymentMethodId ? 'pay-pm-err' : undefined}
-          {...form.register('paymentMethodId')}
-        >
-          <option value="">{t('finance.selectMethod')}</option>
-          {methods.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      {form.formState.errors.paymentMethodId && (
-        <span className="error" id="pay-pm-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('finance.amountPaid')}
-        <input
-          aria-invalid={!!form.formState.errors.amountPaid}
-          aria-describedby={form.formState.errors.amountPaid ? 'pay-amt-err' : undefined}
-          {...form.register('amountPaid')}
-        />
-      </label>
-      {form.formState.errors.amountPaid && (
-        <span className="error" id="pay-amt-err">
-          {t('finance.amountInvalid')}
-        </span>
-      )}
-      <label>
-        {t('finance.receiptNo')}
-        <input {...form.register('receiptNo')} />
-      </label>
-      <label>
-        {t('finance.proofUpload')}
-        <input
-          type="file"
-          accept=".jpg,.jpeg,.png,.pdf"
-          onChange={(event) => setProof(event.target.files?.[0])}
-        />
-      </label>
+
+      <FormField
+        id="pay-resident"
+        label={t('finance.resident')}
+        error={form.formState.errors.residentId ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('residentId')}>
+            <option value="">{t('finance.selectResident')}</option>
+            {unitResidents.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        )}
+      </FormField>
+
+      <FormField
+        id="pay-method"
+        label={t('finance.paymentMethod')}
+        error={form.formState.errors.paymentMethodId ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('paymentMethodId')}>
+            <option value="">{t('finance.selectMethod')}</option>
+            {methods.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        )}
+      </FormField>
+
+      <FormField
+        id="pay-amount"
+        label={t('finance.amountPaid')}
+        error={form.formState.errors.amountPaid ? t('finance.amountInvalid') : undefined}
+      >
+        {({ inputProps }) => <MoneyInput {...inputProps} {...form.register('amountPaid')} />}
+      </FormField>
+
+      <FormField id="pay-receipt" label={t('finance.receiptNo')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('receiptNo')} />}
+      </FormField>
+
+      <FormField id="pay-proof" label={t('finance.proofUpload')}>
+        {({ inputProps }) => (
+          <input
+            {...inputProps}
+            type="file"
+            accept=".jpg,.jpeg,.png,.pdf"
+            onChange={(event) => setProof(event.target.files?.[0])}
+          />
+        )}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -409,47 +405,62 @@ function PaymentForm({
   )
 }
 
-export function BillPaymentsPanel({ billId, onClose }: { billId: string; onClose: () => void }) {
+export function BillPaymentsPanel({
+  billId,
+  onClose,
+}: {
+  billId: string
+  onClose: () => void
+}) {
   const { t } = useTranslation()
-  useEscapeDismiss(false, onClose)
   const payments = useQuery({
     queryKey: ['finance', 'bill-payments', billId],
-    queryFn: async ({ signal }) => (await api.get<Payment[]>(`/api/bills/${billId}/payments`, { signal })).data,
+    queryFn: async ({ signal }) =>
+      (await api.get<Payment[]>(`/api/bills/${billId}/payments`, { signal })).data,
   })
   return (
-    <section className="editor" aria-label={t('finance.payments')}>
-      <div className="row between">
-        <h3>{t('finance.payments')}</h3>
-        <button type="button" className="secondary" onClick={onClose}>
-          {t('cancel')}
-        </button>
-      </div>
-      {payments.isPending && <p role="status">{t('loading')}</p>}
+    <section aria-label={t('finance.payments')}>
+      {payments.isPending && <Skeleton lines={3} />}
       {payments.data &&
         (payments.data.length ? (
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  {(['finance.resident', 'finance.paymentMethod', 'finance.amountPaid', 'finance.receiptNo', 'actions'] as const).map(
-                    (k) => (
-                      <th scope="col" key={k}>
-                        {t(k)}
-                      </th>
-                    ),
-                  )}
+                  {(
+                    [
+                      'finance.resident',
+                      'finance.paymentMethod',
+                      'finance.amountPaid',
+                      'finance.receiptNo',
+                      'actions',
+                    ] as const
+                  ).map((k) => (
+                    <th scope="col" key={k}>
+                      {t(k)}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {payments.data.map((p) => (
                   <tr key={p.id}>
-                    <td>{p.residentName}</td>
+                    <td>
+                      <div>{p.residentName}</div>
+                      {p.paidAt && <div className="trail-meta">{formatDateTime(p.paidAt)}</div>}
+                    </td>
                     <td>{p.paymentMethodName}</td>
-                    <td className="money">{formatMoney(p.amountPaid)}</td>
-                    <td>{p.receiptNo ?? ''}</td>
+                    <td className="money">
+                      <MoneyText value={p.amountPaid} />
+                    </td>
+                    <td className="mono">{p.receiptNo ?? ''}</td>
                     <td>
                       {p.hasProof && p.id && (
-                        <button className="secondary" onClick={() => void downloadPaymentProof(p.id!)}>
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => void downloadPaymentProof(p.id!)}
+                        >
                           {t('finance.downloadProof')}
                         </button>
                       )}
@@ -460,8 +471,13 @@ export function BillPaymentsPanel({ billId, onClose }: { billId: string; onClose
             </table>
           </div>
         ) : (
-          <p>{t('finance.paymentsEmpty')}</p>
+          <EmptyState title={t('finance.paymentsEmpty')} />
         ))}
+      <div className="row" style={{ marginTop: '0.75rem' }}>
+        <button type="button" className="secondary" onClick={onClose}>
+          {t('close')}
+        </button>
+      </div>
     </section>
   )
 }
@@ -473,6 +489,7 @@ export function Bills() {
   const [page, setPage] = useState(0)
   const [unitId, setUnitId] = useState('')
   const [status, setStatus] = useState('')
+  const [search, setSearch] = useState('')
   const [editor, setEditor] = useState<Editor>()
   const [notice, setNotice] = useState('')
   const canManage = browserSession.can('BILL_MANAGE')
@@ -490,12 +507,21 @@ export function Bills() {
         })
       ).data,
   })
-  const units = useQuery({ queryKey: ['property', 'unit-options'], enabled: canReadUnits, queryFn: ({ signal }) => fetchAllUnits(signal) })
-  const residents = useQuery({ queryKey: ['people', 'resident-options'], enabled: canReadResidents, queryFn: ({ signal }) => fetchAllResidents(signal) })
+  const units = useQuery({
+    queryKey: ['property', 'unit-options'],
+    enabled: canReadUnits,
+    queryFn: ({ signal }) => fetchAllUnits(signal),
+  })
+  const residents = useQuery({
+    queryKey: ['people', 'resident-options'],
+    enabled: canReadResidents,
+    queryFn: ({ signal }) => fetchAllResidents(signal),
+  })
   const methods = useQuery({
     queryKey: ['finance', 'payment-methods', 'active'],
     enabled: canRecord,
-    queryFn: async ({ signal }) => (await api.get<PaymentMethod[]>('/api/payment-methods', { signal })).data,
+    queryFn: async ({ signal }) =>
+      (await api.get<PaymentMethod[]>('/api/payment-methods', { signal })).data,
   })
 
   function edit(next?: Editor, button?: HTMLButtonElement) {
@@ -520,9 +546,18 @@ export function Bills() {
         await api.post('/api/bills/bulk', payload)
       } else if (editor?.mode === 'cancel' && editor.bill.id) {
         await api.post(`/api/bills/${editor.bill.id}/cancel`, { reason: payload })
-      } else if (editor?.mode === 'pay' && editor.bill.id && payload && typeof payload === 'object' && 'request' in payload) {
+      } else if (
+        editor?.mode === 'pay' &&
+        editor.bill.id &&
+        payload &&
+        typeof payload === 'object' &&
+        'request' in payload
+      ) {
         const formData = new FormData()
-        formData.append('payment', new Blob([JSON.stringify(payload.request)], { type: 'application/json' }))
+        formData.append(
+          'payment',
+          new Blob([JSON.stringify(payload.request)], { type: 'application/json' }),
+        )
         if (payload.proof) formData.append('proof', payload.proof)
         await api.post(`/api/bills/${editor.bill.id}/payments`, formData)
       }
@@ -546,27 +581,72 @@ export function Bills() {
     action.reset()
   }
 
+  const rawList = bills.data?.content ?? []
+  const term = search.trim().toLowerCase()
+  const filteredBills = term
+    ? rawList.filter((b) =>
+        `${b.blockName ?? ''} — ${b.unitNo ?? ''} ${b.billType ?? ''} ${b.billingMonth ?? ''}`
+          .toLowerCase()
+          .includes(term),
+      )
+    : rawList
+
+  const drawerTitle =
+    editor?.mode === 'bulk'
+      ? t('finance.bulkIssue')
+      : editor?.mode === 'create'
+        ? t('finance.newBill')
+        : editor?.mode === 'cancel'
+          ? t('finance.cancelBillFor', { unit: `${editor.bill.blockName} — ${editor.bill.unitNo}` })
+          : editor?.mode === 'pay'
+            ? t('finance.recordPaymentFor', {
+                unit: `${editor.bill.blockName} — ${editor.bill.unitNo}`,
+              })
+            : editor?.mode === 'payments'
+              ? t('finance.payments')
+              : ''
+
   return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('finance.bills')}</h1>
-        {canManage && (
-          <div className="row">
-            <button disabled={action.isPending} onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}>
-              {t('finance.newBill')}
-            </button>
-            <button className="secondary" disabled={action.isPending} onClick={(event) => edit({ mode: 'bulk' }, event.currentTarget)}>
-              {t('finance.bulkIssue')}
-            </button>
-          </div>
-        )}
-      </div>
-      {notice && (
-        <p className="callout" data-tone="notice" role="status">
-          {t(notice)}
-        </p>
-      )}
+    <SurfaceCard>
+      <PageHeader
+        title={t('finance.bills')}
+        actions={
+          canManage ? (
+            <div className="row">
+              <button
+                type="button"
+                disabled={action.isPending}
+                onClick={(event) => edit({ mode: 'create' }, event.currentTarget)}
+              >
+                {t('finance.newBill')}
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={action.isPending}
+                onClick={(event) => edit({ mode: 'bulk' }, event.currentTarget)}
+              >
+                {t('finance.bulkIssue')}
+              </button>
+            </div>
+          ) : undefined
+        }
+      />
+
+      {notice && <Callout tone="notice">{t(notice)}</Callout>}
+
       <div className="row filters">
+        <FormField id="bills-search" label={t('finance.searchBills')}>
+          {({ inputProps }) => (
+            <input
+              {...inputProps}
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          )}
+        </FormField>
+
         {canReadUnits && (
           <label>
             {t('people.filterUnit')}
@@ -586,6 +666,7 @@ export function Bills() {
             </select>
           </label>
         )}
+
         <label>
           {t('people.filterStatus')}
           <select
@@ -603,88 +684,81 @@ export function Bills() {
           </select>
         </label>
       </div>
-      {(editor?.mode === 'create' || editor?.mode === 'bulk') && (
-        <BillForm
-          bulk={editor.mode === 'bulk'}
-          units={units.data ?? []}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(body) => action.mutate(body)}
-        />
-      )}
-      {editor?.mode === 'cancel' && (
-        <CancelBillForm
-          bill={editor.bill}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(reason) => action.mutate(reason)}
-        />
-      )}
-      {editor?.mode === 'pay' && (
-        <PaymentForm
-          bill={editor.bill}
-          residents={residents.data ?? []}
-          methods={methods.data ?? []}
-          pending={action.isPending}
-          error={action.error}
-          reload={reload}
-          close={() => edit()}
-          submit={(payload) => action.mutate(payload)}
-        />
-      )}
-      {editor?.mode === 'payments' && editor.bill.id && (
-        <BillPaymentsPanel billId={editor.bill.id} onClose={() => edit()} />
-      )}
-      {bills.isPending && <p role="status">{t('loading')}</p>}
+
+      {bills.isPending && <Skeleton lines={5} />}
       {bills.isError && (
-        <div className="callout" data-tone="danger">
-          <p role="alert">{t(describeError(bills.error, 'finance').key)}</p>
-          <button className="secondary" onClick={() => void bills.refetch()}>
-            {t('retry')}
-          </button>
-        </div>
+        <Callout tone="danger" role="alert">
+          <div className="row">
+            <span>{t(describeError(bills.error, 'finance').key)}</span>
+            <button type="button" className="secondary" onClick={() => void bills.refetch()}>
+              {t('retry')}
+            </button>
+          </div>
+        </Callout>
       )}
+
       {bills.data &&
-        (bills.data.content?.length ? (
+        (rawList.length === 0 ? (
+          <EmptyState title={t('finance.billsEmpty')} />
+        ) : filteredBills.length === 0 ? (
+          <EmptyState title={t('noData')} />
+        ) : (
           <div className="table-wrap">
             <table aria-label={t('finance.bills')}>
               <thead>
                 <tr>
-                  {(['unitNo', 'finance.billingMonth', 'type', 'finance.amount', 'finance.outstanding', 'people.status', 'actions'] as const).map(
-                    (k) => (
-                      <th scope="col" key={k}>
-                        {t(k)}
-                      </th>
-                    ),
-                  )}
+                  {(
+                    [
+                      'unitNo',
+                      'finance.billingMonth',
+                      'type',
+                      'finance.amount',
+                      'finance.outstanding',
+                      'people.status',
+                      'actions',
+                    ] as const
+                  ).map((k) => (
+                    <th scope="col" key={k}>
+                      {t(k)}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {bills.data.content.map((bill) => (
+                {filteredBills.map((bill) => (
                   <tr key={bill.id}>
                     <td>
                       {bill.blockName} — {bill.unitNo}
                     </td>
-                    <td>{bill.billingMonth?.slice(0, 7)}</td>
+                    <td className="mono">{bill.billingMonth?.slice(0, 7)}</td>
                     <td>{bill.billType}</td>
-                    <td className="money">{formatMoney(bill.amount)}</td>
-                    <td className="money">{formatMoney(bill.outstandingBalance)}</td>
+                    <td className="money">
+                      <MoneyText value={bill.amount} />
+                    </td>
+                    <td className="money">
+                      <MoneyText value={bill.outstandingBalance} />
+                    </td>
                     <td>
                       <BillStatusChip status={bill.status} />
                     </td>
                     <td>
                       <div className="row">
-                        <button className="secondary" onClick={(event) => edit({ mode: 'payments', bill }, event.currentTarget)}>
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={(event) =>
+                            edit({ mode: 'payments', bill }, event.currentTarget)
+                          }
+                        >
                           {t('finance.viewPayments')}
                         </button>
                         {canRecord && (bill.status === 'UNPAID' || bill.status === 'OVERDUE') && (
                           <button
+                            type="button"
                             className="secondary"
-                            aria-label={t('finance.recordPaymentFor', { unit: `${bill.blockName} — ${bill.unitNo}` })}
+                            aria-label={t('finance.recordPaymentFor', {
+                              unit: `${bill.blockName} — ${bill.unitNo}`,
+                            })}
                             onClick={(event) => edit({ mode: 'pay', bill }, event.currentTarget)}
                           >
                             {t('finance.recordPayment')}
@@ -692,9 +766,14 @@ export function Bills() {
                         )}
                         {canManage && bill.status === 'UNPAID' && (
                           <button
+                            type="button"
                             className="secondary"
-                            aria-label={t('finance.cancelBillFor', { unit: `${bill.blockName} — ${bill.unitNo}` })}
-                            onClick={(event) => edit({ mode: 'cancel', bill }, event.currentTarget)}
+                            aria-label={t('finance.cancelBillFor', {
+                              unit: `${bill.blockName} — ${bill.unitNo}`,
+                            })}
+                            onClick={(event) =>
+                              edit({ mode: 'cancel', bill }, event.currentTarget)
+                            }
                           >
                             {t('finance.cancelBill')}
                           </button>
@@ -706,22 +785,60 @@ export function Bills() {
               </tbody>
             </table>
           </div>
-        ) : (
-          <p>{t('finance.billsEmpty')}</p>
         ))}
-      <div className="row">
-        <button className="secondary" disabled={page === 0 || bills.isFetching || action.isPending} onClick={() => setPage(page - 1)}>
-          {t('previous')}
-        </button>
-        <span>{t('page', { current: page + 1, total: Math.max(1, bills.data?.totalPages ?? 0) })}</span>
-        <button
-          className="secondary"
-          disabled={bills.isFetching || action.isPending || page + 1 >= (bills.data?.totalPages ?? 0)}
-          onClick={() => setPage(page + 1)}
-        >
-          {t('next')}
-        </button>
-      </div>
-    </section>
+
+      <Pagination
+        page={page}
+        totalPages={bills.data?.totalPages ?? 0}
+        isFetching={bills.isFetching || action.isPending}
+        onPageChange={setPage}
+      />
+
+      <SlideOverDrawer
+        open={!!editor}
+        title={drawerTitle}
+        pending={action.isPending}
+        onClose={() => edit()}
+      >
+        {(editor?.mode === 'create' || editor?.mode === 'bulk') && (
+          <BillForm
+            key={editor.mode}
+            bulk={editor.mode === 'bulk'}
+            units={units.data ?? []}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(body) => action.mutate(body)}
+          />
+        )}
+        {editor?.mode === 'cancel' && (
+          <CancelBillForm
+            key={editor.bill.id}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(reason) => action.mutate(reason)}
+          />
+        )}
+        {editor?.mode === 'pay' && (
+          <PaymentForm
+            key={editor.bill.id}
+            bill={editor.bill}
+            residents={residents.data ?? []}
+            methods={methods.data ?? []}
+            pending={action.isPending}
+            error={action.error}
+            reload={reload}
+            close={() => edit()}
+            submit={(payload) => action.mutate(payload)}
+          />
+        )}
+        {editor?.mode === 'payments' && editor.bill.id && (
+          <BillPaymentsPanel billId={editor.bill.id} onClose={() => edit()} />
+        )}
+      </SlideOverDrawer>
+    </SurfaceCard>
   )
 }

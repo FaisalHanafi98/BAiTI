@@ -8,8 +8,17 @@ import { z } from 'zod'
 import type { components } from '../api/types.gen'
 import { describeError, isWriteUnconfirmed } from '../api/errors'
 import { browserSession } from '../auth/browser'
-import { Pagination } from '../components/ui'
-import { useEscapeDismiss } from '../property/Editors'
+import {
+  Callout,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Pagination,
+  Skeleton,
+  SlideOverDrawer,
+  SurfaceCard,
+} from '../components/ui'
 import { FacilityStatusChip } from './FacilityBadges'
 
 type Schema = components['schemas']
@@ -18,7 +27,9 @@ type Editor = { mode: 'create' } | { mode: 'edit' | 'delete'; record: Facility }
 
 const api = browserSession.api
 const facilitySchema = z.object({
-  name: z.string().refine((v) => v.trim().length > 0 && v.trim().length <= 120, 'errors.required'),
+  name: z
+    .string()
+    .refine((v) => v.trim().length > 0 && v.trim().length <= 120, 'errors.required'),
   location: z.string().optional(),
   capacity: z.string().optional(),
   rules: z.string().optional(),
@@ -41,7 +52,6 @@ function FacilityEditor({
   submit: (body: Schema['FacilityRequest']) => void
 }) {
   const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
   const form = useForm<z.infer<typeof facilitySchema>>({
     resolver: zodResolver(facilitySchema),
     defaultValues: {
@@ -64,56 +74,58 @@ function FacilityEditor({
         submit({
           name: values.name.trim(),
           location: values.location?.trim() || undefined,
-          capacity: parsedCap && Number.isFinite(parsedCap) && parsedCap > 0 ? Math.floor(parsedCap) : undefined,
+          capacity:
+            parsedCap && Number.isFinite(parsedCap) && parsedCap > 0
+              ? Math.floor(parsedCap)
+              : undefined,
           rules: values.rules?.trim() || undefined,
           status: values.status,
         })
       })}
     >
-      <h2>{t(record ? 'facilities.editFacility' : 'facilities.newFacility')}</h2>
       {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
+        <Callout tone={blocked ? 'warning' : 'danger'} role="alert">
+          <p>{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
           {blocked && (
             <button type="button" className="secondary" onClick={() => void reload()}>
               {t('refreshView')}
             </button>
           )}
-        </div>
+        </Callout>
       ) : null}
-      <label>
-        {t('name')}
-        <input
-          aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? 'fac-name-err' : undefined}
-          {...form.register('name')}
-        />
-      </label>
-      {form.formState.errors.name && (
-        <span className="error" id="fac-name-err">
-          {t('errors.required')}
-        </span>
-      )}
-      <label>
-        {t('facilities.location')}
-        <input {...form.register('location')} />
-      </label>
-      <label>
-        {t('facilities.capacity')}
-        <input type="number" min={1} {...form.register('capacity')} />
-      </label>
-      <label>
-        {t('facilities.rules')}
-        <textarea {...form.register('rules')} />
-      </label>
-      <label>
-        {t('facilities.status')}
-        <select {...form.register('status')}>
-          <option value="AVAILABLE">{t('facilities.available')}</option>
-          <option value="MAINTENANCE">{t('facilities.maintenance')}</option>
-          <option value="CLOSED">{t('facilities.closed')}</option>
-        </select>
-      </label>
+
+      <FormField
+        id="fac-name"
+        label={t('name')}
+        error={form.formState.errors.name ? t('errors.required') : undefined}
+      >
+        {({ inputProps }) => <input {...inputProps} {...form.register('name')} />}
+      </FormField>
+
+      <FormField id="fac-location" label={t('facilities.location')}>
+        {({ inputProps }) => <input {...inputProps} {...form.register('location')} />}
+      </FormField>
+
+      <FormField id="fac-capacity" label={t('facilities.capacity')}>
+        {({ inputProps }) => (
+          <input type="number" min={1} {...inputProps} {...form.register('capacity')} />
+        )}
+      </FormField>
+
+      <FormField id="fac-rules" label={t('facilities.rules')}>
+        {({ inputProps }) => <textarea rows={3} {...inputProps} {...form.register('rules')} />}
+      </FormField>
+
+      <FormField id="fac-status" label={t('facilities.status')}>
+        {({ inputProps }) => (
+          <select {...inputProps} {...form.register('status')}>
+            <option value="AVAILABLE">{t('facilities.available')}</option>
+            <option value="MAINTENANCE">{t('facilities.maintenance')}</option>
+            <option value="CLOSED">{t('facilities.closed')}</option>
+          </select>
+        )}
+      </FormField>
+
       <div className="row">
         <button type="button" className="secondary" disabled={pending} onClick={close}>
           {t('cancel')}
@@ -121,43 +133,6 @@ function FacilityEditor({
         <button disabled={pending || blocked}>{t(pending ? 'saving' : 'save')}</button>
       </div>
     </form>
-  )
-}
-
-function DeleteFacility({
-  record,
-  pending,
-  error,
-  close,
-  confirm,
-}: {
-  record: Facility
-  pending: boolean
-  error: unknown
-  close: () => void
-  confirm: () => void
-}) {
-  const { t } = useTranslation()
-  useEscapeDismiss(pending, close)
-  const blocked = isWriteUnconfirmed(error)
-  const detail = describeError(error, 'facilities')
-  return (
-    <div className="editor" role="dialog" aria-modal="true">
-      <p>{t('facilities.deleteConfirm', { name: record.name })}</p>
-      {error ? (
-        <div className="callout" data-tone={blocked ? 'warning' : 'danger'}>
-          <p role="alert">{t(blocked ? 'errors.writeUnconfirmed' : detail.key, detail)}</p>
-        </div>
-      ) : null}
-      <div className="row">
-        <button type="button" className="secondary" disabled={pending} onClick={close}>
-          {t('cancel')}
-        </button>
-        <button type="button" disabled={pending || blocked} onClick={confirm}>
-          {t(pending ? 'deleting' : 'facilities.remove')}
-        </button>
-      </div>
-    </div>
   )
 }
 
@@ -212,33 +187,38 @@ export function FacilitiesPage() {
     },
   })
 
-  return (
-    <section className="card">
-      <div className="row between">
-        <h1>{t('facilities.catalogue')}</h1>
-        <div className="row">
-          {canBook && (
-            <button type="button" onClick={() => navigate('/facilities/book')}>
-              {t('facilities.bookFacility')}
-            </button>
-          )}
-          {canManage && (
-            <button
-              type="button"
-              onClick={() => {
-                create.reset()
-                update.reset()
-                remove.reset()
-                setEditor({ mode: 'create' })
-              }}
-            >
-              {t('facilities.add')}
-            </button>
-          )}
-        </div>
-      </div>
+  const deleteBlocked = isWriteUnconfirmed(remove.error)
+  const deleteDetail = describeError(remove.error, 'facilities')
 
-      {notice && <p role="status">{notice}</p>}
+  return (
+    <SurfaceCard>
+      <PageHeader
+        title={t('facilities.catalogue')}
+        actions={
+          <div className="row">
+            {canBook && (
+              <button type="button" onClick={() => navigate('/facilities/book')}>
+                {t('facilities.bookFacility')}
+              </button>
+            )}
+            {canManage && (
+              <button
+                type="button"
+                onClick={() => {
+                  create.reset()
+                  update.reset()
+                  remove.reset()
+                  setEditor({ mode: 'create' })
+                }}
+              >
+                {t('facilities.add')}
+              </button>
+            )}
+          </div>
+        }
+      />
+
+      {notice && <Callout tone="notice">{notice}</Callout>}
 
       <div className="row filters">
         <label>
@@ -258,42 +238,15 @@ export function FacilitiesPage() {
         </label>
       </div>
 
-      {editor?.mode === 'create' && (
-        <FacilityEditor
-          pending={create.isPending}
-          error={create.error}
-          reload={() => list.refetch()}
-          close={() => setEditor(null)}
-          submit={(body) => create.mutate(body)}
-        />
+      {list.isLoading && <Skeleton lines={4} />}
+      {list.isError && (
+        <Callout tone="danger" role="alert">
+          {t('errors.unavailable')}
+        </Callout>
       )}
-      {editor?.mode === 'edit' && (
-        <FacilityEditor
-          record={editor.record}
-          pending={update.isPending}
-          error={update.error}
-          reload={() => list.refetch()}
-          close={() => setEditor(null)}
-          submit={(body) => {
-            if (editor.record.id) update.mutate({ id: editor.record.id, body })
-          }}
-        />
+      {list.data && (list.data.content?.length ?? 0) === 0 && (
+        <EmptyState title={t('facilities.emptyFacilities')} />
       )}
-      {editor?.mode === 'delete' && (
-        <DeleteFacility
-          record={editor.record}
-          pending={remove.isPending}
-          error={remove.error}
-          close={() => setEditor(null)}
-          confirm={() => {
-            if (editor.record.id) remove.mutate(editor.record.id)
-          }}
-        />
-      )}
-
-      {list.isLoading && <p role="status">{t('loading')}</p>}
-      {list.isError && <p role="alert">{t('errors.unavailable')}</p>}
-      {list.data && (list.data.content?.length ?? 0) === 0 && <p>{t('facilities.emptyFacilities')}</p>}
       {list.data && (list.data.content?.length ?? 0) > 0 && (
         <div className="table-wrap">
           <table>
@@ -311,44 +264,46 @@ export function FacilitiesPage() {
                 <tr key={f.id}>
                   <td>{f.name}</td>
                   <td>{f.location || '—'}</td>
-                  <td>{f.capacity ?? '—'}</td>
+                  <td className="tabular">{f.capacity ?? '—'}</td>
                   <td>
                     <FacilityStatusChip status={f.status} />
                   </td>
-                  <td className="row">
-                    {canBook && f.status === 'AVAILABLE' && f.id && (
-                      <button
-                        type="button"
-                        className="secondary"
-                        onClick={() => navigate(`/facilities/book?facilityId=${f.id}`)}
-                      >
-                        {t('facilities.bookSlot')}
-                      </button>
-                    )}
-                    {canManage && (
-                      <>
+                  <td>
+                    <div className="row">
+                      {canBook && f.status === 'AVAILABLE' && f.id && (
                         <button
                           type="button"
                           className="secondary"
-                          onClick={() => {
-                            update.reset()
-                            setEditor({ mode: 'edit', record: f })
-                          }}
+                          onClick={() => navigate(`/facilities/book?facilityId=${f.id}`)}
                         >
-                          {t('facilities.edit')}
+                          {t('facilities.bookSlot')}
                         </button>
-                        <button
-                          type="button"
-                          className="secondary"
-                          onClick={() => {
-                            remove.reset()
-                            setEditor({ mode: 'delete', record: f })
-                          }}
-                        >
-                          {t('facilities.remove')}
-                        </button>
-                      </>
-                    )}
+                      )}
+                      {canManage && (
+                        <>
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() => {
+                              update.reset()
+                              setEditor({ mode: 'edit', record: f })
+                            }}
+                          >
+                            {t('facilities.edit')}
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() => {
+                              remove.reset()
+                              setEditor({ mode: 'delete', record: f })
+                            }}
+                          >
+                            {t('facilities.remove')}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -356,6 +311,7 @@ export function FacilitiesPage() {
           </table>
         </div>
       )}
+
       <Pagination
         page={page}
         totalPages={list.data?.totalPages ?? 0}
@@ -363,6 +319,60 @@ export function FacilitiesPage() {
         hideWhenSinglePage
         onPageChange={setPage}
       />
-    </section>
+
+      <SlideOverDrawer
+        open={editor?.mode === 'create' || editor?.mode === 'edit'}
+        title={t(
+          editor?.mode === 'edit' ? 'facilities.editFacility' : 'facilities.newFacility',
+        )}
+        pending={create.isPending || update.isPending}
+        onClose={() => setEditor(null)}
+      >
+        {editor?.mode === 'create' && (
+          <FacilityEditor
+            pending={create.isPending}
+            error={create.error}
+            reload={() => list.refetch()}
+            close={() => setEditor(null)}
+            submit={(body) => create.mutate(body)}
+          />
+        )}
+        {editor?.mode === 'edit' && (
+          <FacilityEditor
+            key={editor.record.id}
+            record={editor.record}
+            pending={update.isPending}
+            error={update.error}
+            reload={() => list.refetch()}
+            close={() => setEditor(null)}
+            submit={(body) => {
+              if (editor.record.id) update.mutate({ id: editor.record.id, body })
+            }}
+          />
+        )}
+      </SlideOverDrawer>
+
+      <ConfirmDialog
+        open={editor?.mode === 'delete'}
+        title={t('facilities.deleteConfirm', {
+          name: editor?.mode === 'delete' ? editor.record.name : '',
+        })}
+        tone="danger"
+        confirmLabel={t('facilities.remove')}
+        pending={remove.isPending}
+        confirmDisabled={deleteBlocked}
+        error={
+          editor?.mode === 'delete' && remove.error ? (
+            <Callout tone={deleteBlocked ? 'warning' : 'danger'} role="alert">
+              {t(deleteBlocked ? 'errors.writeUnconfirmed' : deleteDetail.key, deleteDetail)}
+            </Callout>
+          ) : undefined
+        }
+        onCancel={() => setEditor(null)}
+        onConfirm={() => {
+          if (editor?.mode === 'delete' && editor.record.id) remove.mutate(editor.record.id)
+        }}
+      />
+    </SurfaceCard>
   )
 }
