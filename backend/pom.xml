@@ -27,7 +27,7 @@
         <spotless.version>2.43.0</spotless.version>
         <googleJavaFormat.version>1.21.0</googleJavaFormat.version>
         <jacoco.version>0.8.12</jacoco.version>
-        <dependencyCheck.version>10.0.4</dependencyCheck.version>
+        <dependencyCheck.version>13.1.0</dependencyCheck.version>
     </properties>
 
     <dependencies>
