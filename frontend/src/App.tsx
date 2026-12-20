@@ -151,6 +151,8 @@ export function App() {
         <Routes>
           <Route element={<AppShell onLogoutUnconfirmed={() => setLogoutUnconfirmed(true)} />}>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/login" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/password" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route
               path="/people/users"

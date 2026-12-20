@@ -264,7 +264,6 @@ export function detectSurface(can: (permission: string) => boolean): ShellSurfac
     can('USER_MANAGE') ||
     can('ROLE_MANAGE') ||
     can('RESIDENT_MANAGE') ||
-    can('RESIDENT_READ_ALL') ||
     can('BILL_MANAGE') ||
     can('BILL_READ_ALL') ||
     can('PAYMENT_RECORD') ||

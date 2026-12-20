@@ -1,5 +1,17 @@
 # BAiTI — Current Status
 
+## Chrome Acceptance E2E & Post-Wave-5 Visual Polish — 20 December 2026
+
+Verified all ten synthetic-tenant Playwright Chrome acceptance specs and 12 desktop/mobile visual captures live against PostgreSQL 16.15 (`baiti_test_f0`) and Spring Boot, fixing four post-Wave-5 issues found during browser and screenshot inspection (awaiting owner commit review alongside Waves 1–5; nothing pushed):
+
+- **Signed-in auth redirect (`src/App.tsx`, `tests/shell_auth.test.tsx`)**: added explicit `/login` and `/password` `<Navigate to="/dashboard" replace />` routes inside the signed-in router branch so signing in or finishing first-use password replacement never falls into `<NotFoundPage />`.
+- **Guard surface classification (`src/shell/navigation.ts`, `tests/shell_auth.test.tsx`)**: removed `RESIDENT_READ_ALL` from `hasConsoleCapability` (retaining `RESIDENT_MANAGE`) so real `Guard` roles (which hold `RESIDENT_READ_ALL` for walk-in host lookup) render `[data-surface="guard"]` instead of the staff console sidebar.
+- **Desktop navigation row, `.content` width & slot grid (`src/styles.css`, `src/facilities/BookFacilityPage.tsx`)**: added `width: 100%` to `.content`, raised CSS specificity on `.header .bt-guard-nav` and `.header .bt-resident-desktop-nav` to break cleanly onto a full-width Row 2 on desktop while keeping `<=767px` mobile nav hidden, and added `.bt-book-form` (`max-width: 56rem`) for multi-column facility slots.
+- **Vitest lazy-route stability (`tests/setup.ts`)**: configured `@testing-library/react` `asyncUtilTimeout: 3500` to prevent cold `React.lazy()` dynamic import flakes under parallel workers.
+- **Verification**: ESLint (`0` errors/warnings), `tsc --noEmit` (`0` errors), Vitest (`17` files, `63` tests passed in `16.97s`, `0` skips), OpenAPI parity (`0` diff), Vite production build (`6.57s`; `614.56 kB` / `201.61 kB` gzip main JS, `32.15 kB` / `9.20 kB` gzip CSS), and `10/10` Chrome Playwright specs (`4/4` Batch A in `57.1s`, `6/6` Batch B in `55.7s`); `community.spec.ts` remains excluded as it targets the rotated dev `baiti-dev-rumbia` first-use password. Standard dev servers (`55432` PostgreSQL, `8080` dev backend, `5173` Vite) left online for live inspection.
+  See [session record](02_SESSION_HISTORY/2026-12-20_chrome_acceptance_e2e.md) and
+  [testing evidence](06_TESTING_EVIDENCE/2026-12-20_chrome_acceptance_e2e.md).
+
 ## Frontend overhaul Waves 1–5 completed — 18 December 2026
 
 Completed and locally committed Wave 5 (Operations workspaces, Guard gatehouse kiosk

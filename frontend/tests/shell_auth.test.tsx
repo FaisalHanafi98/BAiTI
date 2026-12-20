@@ -90,6 +90,10 @@ describe('Wave 2 three-surface shell, 404 boundary, and auth ergonomics', () => 
       'VISITOR_CHECKOUT',
       'VISITOR_READ_ONSITE',
       'UNIT_READ_ALL',
+      'RESIDENT_READ_ALL',
+      'FACILITY_READ',
+      'ANNOUNCEMENT_READ',
+      'EVENT_READ',
     ])
 
     const shell = document.querySelector('.layout')
@@ -102,6 +106,17 @@ describe('Wave 2 three-surface shell, 404 boundary, and auth ergonomics', () => 
     renderSignedIn('/unknown-tenant-object', 'Resident', ['BILL_READ_OWN'])
     expect(screen.getByRole('heading', { name: "We can't find that page" })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Back to overview' })).toHaveAttribute('href', '/dashboard')
+  })
+
+  it('redirects signed-in visits to /login and /password back to /dashboard', () => {
+    const first = renderSignedIn('/login', 'Manager', ['BLOCK_MANAGE'])
+    expect(screen.queryByRole('heading', { name: "We can't find that page" })).toBeNull()
+    expect(screen.getByRole('heading', { name: /Welcome, Amina Salleh/ })).toBeVisible()
+    first.unmount()
+
+    renderSignedIn('/password', 'Resident', ['BILL_READ_OWN'])
+    expect(screen.queryByRole('heading', { name: "We can't find that page" })).toBeNull()
+    expect(screen.getByRole('heading', { name: /Welcome, Amina Salleh/ })).toBeVisible()
   })
 
   it('provides password visibility toggle and live complexity checklist on auth screens', async () => {

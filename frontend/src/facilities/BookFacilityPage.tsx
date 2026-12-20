@@ -109,7 +109,7 @@ export function BookFacilityPage() {
         />
 
         <form
-          className="editor"
+          className="editor bt-book-form"
           noValidate
           onSubmit={form.handleSubmit((values) => {
             if (submit.isPending || blocked) return
